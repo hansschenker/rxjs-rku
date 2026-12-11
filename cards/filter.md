@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Retain only original values satisfying a condition. |
+| **Primary family** | Value — Selection |
+| **Transformation** | Cardinality — retain a subset of the original values; a type guard may narrow the static type. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — source values and terminal signals. |
 | **Output** | T* — matching original values; a type guard can narrow the static output type. |
 | **Control** | Predicate (T, index) → boolean (or a truthiness test). |
-| **Trigger** | Each incoming value; source completion or failure. |
-| **State** | Zero-based input index counting all tested values. |
-| **Behavior** | Evaluate predicate; forward the original value when truthy, otherwise suppress it. Rejection does not terminate execution. |
-| **Decision** | Accept or reject at each incoming value. |
-| **Completion** | Forward normal source completion. |
-| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
-| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Each incoming value; source completion or failure. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Zero-based input index counting all tested values. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Evaluate predicate; forward the original value when truthy, otherwise suppress it. Rejection does not terminate execution.
+
+**Decision:** Accept or reject at each incoming value.
+
+**Completion:** Forward normal source completion.
+
+**Failure:** Propagate unhandled failure and tear down the connection. User-supplied functions can fail.
 
 ## Implementation binding — RxJS
 

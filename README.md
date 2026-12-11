@@ -14,22 +14,24 @@ Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 b
 
 ## Card contract
 
+Every RKU begins with exactly ten fields, in the following order:
+
 | Dimension | Question |
 | --- | --- |
-| Intention | What behavior is required? |
-| Topology | How many external data inputs and outputs? |
-| Input | What values or events enter? |
-| Output | What values or events leave? |
-| Control | Which function, parameter, event or condition governs execution? |
-| Trigger | When is a reaction initiated? |
-| State | What must be remembered for each connection? |
-| Behavior | What happens when the triggering event occurs? |
-| Decision | When is a result or admission decision made? |
-| Completion | When does normal execution end? |
-| Failure | How are errors handled? |
-| Cancellation | What work or delivery is stopped? |
-| Scheduling | Does this behavior introduce scheduling? |
-| Sharing | Is execution shared, replayed or independent? |
+| Primary family | To which behavioral family does it belong? |
+| Transformation | What changes in value, shape, type or cardinality? |
+| Topology | How are its external data-flow ports connected? |
+| Input | What enters? |
+| Output | What leaves? |
+| Control | What governs its behavior? |
+| Time dependency | Which events, durations or time providers does it depend on? Does it introduce scheduling? |
+| Internal state | What must it remember? |
+| Sharing | Is execution independent or shared? |
+| Cancellation | What happens when a connection is closed or superseded? |
+
+Primary family is a human-readable behavioral label; the canonical family and strategy IDs remain in the implementation binding. Transformation can be None (pass-through). Topology is read from the canonical record; control inputs, functions and configuration are identified separately when applicable. Time dependency combines trigger and scheduling information; no introduced scheduling does not mean the behavior has no temporal dependencies.
+
+The title and intention introduce the ten-field card; detailed behavior, decision, completion, failure, implementation binding, evidence and examples remain separate sections. The compact card is not a substitute for the full semantic contract.
 
 Control is deliberately distinct from input: a predicate, projection, configuration value or separate control signal governs the handling of the data. No extra data-flow port is implied by a function parameter.
 

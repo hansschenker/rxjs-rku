@@ -5,7 +5,8 @@ import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 
 function renderCatalog(records,facets,manifest){
-  const dimensions=[["intention","Intention"],["input","Input"],["output","Output"],["control","Control"],["trigger","Trigger"],["state","State"],["behavior","Behavior"],["decision","Decision"],["completion","Completion"],["failure","Failure"],["cancellation","Cancellation"],["scheduling","Scheduling"],["sharing","Sharing"]];
+  const dimensions=[["primaryFamily","Primary family"],["transformation","Transformation"],["topology","Topology"],["input","Input"],["output","Output"],["control","Control"],["timeDependency","Time dependency"],["internalState","Internal state"],["sharing","Sharing"],["cancellation","Cancellation"]];
+  const detailKeys=["title","intention","behavior","decision","completion","failure"];
   const cell=v=>String(v).replace(/\|/g,"\\|").replace(/\r?\n/g," ");
   const table=rows=>["| Dimension | Description |","| --- | --- |",...rows.map(([k,v])=>`| **${cell(k)}** | ${cell(v)} |`)].join("\n");
   if(!Array.isArray(records)||records.length!==manifest.recordCount)throw Error("RKU count differs from source manifest");
@@ -17,20 +18,20 @@ function renderCatalog(records,facets,manifest){
   const index=["# Reactive Knowledge Unit catalog","",`**${records.length} canonical RKUs · RxJS ${manifest.rxjsVersion} · registry ${manifest.dimensionRegistryVersion}**`,"","Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.","",`Canonical snapshot: [rkus.json](${sourceUrl}) · [source manifest](../data/source.json).`,"","| Behavior | RxJS binding | RKU ID | Status |","| --- | --- | --- | --- |"];
   for(const r of sorted){
     const d=facets[r.id],s=r.semanticIdentity,e=r.evidence,v=r.semanticVector;
-    if(!d||typeof d.title!=="string"||!d.title.trim()||dimensions.some(([key])=>typeof d[key]!=="string"||!d[key].trim()))throw Error("Missing required neutral facet: "+r.id);
+    if(!d||[...detailKeys,...dimensions.filter(([key])=>key!=="topology").map(([key])=>key)].some(key=>typeof d[key]!=="string"||!d[key].trim())||typeof s.externalTopology!=="string"||!s.externalTopology.trim())throw Error("Missing required neutral facet: "+r.id);
     if(r.rxjsVersion!==manifest.rxjsVersion||r.dimensionRegistryVersion!==manifest.dimensionRegistryVersion)throw Error("Source version mismatch: "+r.id);
     const name=s.operator;
     if(!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name))throw Error("Unsafe operator name: "+name);
     const path=`cards/${name}.md`;
     if(out[path])throw Error("Duplicate card path: "+path);
-    const rows=dimensions.map(([key,label])=>[label,d[key]]);
-    rows.splice(1,0,["Topology",`${s.externalTopology} external data-flow ports`]);
+    const rows=dimensions.map(([key,label])=>[label,key==="topology"?`${s.externalTopology} external data-flow ports`:d[key]]);
     const examples=(r.domainExamples??[]).map(ex=>`| ${cell(ex.domain)} | ${cell(ex.businessIntention)} | ${cell(ex.incoming)} | ${cell(ex.expected)} |`);
     const neighbors=(r.semanticNeighbors??[]).map(n=>{const target=records.find(x=>x.id===n.id);return `- ${target?`[${target.semanticIdentity.operator}](${target.semanticIdentity.operator}.md)`:`\`${n.id}\``} — ${n.relationship}. ${n.sharedBehavior}`;});
     out[path]=[
       `# ${d.title}`,"",`**Reactive Knowledge Unit** · \`${r.id}\``,"",
       "> "+d.intention,"","## Technology-neutral behavior","",
       table(rows),"","Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.","",
+      "## Behavioral contract","","**Behavior:** "+d.behavior,"","**Decision:** "+d.decision,"","**Completion:** "+d.completion,"","**Failure:** "+d.failure,"",
       "## Implementation binding — RxJS","",
       table([["Operator","`"+name+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",

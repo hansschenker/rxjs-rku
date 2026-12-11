@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Observe data and lifecycle events while forwarding normal values unchanged. |
+| **Primary family** | Observation — Values and lifecycle |
+| **Transformation** | None — forward original values unchanged when hooks succeed; effects occur separately. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — values, terminal notifications and connection lifecycle events. |
 | **Output** | T* — original values when configured hooks succeed; observation effects occur separately. |
 | **Control** | Optional notification and lifecycle hooks. |
-| **Trigger** | Connection, next, failure, normal completion and teardown. |
-| **State** | For configured hooks, a flag distinguishes early teardown from local normal completion/failure. The no-hook identity variant needs no such state. |
-| **Behavior** | Run configured hooks at their associated events; on next, run the hook before forwarding the original value. On early teardown, run the unsubscribe hook before the finalization hook. No valid hook gives identity. |
-| **Decision** | Forward normal values after the hook returns; do not await asynchronous hook returns. |
-| **Completion** | Forward normal completion if its hook succeeds, then finalize the connection. |
-| **Failure** | Hook exceptions can replace a notification with failure. A failing connection hook may prevent installation of teardown hooks; a failing unsubscribe hook may prevent the following finalize hook. |
-| **Cancellation** | Early local teardown invokes the configured unsubscribe hook and then the finalize hook, subject to hook success. Normal terminal notifications do not invoke the unsubscribe hook. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Connection, next, failure, normal completion and teardown. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | For configured hooks, a flag distinguishes early teardown from local normal completion/failure. The no-hook identity variant needs no such state. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Early local teardown invokes the configured unsubscribe hook and then the finalize hook, subject to hook success. Normal terminal notifications do not invoke the unsubscribe hook. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Run configured hooks at their associated events; on next, run the hook before forwarding the original value. On early teardown, run the unsubscribe hook before the finalization hook. No valid hook gives identity.
+
+**Decision:** Forward normal values after the hook returns; do not await asynchronous hook returns.
+
+**Completion:** Forward normal completion if its hook succeeds, then finalize the connection.
+
+**Failure:** Hook exceptions can replace a notification with failure. A failing connection hook may prevent installation of teardown hooks; a failing unsubscribe hook may prevent the following finalize hook.
 
 ## Implementation binding — RxJS
 

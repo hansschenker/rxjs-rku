@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Keep the source's terminal outcome but deliver none of its values. |
+| **Primary family** | Value — Selection |
+| **Transformation** | Cardinality / type — suppress all values (never); retain terminal signals. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — values, completion and failure signals. |
 | **Output** | never* — no next values; completion and failure remain observable. |
 | **Control** | Fixed policy: suppress every value; no user parameter. |
-| **Trigger** | Each incoming value or terminal notification. |
-| **State** | No additional retained control state beyond connection plumbing. |
-| **Behavior** | Connect to the source and discard every value notification. Forward normal completion and failure. Source effects still occur. |
-| **Decision** | Every value is rejected unconditionally; no early completion on value arrival. |
-| **Completion** | On source completion; a non-terminating source remains open. |
-| **Failure** | Forward source failure and close the connection. |
-| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Each incoming value or terminal notification. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | No additional retained control state beyond connection plumbing. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Connect to the source and discard every value notification. Forward normal completion and failure. Source effects still occur.
+
+**Decision:** Every value is rejected unconditionally; no early completion on value arrival.
+
+**Completion:** On source completion; a non-terminating source remains open.
+
+**Failure:** Forward source failure and close the connection.
 
 ## Implementation binding — RxJS
 

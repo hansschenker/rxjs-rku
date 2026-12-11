@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Perform cleanup when a connection ends, regardless of how it ends. |
+| **Primary family** | Observation — Connection lifecycle |
+| **Transformation** | None — forward source values unchanged; cleanup occurs separately. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — source values, terminal notifications and cancellation events. |
 | **Output** | T* — original values; cleanup is a separate effect, not an emitted value. |
 | **Control** | Required cleanup action () → void. |
-| **Trigger** | Connection teardown, whether caused by completion, failure or cancellation. |
-| **State** | No additional semantic accumulator; one registered teardown action per connection. |
-| **Behavior** | Forward source notifications and run the registered cleanup once per connection teardown, including synchronous termination. |
-| **Decision** | Run cleanup at teardown, not at every value and not only on success. Do not await asynchronous return values. |
-| **Completion** | Forward source completion; teardown invokes cleanup. |
-| **Failure** | Forward source failure; teardown invokes cleanup. A throwing teardown action is not an ordinary downstream stream error. |
-| **Cancellation** | Downstream cancellation closes the source connection and invokes registered cleanup; cleanup does not itself guarantee physical abort. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Connection teardown, whether caused by completion, failure or cancellation. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | No additional semantic accumulator; one registered teardown action per connection. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Downstream cancellation closes the source connection and invokes registered cleanup; cleanup does not itself guarantee physical abort. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Forward source notifications and run the registered cleanup once per connection teardown, including synchronous termination.
+
+**Decision:** Run cleanup at teardown, not at every value and not only on success. Do not await asynchronous return values.
+
+**Completion:** Forward source completion; teardown invokes cleanup.
+
+**Failure:** Forward source failure; teardown invokes cleanup. A throwing teardown action is not an ordinary downstream stream error.
 
 ## Implementation binding — RxJS
 

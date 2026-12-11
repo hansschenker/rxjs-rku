@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Start new work while earlier work may still be active. |
+| **Primary family** | Concurrency |
+| **Transformation** | Shape — flatten projected inner workflows into values; projection can change value/type. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — incoming requests or values, plus completion/failure signals. |
 | **Output** | R* — values produced by admitted inner workflows. |
 | **Control** | Projection T → Workflow<R>; concurrency capacity (unbounded by default). |
-| **Trigger** | Outer value, outer termination, active inner value or termination. |
-| **State** | Active inner connections, active count, pending queue at finite capacity, projection index and outer-completion flag. |
-| **Behavior** | Admit and start work when capacity permits; otherwise queue the input. Forward values from all active inner workflows as they arrive; release capacity and start pending work when an inner completes. |
-| **Decision** | Admission on outer arrival or released capacity; output on inner value. No global source-order guarantee. |
-| **Completion** | After outer normal completion and all admitted work has drained. |
-| **Failure** | Unhandled outer/inner or projection failure terminates execution and tears down active connections. |
-| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Outer value, outer termination, active inner value or termination. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Active inner connections, active count, pending queue at finite capacity, projection index and outer-completion flag. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Admit and start work when capacity permits; otherwise queue the input. Forward values from all active inner workflows as they arrive; release capacity and start pending work when an inner completes.
+
+**Decision:** Admission on outer arrival or released capacity; output on inner value. No global source-order guarantee.
+
+**Completion:** After outer normal completion and all admitted work has drained.
+
+**Failure:** Unhandled outer/inner or projection failure terminates execution and tears down active connections.
 
 ## Implementation binding — RxJS
 

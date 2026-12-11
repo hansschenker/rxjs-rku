@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Process requests one at a time in arrival order. |
+| **Primary family** | Concurrency |
+| **Transformation** | Shape — flatten projected workflows in serial order; projection can change value/type. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — incoming requests or values, plus completion/failure signals. |
 | **Output** | R* — values produced by admitted inner workflows. |
 | **Control** | Projection T → Workflow<R>; capacity fixed to one. |
-| **Trigger** | Outer value, outer termination, active inner value or termination. |
-| **State** | Active inner connection, pending FIFO queue, projection index and outer-completion flag. |
-| **Behavior** | Start immediately when idle; queue arrivals while busy. On inner completion, take the next queued input, project it and connect its workflow. |
-| **Decision** | Admission from the queue on availability; output on active inner value. Pending work can accumulate without bound. |
-| **Completion** | After outer normal completion and completion of the active inner and all queued work. A non-completing inner blocks the queue. |
-| **Failure** | Unhandled outer/inner or projection failure ends execution, abandoning the queue. |
-| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Outer value, outer termination, active inner value or termination. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Active inner connection, pending FIFO queue, projection index and outer-completion flag. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Start immediately when idle; queue arrivals while busy. On inner completion, take the next queued input, project it and connect its workflow.
+
+**Decision:** Admission from the queue on availability; output on active inner value. Pending work can accumulate without bound.
+
+**Completion:** After outer normal completion and completion of the active inner and all queued work. A non-completing inner blocks the queue.
+
+**Failure:** Unhandled outer/inner or projection failure ends execution, abandoning the queue.
 
 ## Implementation binding — RxJS
 

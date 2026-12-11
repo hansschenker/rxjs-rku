@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Let each new request supersede the previously active request. |
+| **Primary family** | Concurrency |
+| **Transformation** | Shape — flatten only the currently active projected workflow; projection can change value/type. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — incoming requests or values, plus completion/failure signals. |
 | **Output** | R* — values produced by admitted inner workflows. |
-| **Control** | Projection T → Workflow<R> and the admission/concurrency policy. |
-| **Trigger** | Outer value, outer termination, active inner value or termination. |
-| **State** | Current active inner connection, projection index and outer-completion flag. |
-| **Behavior** | On a new input, close the previous inner connection, project and connect the new inner. Forward values only from the currently active inner. |
-| **Decision** | Supersede on each outer value; output only from the current inner. Values already delivered are not retracted. |
-| **Completion** | After outer normal completion and completion of the last active inner. |
-| **Failure** | Unhandled outer/active-inner or projection failure terminates execution and tears down connections. |
-| **Cancellation** | A new outer value closes the previous inner connection. Downstream cancellation closes the outer and current inner; external work stops only if its teardown supports that. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Control** | Projection T → Workflow<R>; supersede the previous inner on each new input. |
+| **Time dependency** | Outer value, outer termination, active inner value or termination. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Current active inner connection, projection index and outer-completion flag. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | A new outer value closes the previous inner connection. Downstream cancellation closes the outer and current inner; external work stops only if its teardown supports that. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** On a new input, close the previous inner connection, project and connect the new inner. Forward values only from the currently active inner.
+
+**Decision:** Supersede on each outer value; output only from the current inner. Values already delivered are not retracted.
+
+**Completion:** After outer normal completion and completion of the last active inner.
+
+**Failure:** Unhandled outer/active-inner or projection failure terminates execution and tears down connections.
 
 ## Implementation binding — RxJS
 

@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Summarize a sequence and expose its final accumulated state. |
+| **Primary family** | Value — Accumulation |
+| **Transformation** | Value / type / cardinality — collapse a sequence into its final accumulated state. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — source values and terminal signals. |
 | **Output** | S? — final accumulated result on normal completion; exactly one for seeded successful completion. |
 | **Control** | Accumulator (S, T, index) → S; optional initial state (seed). |
-| **Trigger** | Each incoming value updates state; normal completion releases the result. |
-| **State** | Current accumulated state, initialization flag and input index. |
-| **Behavior** | Accumulate as values arrive; without seed, initialize from the first value. Withhold the accumulated state until normal completion. |
-| **Decision** | Final result requires normal source completion. No final output on failure, cancellation or a non-completing source. |
-| **Completion** | Emit the accumulated result then complete; seeded empty input emits seed, unseeded empty input completes without a value. |
-| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
-| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Each incoming value updates state; normal completion releases the result. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Current accumulated state, initialization flag and input index. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Accumulate as values arrive; without seed, initialize from the first value. Withhold the accumulated state until normal completion.
+
+**Decision:** Final result requires normal source completion. No final output on failure, cancellation or a non-completing source.
+
+**Completion:** Emit the accumulated result then complete; seeded empty input emits seed, unseeded empty input completes without a value.
+
+**Failure:** Propagate unhandled failure and tear down the connection. User-supplied functions can fail.
 
 ## Implementation binding — RxJS
 

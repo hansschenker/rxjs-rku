@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Maintain state and expose every successive state as values arrive. |
+| **Primary family** | Value — Accumulation |
+| **Transformation** | Value / type — emit successive accumulated states. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — source values and terminal signals. |
 | **Output** | S* — successive accumulated states; without a seed the first input is emitted as initial state. |
 | **Control** | Accumulator (S, T, index) → S; optional initial state (seed). |
-| **Trigger** | Each incoming value; source completion or failure. |
-| **State** | Current accumulated state, initialization flag and input index. |
-| **Behavior** | Combine each input with the current state and emit the new state. With no seed, take the first input as state without invoking the accumulator. |
-| **Decision** | Emit on each input; do not emit the seed by itself. |
-| **Completion** | On source completion. Empty input emits no state, including when seeded. |
-| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
-| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Each incoming value; source completion or failure. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Current accumulated state, initialization flag and input index. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Combine each input with the current state and emit the new state. With no seed, take the first input as state without invoking the accumulator.
+
+**Decision:** Emit on each input; do not emit the seed by itself.
+
+**Completion:** On source completion. Empty input emits no state, including when seeded.
+
+**Failure:** Propagate unhandled failure and tear down the connection. User-supplied functions can fail.
 
 ## Implementation binding — RxJS
 

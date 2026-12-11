@@ -8,22 +8,28 @@
 
 | Dimension | Description |
 | --- | --- |
-| **Intention** | Transform every incoming value into a result. |
+| **Primary family** | Value — Projection |
+| **Transformation** | Value / shape / type — determined by the projection function. |
 | **Topology** | 1 → 1 external data-flow ports |
 | **Input** | T* — source values and terminal signals. |
 | **Output** | R* — one returned result for each successfully projected input. |
 | **Control** | Projection (T, index) → R. |
-| **Trigger** | Each incoming value; source completion or failure. |
-| **State** | Zero-based source index per connection. |
-| **Behavior** | Invoke projection and forward its returned value. A workflow-valued return remains a value; it is not automatically connected or flattened. |
-| **Decision** | One projection result immediately upon successful function return; no selection or buffering. |
-| **Completion** | Forward normal source completion. |
-| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
-| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
-| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Time dependency** | Each incoming value; source completion or failure. No scheduling introduced; reactions follow incoming events. |
+| **Internal state** | Zero-based source index per connection. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Invoke projection and forward its returned value. A workflow-valued return remains a value; it is not automatically connected or flattened.
+
+**Decision:** One projection result immediately upon successful function return; no selection or buffering.
+
+**Completion:** Forward normal source completion.
+
+**Failure:** Propagate unhandled failure and tear down the connection. User-supplied functions can fail.
 
 ## Implementation binding — RxJS
 
