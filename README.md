@@ -39,7 +39,7 @@ The site uses VitePress 1.6.4 with its compatible Vite 5.4 dependency range. Gen
 
 Intended website: https://hansschenker.github.io/rxjs-rku/
 
-In repository Settings → Pages → Build and deployment → Source, select **GitHub Actions**. The website is only live after a successful deployment. Build output: `site/.vitepress/dist`.
+In repository Settings → Pages → Build and deployment → Source, select **GitHub Actions**. The [Pages workflow](https://github.com/hansschenker/rxjs-rku/actions/workflows/pages.yml) validates and builds on each push to main, and deploys after a successful build. It also validates pull requests and supports manual runs. The website is only live after a successful deployment. Build output: `site/.vitepress/dist`.
 
 ## Card contract
 
