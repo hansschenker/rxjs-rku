@@ -1,0 +1,70 @@
+# Ignore while busy
+
+**Reactive Knowledge Unit** · `operator.exhaustMap`
+
+> Accept a request only when no prior request is active.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Intention** | Accept a request only when no prior request is active. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — incoming requests or values, plus completion/failure signals. |
+| **Output** | R* — values produced by admitted inner workflows. |
+| **Control** | Projection T → Workflow<R> and the admission/concurrency policy. |
+| **Trigger** | Outer value, outer termination, active inner value or termination. |
+| **State** | Current active inner connection or idle flag, accepted-projection index and outer-completion flag. |
+| **Behavior** | When idle, project the arriving input and start its inner workflow. While busy, discard arrivals without invoking projection. Become idle again when the inner completes. |
+| **Decision** | Accept or discard immediately on outer arrival; output on active inner value. No queue and no supersession. |
+| **Completion** | After outer normal completion and completion of the accepted active inner, if any. |
+| **Failure** | Unhandled outer/inner or projection failure ends execution and closes active connections. |
+| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
+| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `exhaustMap` |
+| **Version** | 7.8.2 |
+| **Semantic family** | CON |
+| **Strategy** | CON.Ignore |
+| **Variant** | Ignore while busy |
+| **Parameterization** | project required; deprecated result selector excluded. |
+| **Reviewed scope** | Standard project form; no deprecated resultSelector |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** When idle, project and subscribe; while busy, discard outer values without invoking the projection; accept again after inner completion.
+
+**Qualification:** Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.
+
+**Select when:** Use when existing work is retained and new outer values must be discarded while busy.
+
+**Exclude when:** Every incoming value must be processed or the active work must be replaced.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| UI | Prevent duplicate submissions during a save | Submit clicks | Ignore clicks until current save completes |
+| Game | Ignore attack commands during active animation | Attack events | Accept another command only after completion |
+
+## Related behavior
+
+- [mergeMap](mergeMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+- [switchMap](switchMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+- [concatMap](concatMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/727085b48363ad46b98b81be1ae80c123a8ad4e1/knowledge/rkus.json) — record `operator.exhaustMap`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts) — implementation blob `bf666830ab21fddd66bf5ff92d80e7d01a5f28b2`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/exhaustMap-spec.ts).
+- **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.
+
+[← Catalog](README.md) · [RKU project](../README.md)

@@ -1,0 +1,70 @@
+# Allow overlap
+
+**Reactive Knowledge Unit** · `operator.mergeMap`
+
+> Start new work while earlier work may still be active.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Intention** | Start new work while earlier work may still be active. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — incoming requests or values, plus completion/failure signals. |
+| **Output** | R* — values produced by admitted inner workflows. |
+| **Control** | Projection T → Workflow<R>; concurrency capacity (unbounded by default). |
+| **Trigger** | Outer value, outer termination, active inner value or termination. |
+| **State** | Active inner connections, active count, pending queue at finite capacity, projection index and outer-completion flag. |
+| **Behavior** | Admit and start work when capacity permits; otherwise queue the input. Forward values from all active inner workflows as they arrive; release capacity and start pending work when an inner completes. |
+| **Decision** | Admission on outer arrival or released capacity; output on inner value. No global source-order guarantee. |
+| **Completion** | After outer normal completion and all admitted work has drained. |
+| **Failure** | Unhandled outer/inner or projection failure terminates execution and tears down active connections. |
+| **Cancellation** | Closing the downstream connection closes the outer and all active inner connections, abandoning pending work. Physical cancellation depends on their teardown. |
+| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `mergeMap` |
+| **Version** | 7.8.2 |
+| **Semantic family** | CON |
+| **Strategy** | CON.Overlap |
+| **Variant** | Allow overlap (default concurrency) |
+| **Parameterization** | project required; default concurrent Infinity; finite concurrent changes capacity; deprecated result selector excluded. |
+| **Reviewed scope** | Default concurrent Infinity; no deprecated resultSelector |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** Project accepted outer values, subscribe to inners and forward their emissions. At a finite concurrency cap, queue outer values until capacity is available.
+
+**Qualification:** Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.
+
+**Select when:** Use when overlapping inner subscriptions are permitted; finite capacity may queue.
+
+**Exclude when:** Only latest, strict serial execution without overlap, or ignore-while-busy is required.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| HTTP | Fetch independent details concurrently | Product IDs | Interleaved results as each request emits |
+| Jobs | Process all tasks with bounded concurrency | Jobs | Start when capacity permits; forward results |
+
+## Related behavior
+
+- [switchMap](switchMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+- [concatMap](concatMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+- [exhaustMap](exhaustMap.md) — alternative strategy or behavior variant. Project outer values to inner ObservableInputs and flatten emissions
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/727085b48363ad46b98b81be1ae80c123a8ad4e1/knowledge/rkus.json) — record `operator.mergeMap`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMap.ts) — implementation blob `5b698ea48497b0b7b28ddfb0acff8046b46b40ea`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeMap-spec.ts).
+- **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.
+
+[← Catalog](README.md) · [RKU project](../README.md)

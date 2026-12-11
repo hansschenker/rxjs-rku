@@ -1,0 +1,68 @@
+# Observe every teardown
+
+**Reactive Knowledge Unit** · `operator.finalize`
+
+> Perform cleanup when a connection ends, regardless of how it ends.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Intention** | Perform cleanup when a connection ends, regardless of how it ends. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — source values, terminal notifications and cancellation events. |
+| **Output** | T* — original values; cleanup is a separate effect, not an emitted value. |
+| **Control** | Required cleanup action () → void. |
+| **Trigger** | Connection teardown, whether caused by completion, failure or cancellation. |
+| **State** | No additional semantic accumulator; one registered teardown action per connection. |
+| **Behavior** | Forward source notifications and run the registered cleanup once per connection teardown, including synchronous termination. |
+| **Decision** | Run cleanup at teardown, not at every value and not only on success. Do not await asynchronous return values. |
+| **Completion** | Forward source completion; teardown invokes cleanup. |
+| **Failure** | Forward source failure; teardown invokes cleanup. A throwing teardown action is not an ordinary downstream stream error. |
+| **Cancellation** | Downstream cancellation closes the source connection and invokes registered cleanup; cleanup does not itself guarantee physical abort. |
+| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `finalize` |
+| **Version** | 7.8.2 |
+| **Semantic family** | OBS |
+| **Strategy** | OBS.Connection |
+| **Variant** | Observe every subscription teardown |
+| **Parameterization** | Required callback: () => void. Return value is not emitted or awaited. Operator itself is not deprecated. |
+| **Reviewed scope** | One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat. |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** Pass through the source notifications. Register the callback as a subscriber teardown in a finally block around source subscription. It runs once per registered subscription on complete, error or unsubscribe, including synchronous termination before registration.
+
+**Qualification:** No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.
+
+**Select when:** Use when an action must be performed at teardown regardless of how this subscription ends.
+
+**Exclude when:** Do not use for success-only behavior, a replacement value, or cancellation itself. A cleanup action does not imply external work is physically aborted.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| Loading indicator | Stop the loading indicator even on cancellation | Request results and connection lifecycle | Forward normal results; stop indicator on successful completion, failure or unsubscribe |
+
+## Related behavior
+
+- [tap](tap.md) — contrast or alternative within related behavior. tap can also have a finalize hook; finalize directly expresses the all-teardown action.
+- [ignoreElements](ignoreElements.md) — contrast or alternative within related behavior. Both relate to completion, but finalize preserves next and acts even on cancellation.
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/727085b48363ad46b98b81be1ae80c123a8ad4e1/knowledge/rkus.json) — record `operator.finalize`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/finalize.ts) — implementation blob `12821fd23b49fcad09fc0797b132a478bfd0f2dd`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/finalize-spec.ts).
+- **Validation note:** Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. No legacy fingerprint in the imported snapshot; absence explicitly retained.
+
+[← Catalog](README.md) · [RKU project](../README.md)

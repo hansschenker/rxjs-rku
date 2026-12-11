@@ -1,0 +1,68 @@
+# Terminal accumulation
+
+**Reactive Knowledge Unit** · `operator.reduce`
+
+> Summarize a sequence and expose its final accumulated state.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Intention** | Summarize a sequence and expose its final accumulated state. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — source values and terminal signals. |
+| **Output** | S? — final accumulated result on normal completion; exactly one for seeded successful completion. |
+| **Control** | Accumulator (S, T, index) → S; optional initial state (seed). |
+| **Trigger** | Each incoming value updates state; normal completion releases the result. |
+| **State** | Current accumulated state, initialization flag and input index. |
+| **Behavior** | Accumulate as values arrive; without seed, initialize from the first value. Withhold the accumulated state until normal completion. |
+| **Decision** | Final result requires normal source completion. No final output on failure, cancellation or a non-completing source. |
+| **Completion** | Emit the accumulated result then complete; seeded empty input emits seed, unseeded empty input completes without a value. |
+| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
+| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `reduce` |
+| **Version** | 7.8.2 |
+| **Semantic family** | VAL |
+| **Strategy** | VAL.Accumulate |
+| **Variant** | Terminal accumulation |
+| **Parameterization** | accumulator required; optional seed (including explicitly supplied undefined); index provided. |
+| **Reviewed scope** | Optional seed, with empty-source qualification |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** Maintain accumulated state as source values arrive, but withhold it until normal completion; seeded empty input emits the seed, unseeded empty input completes without a next.
+
+**Qualification:** No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.
+
+**Select when:** Use when a terminal aggregate is required and the source is expected to complete.
+
+**Exclude when:** Intermediate states must be emitted, or no completion boundary is available for the desired result.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| Finance | Calculate final invoice total | Invoice lines | Final total when the finite source completes |
+| Analytics | Summarize a completed session | Session events | Single summary on normal completion |
+
+## Related behavior
+
+- [scan](scan.md) — alternative strategy or behavior variant. Retain accumulation state over source values
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/727085b48363ad46b98b81be1ae80c123a8ad4e1/knowledge/rkus.json) — record `operator.reduce`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/reduce.ts) — implementation blob `5ee565e9d0be00d0036f4747a990045ff0048fb3`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/reduce-spec.ts).
+- **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.
+
+[← Catalog](README.md) · [RKU project](../README.md)

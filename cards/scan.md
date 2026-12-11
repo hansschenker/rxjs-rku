@@ -1,0 +1,68 @@
+# Incremental accumulation
+
+**Reactive Knowledge Unit** · `operator.scan`
+
+> Maintain state and expose every successive state as values arrive.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Intention** | Maintain state and expose every successive state as values arrive. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — source values and terminal signals. |
+| **Output** | S* — successive accumulated states; without a seed the first input is emitted as initial state. |
+| **Control** | Accumulator (S, T, index) → S; optional initial state (seed). |
+| **Trigger** | Each incoming value; source completion or failure. |
+| **State** | Current accumulated state, initialization flag and input index. |
+| **Behavior** | Combine each input with the current state and emit the new state. With no seed, take the first input as state without invoking the accumulator. |
+| **Decision** | Emit on each input; do not emit the seed by itself. |
+| **Completion** | On source completion. Empty input emits no state, including when seeded. |
+| **Failure** | Propagate unhandled failure and tear down the connection. User-supplied functions can fail. |
+| **Cancellation** | Closing the downstream connection tears down upstream and any retained work; no final result is implied by cancellation. |
+| **Scheduling** | No scheduling introduced; reactions follow incoming events. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `scan` |
+| **Version** | 7.8.2 |
+| **Semantic family** | VAL |
+| **Strategy** | VAL.Accumulate |
+| **Variant** | Incremental accumulation |
+| **Parameterization** | accumulator required; optional seed (including explicitly supplied undefined); index provided. |
+| **Reviewed scope** | Optional seed, with empty-source qualification |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** Combine the previous accumulated state with each incoming value; emit the resulting state. Without a seed, the first value becomes state and is emitted without calling the accumulator.
+
+**Qualification:** Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.
+
+**Select when:** Use when incremental state updates must be observable before source completion.
+
+**Exclude when:** Only a final result on source completion is required, or an inner-Observable accumulator is required.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| Business | Maintain current shopping cart | Cart actions | Updated cart on each action |
+| Finance | Maintain a running balance | Transactions | New accumulated balance per transaction |
+
+## Related behavior
+
+- [reduce](reduce.md) — alternative strategy or behavior variant. Retain accumulation state over source values
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/727085b48363ad46b98b81be1ae80c123a8ad4e1/knowledge/rkus.json) — record `operator.scan`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts) — implementation blob `ce30695cdcddf7572215b16d2dbad1748f097d3f`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/scan-spec.ts).
+- **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.
+
+[← Catalog](README.md) · [RKU project](../README.md)

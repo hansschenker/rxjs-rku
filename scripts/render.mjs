@@ -1,0 +1,75 @@
+// Dependency-free, deterministic renderer. Use the exact source snapshot in data/source.json.
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { resolve, join } from "node:path";
+import { createHash } from "node:crypto";
+
+function renderCatalog(records,facets,manifest){
+  const dimensions=[["intention","Intention"],["input","Input"],["output","Output"],["control","Control"],["trigger","Trigger"],["state","State"],["behavior","Behavior"],["decision","Decision"],["completion","Completion"],["failure","Failure"],["cancellation","Cancellation"],["scheduling","Scheduling"],["sharing","Sharing"]];
+  const cell=v=>String(v).replace(/\|/g,"\\|").replace(/\r?\n/g," ");
+  const table=rows=>["| Dimension | Description |","| --- | --- |",...rows.map(([k,v])=>`| **${cell(k)}** | ${cell(v)} |`)].join("\n");
+  if(!Array.isArray(records)||records.length!==manifest.recordCount)throw Error("RKU count differs from source manifest");
+  const ids=new Set(records.map(r=>r.id));
+  if(ids.size!==records.length||Object.keys(facets).length!==ids.size||Object.keys(facets).some(id=>!ids.has(id)))throw Error("RKU IDs and reviewed facet IDs must match one-to-one");
+  const sourceUrl=`https://github.com/${manifest.repository}/blob/${manifest.commit}/${manifest.path}`;
+  const out={};
+  const sorted=[...records].sort((a,b)=>a.semanticIdentity.operator.localeCompare(b.semanticIdentity.operator,"en"));
+  const index=["# Reactive Knowledge Unit catalog","",`**${records.length} canonical RKUs · RxJS ${manifest.rxjsVersion} · registry ${manifest.dimensionRegistryVersion}**`,"","Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.","",`Canonical snapshot: [rkus.json](${sourceUrl}) · [source manifest](../data/source.json).`,"","| Behavior | RxJS binding | RKU ID | Status |","| --- | --- | --- | --- |"];
+  for(const r of sorted){
+    const d=facets[r.id],s=r.semanticIdentity,e=r.evidence,v=r.semanticVector;
+    if(!d||typeof d.title!=="string"||!d.title.trim()||dimensions.some(([key])=>typeof d[key]!=="string"||!d[key].trim()))throw Error("Missing required neutral facet: "+r.id);
+    if(r.rxjsVersion!==manifest.rxjsVersion||r.dimensionRegistryVersion!==manifest.dimensionRegistryVersion)throw Error("Source version mismatch: "+r.id);
+    const name=s.operator;
+    if(!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name))throw Error("Unsafe operator name: "+name);
+    const path=`cards/${name}.md`;
+    if(out[path])throw Error("Duplicate card path: "+path);
+    const rows=dimensions.map(([key,label])=>[label,d[key]]);
+    rows.splice(1,0,["Topology",`${s.externalTopology} external data-flow ports`]);
+    const examples=(r.domainExamples??[]).map(ex=>`| ${cell(ex.domain)} | ${cell(ex.businessIntention)} | ${cell(ex.incoming)} | ${cell(ex.expected)} |`);
+    const neighbors=(r.semanticNeighbors??[]).map(n=>{const target=records.find(x=>x.id===n.id);return `- ${target?`[${target.semanticIdentity.operator}](${target.semanticIdentity.operator}.md)`:`\`${n.id}\``} — ${n.relationship}. ${n.sharedBehavior}`;});
+    out[path]=[
+      `# ${d.title}`,"",`**Reactive Knowledge Unit** · \`${r.id}\``,"",
+      "> "+d.intention,"","## Technology-neutral behavior","",
+      table(rows),"","Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.","",
+      "## Implementation binding — RxJS","",
+      table([["Operator","`"+name+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
+      "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
+      "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
+      "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
+      "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
+      "## Provenance","",
+      `- [Canonical RKU JSON](${sourceUrl}) — record \`${r.id}\`, schema ${r.schemaVersion}.`,
+      `- [Semantic template](${r.template.url}) — template blob \`${r.template.blob}\`.`,
+      `- [Pinned implementation](${e.implementation.url}) — implementation blob \`${e.implementation.blob}\`.`,
+      `- [Upstream test reference](${e.upstreamTestReference}).`,
+      `- **Validation note:** ${e.validationNote}`,"",
+      "[← Catalog](README.md) · [RKU project](../README.md)",""
+    ].join("\n");
+    index.push(`| [${cell(d.title)}](${name}.md) | \`${name}\` | \`${r.id}\` | ${cell(r.validationStatus)} |`);
+  }
+  index.push("","[Project overview](../README.md)","");
+  out["cards/README.md"]=index.join("\n");
+  return out;
+}
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const [sourceFile, flag, ...extra] = process.argv.slice(2);
+if (!sourceFile || extra.length || (flag && flag !== "--check")) throw Error("Usage: node scripts/render.mjs /path/to/rkus.json [--check]");
+const readJSON = path => JSON.parse(readFileSync(join(root, path), "utf8"));
+const manifest = readJSON("data/source.json");
+const facets = readJSON("data/behavior-facets.json");
+const raw = readFileSync(resolve(sourceFile));
+const actualBlob = createHash("sha1").update("blob " + raw.length + "\0").update(raw).digest("hex");
+if (actualBlob !== manifest.blob) throw Error("Source JSON blob mismatch: expected " + manifest.blob + ", got " + actualBlob);
+const files = renderCatalog(JSON.parse(raw.toString("utf8")), facets, manifest);
+const dir = join(root, "cards");
+mkdirSync(dir, { recursive: true });
+const unexpected = readdirSync(dir).filter(name => name.endsWith(".md") && !Object.hasOwn(files, "cards/" + name));
+if (unexpected.length) throw Error("Unexpected card files: " + unexpected.join(", "));
+for (const [path, content] of Object.entries(files)) {
+  const target = join(root, path);
+  if (flag === "--check") {
+    if (readFileSync(target, "utf8") !== content) throw Error("Stale card: " + path);
+  } else writeFileSync(target, content, "utf8");
+}
+console.log((flag === "--check" ? "Checked " : "Rendered ") + manifest.recordCount + " RKU cards and index.");
