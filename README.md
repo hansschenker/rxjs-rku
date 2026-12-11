@@ -12,6 +12,35 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
+## VitePress documentation site
+
+The documentation site renders the existing `cards/*.md` and catalog into generated website pages. Navigation is grouped by behavioral family from `data/behavior-facets.json`; VitePress provides local full-text search, responsive navigation, previous/next links and a page outline. No new copy of the semantic descriptions is maintained.
+
+### Local development
+
+Requires Node.js 20 or newer.
+
+```sh
+npm install
+npm run docs:test
+npm run dev
+```
+
+Open the URL printed by VitePress (normally `http://localhost:5173/rxjs-rku/`). To build and preview:
+
+```sh
+npm run build
+npm run preview
+```
+
+The site uses VitePress 1.6.4 with its compatible Vite 5.4 dependency range. Generated pages and navigation are excluded from Git. Each dev/build invocation prepares the site from the current cards; restart the dev command after adding or changing canonical cards/facets. The catalog consistency check in the synchronization rule below remains separate and authoritative.
+
+### GitHub Pages
+
+Intended website: https://hansschenker.github.io/rxjs-rku/
+
+In repository Settings → Pages → Build and deployment → Source, select **GitHub Actions**. The website is only live after a successful deployment. Build output: `site/.vitepress/dist`.
+
 ## Card contract
 
 Every RKU begins with exactly ten fields, in the following order:
