@@ -64,10 +64,11 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 - [takeUntil](takeUntil.md) — contrast or alternative selection/lifetime policy. Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior.
 - [filter](filter.md) — contrast or alternative selection/lifetime policy. Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior.
 - [first](first.md) — contrast or alternative selection/lifetime policy. Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior.
+- [skipWhile](skipWhile.md) — complementary value selection; different lifetime policy. Same boundary mechanism; retain the complementary portion under a common trace, with distinct execution/termination rules.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/ef7f30cf3e71ed7d6d1754054c336e0a0160379c/knowledge/rkus.json) — record `operator.takeWhile`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6fc2fa638fee65eaebb4299e13b4d931de69383d/knowledge/rkus.json) — record `operator.takeWhile`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts) — implementation blob `b48e34c06e39955e6cfad9f9a8c27b07f0f59e23`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeWhile-spec.ts).

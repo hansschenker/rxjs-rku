@@ -65,7 +65,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/ef7f30cf3e71ed7d6d1754054c336e0a0160379c/knowledge/rkus.json) — record `operator.tap`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6fc2fa638fee65eaebb4299e13b4d931de69383d/knowledge/rkus.json) — record `operator.tap`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/tap.ts) — implementation blob `bc6243e9ef5d3879d2a7eef7665545df6d7a9a1e`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/tap-spec.ts).

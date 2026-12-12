@@ -1,0 +1,76 @@
+# Skip a suffix
+
+**Reactive Knowledge Unit** · `operator.skipLast`
+
+> Exclude the last N values while delivering earlier values as soon as their eligibility is known.
+
+## Technology-neutral behavior
+
+| Dimension | Description |
+| --- | --- |
+| **Primary family** | Lifetime — Skipping |
+| **Transformation** | Cardinality and emission timing — exclude the trailing N values without collecting the entire sequence. |
+| **Topology** | 1 → 1 external data-flow ports |
+| **Input** | T* — source values and terminal signals. |
+| **Output** | T* — original values except the final N, in arrival order. |
+| **Control** | Fixed count N of subsequent emissions. N <= 0 is identity. |
+| **Time dependency** | A retained value becomes eligible after N later source next events; no duration or scheduler is introduced. |
+| **Internal state** | Ring buffer of N values plus seen-value count, for finite positive integer N. |
+| **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
+| **Cancellation** | Discard buffered values on completion, failure or downstream cancellation; never flush them. |
+
+Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
+
+## Behavioral contract
+
+**Behavior:** Fill the ring buffer. For each later input, replace the oldest entry and forward that old value. Update state before forwarding to preserve reentrant behavior.
+
+**Decision:** N later arrivals establish that the oldest retained value is not part of the trailing N.
+
+**Completion:** Complete with the source; discard the remaining ring buffer.
+
+**Failure:** Propagate source error without emitting buffered suffix.
+
+## Implementation binding — RxJS
+
+| Dimension | Description |
+| --- | --- |
+| **Operator** | `skipLast` |
+| **Version** | 7.8.2 |
+| **Semantic family** | LIF |
+| **Strategy** | LIF.Skip |
+| **Variant** | Skip a suffix |
+| **Parameterization** | Required count; finite positive integer in vector. N <= 0 is identity (same source description). Nonintegral, NaN or infinite count outside reviewed scope. |
+| **Reviewed scope** | Finite positive integer N; nonpositive identity variant separately documented. |
+| **Validation status** | reviewed |
+
+**Canonical behavior:** For positive integer N, fill a ring buffer of N values; each later source next replaces and releases the oldest retained value. Preserve order. Update the buffer before forwarding to support reentrant source emissions. On completion or failure discard retained suffix; cancellation does not flush it.
+
+**Qualification:** N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.
+
+**Select when:** Exclude the last N values while delivering earlier values as soon as they are known not to belong to that suffix. N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.
+
+**Exclude when:** Require immediate delivery of every retained value at its original emission time or require last N values on completion.
+
+## Domain examples
+
+| Domain | Intention | Input | Expected output |
+| --- | --- | --- | --- |
+| Telemetry | exclude trailing records | Sensor log | Deliver each reading after N more arrive; discard final N. |
+
+## Related behavior
+
+- [takeLast](takeLast.md) — complementary value selection; different lifetime policy. Same boundary mechanism; retain the complementary portion under a common trace, with distinct execution/termination rules.
+- [skip](skip.md) — contrast or alternative selection/lifetime policy. Select or exclude values by a sequence boundary or predicate; distinguish opening, closing, lag and positional policies.
+- [take](take.md) — contrast or alternative selection/lifetime policy. Select or exclude values by a sequence boundary or predicate; distinguish opening, closing, lag and positional policies.
+- [reduce](reduce.md) — contrast or alternative selection/lifetime policy. Select or exclude values by a sequence boundary or predicate; distinguish opening, closing, lag and positional policies.
+
+## Provenance
+
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6fc2fa638fee65eaebb4299e13b4d931de69383d/knowledge/rkus.json) — record `operator.skipLast`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipLast.ts) — implementation blob `e0f75b596c32946289098eb47489d7c88a11d493`.
+- [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/skipLast-spec.ts).
+- **Validation note:** Pinned implementation inspected and upstream test cases reviewed; scoped OP-03 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only.
+
+[← Catalog](README.md) · [RKU project](../README.md)
