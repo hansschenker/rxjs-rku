@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-16 (86 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-17 (91 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -123,3 +123,7 @@ Five new cards: [timeInterval](cards/timeInterval.md), [timestamp](cards/timesta
 ## OP-16 — Recovery and repetition
 
 Five new cards: [catchError](cards/catchError.md), [retry](cards/retry.md), [repeat](cards/repeat.md), [onErrorResumeNextWith](cards/onErrorResumeNextWith.md), [retryWhen](cards/retryWhen.md). Registry 0.18.0 includes a separate recovery profile for trigger, target, permission and budget. All 86 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/a5b041a81f44b7fc632ec0a86329badb16f1ca78/knowledge/rkus.json). See [OP-16 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-16.md); native verification is separate.
+
+## OP-17 — Sharing and Notification Protocol
+
+Five new cards: [share](cards/share.md), [shareReplay](cards/shareReplay.md), [connect](cards/connect.md), [materialize](cards/materialize.md), [dematerialize](cards/dematerialize.md). Registry 0.19.0 adds separate sharing and notification representation profiles. All 91 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/a8f060d5f2f2379afd2455623f87f93f06faf635/knowledge/rkus.json). See [OP-17 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-17.md); native verification is separate.

@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**86 canonical RKUs · RxJS 7.8.2 · registry 0.18.0**
+**91 canonical RKUs · RxJS 7.8.2 · registry 0.19.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a5b041a81f44b7fc632ec0a86329badb16f1ca78/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a8f060d5f2f2379afd2455623f87f93f06faf635/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -21,12 +21,14 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a5
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
 | [Connect fixed inputs in sequence](concatWith.md) | `concatWith` | `operator.concatWith` | reviewed |
+| [Distribute one execution within a selector scope](connect.md) | `connect` | `operator.connect` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
 | [Release the latest value after its selected quiet boundary](debounce.md) | `debounce` | `operator.debounce` | reviewed |
 | [Release the latest value after fixed silence](debounceTime.md) | `debounceTime` | `operator.debounceTime` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
 | [Shift every occurrence by a fixed duration or due date](delay.md) | `delay` | `operator.delay` | reviewed |
 | [Release each occurrence on its selected Control Source](delayWhen.md) | `delayWhen` | `operator.delayWhen` | reviewed |
+| [Decode notification values into protocol signals](dematerialize.md) | `dematerialize` | `operator.dematerialize` | reviewed |
 | [Suppress previously seen keys](distinct.md) | `distinct` | `operator.distinct` | reviewed |
 | [Suppress unchanged emitted keys](distinctUntilChanged.md) | `distinctUntilChanged` | `operator.distinctUntilChanged` | reviewed |
 | [Suppress unchanged property values](distinctUntilKeyChanged.md) | `distinctUntilKeyChanged` | `operator.distinctUntilKeyChanged` | reviewed |
@@ -46,6 +48,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a5
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
+| [Encode protocol notifications as data](materialize.md) | `materialize` | `operator.materialize` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
@@ -64,6 +67,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a5
 | [Release fresh latest value on periodic clock ticks](sampleTime.md) | `sampleTime` | `operator.sampleTime` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |
 | [Compare ordered sequences](sequenceEqual.md) | `sequenceEqual` | `operator.sequenceEqual` | reviewed |
+| [Distribute live values across consumers](share.md) | `share` | `operator.share` | reviewed |
+| [Distribute execution with retained history](shareReplay.md) | `shareReplay` | `operator.shareReplay` | reviewed |
 | [Require exactly one eligible value](single.md) | `single` | `operator.single` | reviewed |
 | [Skip a prefix](skip.md) | `skip` | `operator.skip` | reviewed |
 | [Skip a suffix](skipLast.md) | `skipLast` | `operator.skipLast` | reviewed |

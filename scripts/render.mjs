@@ -53,6 +53,17 @@ function renderCatalog(records,facets,manifest){
         table([["Trigger","`"+v.values["recovery.trigger"]+"`"],["Target","`"+v.values["recovery.target"]+"`"],["Permission","`"+v.values["recovery.permission"]+"`"],["Budget","`"+v.values["recovery.budget"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
         `[OP-16 recovery analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.`,""
       ] : []),
+      ...(v.values["sharing.scope"] && !["notApplicable","not-classified"].includes(v.values["sharing.scope"]) ? [
+        "## Sharing profile","",
+        "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
+        table([["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
+        `[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
+      ] : []),
+      ...(v.values["protocol.representationPolicy"] && !["notApplicable","not-classified"].includes(v.values["protocol.representationPolicy"]) ? [
+        "## Notification representation profile","",
+        table([["Representation","`"+v.values["protocol.representationPolicy"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
+        `[OP-17 notification analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — protocol, data and terminal semantics.`,""
+      ] : []),
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",
