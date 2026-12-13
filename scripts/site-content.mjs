@@ -29,6 +29,7 @@ export function createSite({ cards, facets, manifest, readme, home }) {
   pages["cards/index.md"] = rewriteCardLinks(cards["README.md"]);
   pages["guide/index.md"] = readme
     .replaceAll("](cards/README.md)", "](../cards/index.md)")
+    .replace(/\]\(cards\/([A-Za-z][A-Za-z0-9]*\.md)\)/g, "](../cards/$1)")
     .replaceAll("](data/source.json)", "](" + manifestLink + ")");
   const sidebar = [
     { text: "Reactive Knowledge Units", items: [{ text: "Catalog", link: "/cards/" }, { text: "The RKU concept & template", link: "/guide/" }] },
