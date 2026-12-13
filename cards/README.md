@@ -1,13 +1,14 @@
 # Reactive Knowledge Unit catalog
 
-**66 canonical RKUs · RxJS 7.8.2 · registry 0.14.0**
+**71 canonical RKUs · RxJS 7.8.2 · registry 0.15.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/28c7b1506b0ba2e95c62fdc5b7dedd50717f93e7/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f80d05fb823a00bac64c1e4681591a694264d068/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
+| [Release latest value at the active interval boundary](audit.md) | `audit` | `operator.audit` | reviewed |
 | [Collect until an external release signal](buffer.md) | `buffer` | `operator.buffer` | reviewed |
 | [Collect values in count-based batches](bufferCount.md) | `bufferCount` | `operator.bufferCount` | reviewed |
 | [Collect values in scheduled time batches](bufferTime.md) | `bufferTime` | `operator.bufferTime` | reviewed |
@@ -19,6 +20,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/28
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
 | [Connect fixed inputs in sequence](concatWith.md) | `concatWith` | `operator.concatWith` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
+| [Release the latest value after its selected quiet boundary](debounce.md) | `debounce` | `operator.debounce` | reviewed |
+| [Release the latest value after fixed silence](debounceTime.md) | `debounceTime` | `operator.debounceTime` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
 | [Suppress previously seen keys](distinct.md) | `distinct` | `operator.distinct` | reviewed |
 | [Suppress unchanged emitted keys](distinctUntilChanged.md) | `distinctUntilChanged` | `operator.distinctUntilChanged` | reviewed |
@@ -63,6 +66,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/28
 | [Take until a signal](takeUntil.md) | `takeUntil` | `operator.takeUntil` | reviewed |
 | [Take while a condition holds](takeWhile.md) | `takeWhile` | `operator.takeWhile` | reviewed |
 | [Observe without replacing](tap.md) | `tap` | `operator.tap` | reviewed |
+| [Limit emissions with a selected suppression interval](throttle.md) | `throttle` | `operator.throttle` | reviewed |
+| [Limit emissions with a fixed suppression duration](throttleTime.md) | `throttleTime` | `operator.throttleTime` | reviewed |
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
