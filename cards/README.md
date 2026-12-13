@@ -1,16 +1,18 @@
 # Reactive Knowledge Unit catalog
 
-**46 canonical RKUs · RxJS 7.8.2 · registry 0.10.0**
+**51 canonical RKUs · RxJS 7.8.2 · registry 0.11.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/562b598d90570359b17043823595ea27ee5caaff/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
 | [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` | `operator.combineLatestAll` | reviewed |
+| [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
+| [Connect fixed inputs in sequence](concatWith.md) | `concatWith` | `operator.concatWith` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
 | [Suppress previously seen keys](distinct.md) | `distinct` | `operator.distinct` | reviewed |
@@ -33,6 +35,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/76
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
+| [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
@@ -54,5 +57,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/76
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
+| [Sample auxiliary latest values on a primary trigger](withLatestFrom.md) | `withLatestFrom` | `operator.withLatestFrom` | reviewed |
+| [Pair input values by position](zipWith.md) | `zipWith` | `operator.zipWith` | reviewed |
 
 [Project overview](../README.md)
