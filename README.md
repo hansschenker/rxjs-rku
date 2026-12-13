@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 103 canonical records covering 106 reviewed public operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 108 canonical records covering 111 reviewed public operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -139,3 +139,7 @@ New canonical cards: [repeatWhen](cards/repeatWhen.md) and [timeoutWith](cards/t
 ## OP-20 — Explicit Activation and Multicasting
 
 Five new cards: [multicast](cards/multicast.md), [publish](cards/publish.md), [publishBehavior](cards/publishBehavior.md), [publishLast](cards/publishLast.md), [publishReplay](cards/publishReplay.md). Explicit upstream activation, observation lifetime, connector retention and reset are distinct. Official API deprecation is metadata, not semantic exclusion in RxJS 7.8.2. All 103 cards pin [registry 0.22.0](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/knowledge/rkus.json). [OP-20 report](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/docs/OP-20.md). [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49116186390) and [catalog CI](https://github.com/hansschenker/rxjs-rku/actions/runs/49116322818) passed; the exact committed renderer reproduced the identical tree for all 103 cards and index. Pages deployment not verified.
+
+## OP-21 — Pipeable Combination Operators
+
+Five new cards: [combineLatest](cards/combineLatest.md), [concat](cards/concat.md), [merge](cards/merge.md), [race](cards/race.md), [zip](cards/zip.md). Their default coordination semantics match the modern With forms; optional public parameterization is separately classified. Root static functions remain outside the reviewed scope. All 108 cards pin [registry 0.23.0](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/knowledge/rkus.json). [OP-21 report](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/docs/OP-21.md). Deterministic rendering completed; CI and deployment are separate.

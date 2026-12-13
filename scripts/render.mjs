@@ -71,6 +71,12 @@ function renderCatalog(records,facets,manifest){
         table([["Projection mode","`"+v.values["projection.mode"]+"`"],["Output role","`"+v.values["projection.outputRole"]+"`"],["Legacy result selector","`"+v.values["projection.legacyResultSelector"]+"`"]]),"",
         `[OP-18 specialization analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-18.md) — generalization, fixed projection and migration qualifications.`,""
       ] : []),
+      ...(v.values["coordination.apiParameterization"] && v.values["coordination.apiParameterization"]!=="not-classified" ? [
+        "## Combination parameterization profile","",
+        "The public parameterization capability is distinct from the active default coordination policy. A supported optional parameter does not imply its use.","",
+        table([["Parameterization capability","`"+v.values["coordination.apiParameterization"]+"`"]]),"",
+        `[OP-21 pipeable combination analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-21.md).`,""
+      ] : []),
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",

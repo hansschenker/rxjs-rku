@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**103 canonical RKUs · RxJS 7.8.2 · registry 0.22.0**
+**108 canonical RKUs · RxJS 7.8.2 · registry 0.23.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -16,8 +16,10 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d
 | [Collect between independently signaled openings and closings](bufferToggle.md) | `bufferToggle` | `operator.bufferToggle` | reviewed |
 | [Collect with a regenerated closing signal](bufferWhen.md) | `bufferWhen` | `operator.bufferWhen` | reviewed |
 | [Replace a failed execution](catchError.md) | `catchError` | `operator.catchError` | reviewed |
+| [Coordinate latest values with optional result projection](combineLatest.md) | `combineLatest` | `operator.combineLatest` | reviewed |
 | [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` / `combineAll` (alias) | `operator.combineLatestAll` | reviewed |
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
+| [Connect ordered inputs with optional admission scheduling](concat.md) | `concat` | `operator.concat` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
 | [Queue subscriptions to a fixed inner description](concatMapTo.md) | `concatMapTo` | `operator.concatMapTo` | reviewed |
@@ -52,6 +54,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d
 | [Project every occurrence to a fixed value](mapTo.md) | `mapTo` | `operator.mapTo` | reviewed |
 | [Encode protocol notifications as data](materialize.md) | `materialize` | `operator.materialize` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
+| [Connect inputs with configurable concurrent capacity](merge.md) | `merge` | `operator.merge` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` / `flatMap` (alias) | `operator.mergeMap` | reviewed |
 | [Overlap subscriptions to a fixed inner description](mergeMapTo.md) | `mergeMapTo` | `operator.mergeMapTo` | reviewed |
@@ -67,6 +70,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d
 | [Broadcast initial and current values with explicit activation](publishBehavior.md) | `publishBehavior` | `operator.publishBehavior` | reviewed |
 | [Broadcast final successful value with explicit activation](publishLast.md) | `publishLast` | `operator.publishLast` | reviewed |
 | [Broadcast retained history with explicit activation](publishReplay.md) | `publishReplay` | `operator.publishReplay` | reviewed |
+| [Select first-notifying source with list normalization](race.md) | `race` | `operator.race` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
@@ -109,6 +113,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d
 | [Expose independently opened and closed live chunks](windowToggle.md) | `windowToggle` | `operator.windowToggle` | reviewed |
 | [Expose live chunks with regenerated closing controls](windowWhen.md) | `windowWhen` | `operator.windowWhen` | reviewed |
 | [Sample auxiliary latest values on a primary trigger](withLatestFrom.md) | `withLatestFrom` | `operator.withLatestFrom` | reviewed |
+| [Pair positions with optional result projection](zip.md) | `zip` | `operator.zip` | reviewed |
 | [Collect inner inputs then pair their values by position](zipAll.md) | `zipAll` | `operator.zipAll` | reviewed |
 | [Pair input values by position](zipWith.md) | `zipWith` | `operator.zipWith` | reviewed |
 
