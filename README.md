@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-13 (71 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-14 (76 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -63,6 +63,10 @@ Primary family is a human-readable behavioral label; the canonical family and st
 The title and intention introduce the ten-field card; detailed behavior, decision, completion, failure, implementation binding, evidence and examples remain separate sections. The compact card is not a substitute for the full semantic contract. From registry 0.8.0, a separate **Completion profile** presents the four canonical completion dimensions (Origin, Condition, Action, Knowledge) directly from the RKU semantic vector. It does not change the established ten-field technology-neutral table. See the [Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/main/docs/reactive-completion-model.md).
 
 Control is deliberately distinct from input: a predicate, projection, configuration value or separate control signal governs the handling of the data. No extra data-flow port is implied by a function parameter.
+
+### Temporal behavior profile
+
+The ten OP-13/14 temporal gating/shifting cards include a separate scoped profile of behavior, pending delivery, value/time sensitivity and occurrence preservation, taken from canonical registry 0.16.0. The established ten-field card and completion profile are unchanged. Other RKUs are not classified on these five new dimensions in the canonical RAG snapshot. See [OP-14](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/docs/OP-14.md) and [RSM](https://github.com/hansschenker/rxjs-rsm).
 
 ## One knowledge unit, two representations
 

@@ -41,6 +41,12 @@ function renderCatalog(records,facets,manifest){
       "## Completion profile","","The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
       table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
       `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
+      ...(v.values["temporal.behavior"] && v.values["temporal.behavior"]!=="not-classified" ? [
+        "## Temporal behavior profile","",
+        "Scoped classifications derived from the time-value Sensitivity axis and occurrence preservation distinction; neither implies payload invertibility or immunity to cancellation.","",
+        table([["Behavior","`"+v.values["temporal.behavior"]+"`"],["Pending delivery","`"+v.values["temporal.pendingPolicy"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
+        "[Reactive Semantic Matrix — Sensitivity and lossiness](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/README.md). Read the qualified behavior for parameter and completion conditions.",""
+      ] : []),
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",

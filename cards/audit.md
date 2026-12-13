@@ -63,7 +63,21 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `wait-pending-duration-on-data-complete-or-drop-on-control-complete` |
 | **Knowledge** | `data-ended-pending-release-may-remain` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f80d05fb823a00bac64c1e4681591a694264d068/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+
+## Temporal behavior profile
+
+Scoped classifications derived from the time-value Sensitivity axis and occurrence preservation distinction; neither implies payload invertibility or immunity to cancellation.
+
+| Dimension | Description |
+| --- | --- |
+| **Behavior** | `gating` |
+| **Pending delivery** | `single-latest-slot` |
+| **Value sensitivity** | `yes` |
+| **Time sensitivity** | `yes` |
+| **Occurrence preservation** | `potentially-lossy` |
+
+[Reactive Semantic Matrix — Sensitivity and lossiness](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/README.md). Read the qualified behavior for parameter and completion conditions.
 
 ## Domain examples
 
@@ -77,10 +91,13 @@ The incoming normal completion event, its condition, action and knowledge are cl
 - [debounceTime](debounceTime.md) — contrast control origin, renewal or emission policy. Compare duration initiation, busy arrivals, release triggers, control completion and termination.
 - [throttle](throttle.md) — contrast control origin, renewal or emission policy. Compare duration initiation, busy arrivals, release triggers, control completion and termination.
 - [throttleTime](throttleTime.md) — contrast control origin, renewal or emission policy. Compare duration initiation, busy arrivals, release triggers, control completion and termination.
+- [auditTime](auditTime.md) — contrast temporal activation, pending state or release policy. Compare control activation, release permission, occurrence preservation, completion and cancellation.
+- [sample](sample.md) — contrast temporal activation, pending state or release policy. Compare control activation, release permission, occurrence preservation, completion and cancellation.
+- [delayWhen](delayWhen.md) — contrast temporal activation, pending state or release policy. Compare control activation, release permission, occurrence preservation, completion and cancellation.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f80d05fb823a00bac64c1e4681591a694264d068/knowledge/rkus.json) — record `operator.audit`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/knowledge/rkus.json) — record `operator.audit`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/audit.ts) — implementation blob `da138008627cbcff055e51ddf418484c0cc4beff`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/audit-spec.ts).

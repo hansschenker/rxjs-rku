@@ -1,14 +1,15 @@
 # Reactive Knowledge Unit catalog
 
-**71 canonical RKUs · RxJS 7.8.2 · registry 0.15.0**
+**76 canonical RKUs · RxJS 7.8.2 · registry 0.16.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f80d05fb823a00bac64c1e4681591a694264d068/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
 | [Release latest value at the active interval boundary](audit.md) | `audit` | `operator.audit` | reviewed |
+| [Release latest at a data-activated time boundary](auditTime.md) | `auditTime` | `operator.auditTime` | reviewed |
 | [Collect until an external release signal](buffer.md) | `buffer` | `operator.buffer` | reviewed |
 | [Collect values in count-based batches](bufferCount.md) | `bufferCount` | `operator.bufferCount` | reviewed |
 | [Collect values in scheduled time batches](bufferTime.md) | `bufferTime` | `operator.bufferTime` | reviewed |
@@ -23,6 +24,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f8
 | [Release the latest value after its selected quiet boundary](debounce.md) | `debounce` | `operator.debounce` | reviewed |
 | [Release the latest value after fixed silence](debounceTime.md) | `debounceTime` | `operator.debounceTime` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
+| [Shift every occurrence by a fixed duration or due date](delay.md) | `delay` | `operator.delay` | reviewed |
+| [Release each occurrence on its selected Control Source](delayWhen.md) | `delayWhen` | `operator.delayWhen` | reviewed |
 | [Suppress previously seen keys](distinct.md) | `distinct` | `operator.distinct` | reviewed |
 | [Suppress unchanged emitted keys](distinctUntilChanged.md) | `distinctUntilChanged` | `operator.distinctUntilChanged` | reviewed |
 | [Suppress unchanged property values](distinctUntilKeyChanged.md) | `distinctUntilKeyChanged` | `operator.distinctUntilKeyChanged` | reviewed |
@@ -50,6 +53,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f8
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
+| [Release fresh latest value on an external signal](sample.md) | `sample` | `operator.sample` | reviewed |
+| [Release fresh latest value on periodic clock ticks](sampleTime.md) | `sampleTime` | `operator.sampleTime` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |
 | [Compare ordered sequences](sequenceEqual.md) | `sequenceEqual` | `operator.sequenceEqual` | reviewed |
 | [Require exactly one eligible value](single.md) | `single` | `operator.single` | reviewed |
