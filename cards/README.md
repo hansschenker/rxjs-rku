@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**108 canonical RKUs · RxJS 7.8.2 · registry 0.23.0**
+**110 canonical RKUs · RxJS 7.8.2 · registry 0.24.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -63,8 +63,9 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/ae
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
-| [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` | `operator.onErrorResumeNextWith` | reviewed |
+| [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` / `onErrorResumeNext` (alias) | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
+| [Describe complementary conditional branches](partition.md) | `partition` | `operator.partition` | reviewed |
 | [Project a fixed nested property path](pluck.md) | `pluck` | `operator.pluck` | reviewed |
 | [Broadcast live with explicit activation](publish.md) | `publish` | `operator.publish` | reviewed |
 | [Broadcast initial and current values with explicit activation](publishBehavior.md) | `publishBehavior` | `operator.publishBehavior` | reviewed |
@@ -73,6 +74,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/ae
 | [Select first-notifying source with list normalization](race.md) | `race` | `operator.race` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
+| [Reference-counted connection lifetime](refCount.md) | `refCount` | `operator.refCount` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
 | [Repeat a completed execution on control permission](repeatWhen.md) | `repeatWhen` | `operator.repeatWhen` | reviewed |
 | [Reconnect to the same source after error](retry.md) | `retry` | `operator.retry` | reviewed |
