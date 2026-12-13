@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `complete-active-windows-and-outer` |
 | **Knowledge** | `data-ended-active-chunks-final` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -82,7 +82,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) — record `operator.windowCount`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/knowledge/rkus.json) — record `operator.windowCount`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/windowCount.ts) — implementation blob `cf24e1bb1ba67c19ecea25ffcc794e13620e1542`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/windowCount-spec.ts).

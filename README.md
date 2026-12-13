@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 98 canonical records covering 101 reviewed public operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 103 canonical records covering 106 reviewed public operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -135,3 +135,7 @@ Five new cards: [mapTo](cards/mapTo.md), [pluck](cards/pluck.md), [concatMapTo](
 ## OP-19 — Exact API aliases, repetition and timeout
 
 New canonical cards: [repeatWhen](cards/repeatWhen.md) and [timeoutWith](cards/timeoutWith.md). Historical API aliases [combineAll → combineLatestAll](cards/combineLatestAll.md), [exhaust → exhaustAll](cards/exhaustAll.md), and [flatMap → mergeMap](cards/mergeMap.md) now appear on their canonical cards and in the catalog. Three aliases contribute to public-name coverage, not the number of distinct RKUs. All 98 cards pin [registry 0.21.0](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json). See [OP-19 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-19.md). Native verification is tracked separately.
+
+## OP-20 — Explicit Activation and Multicasting
+
+Five new cards: [multicast](cards/multicast.md), [publish](cards/publish.md), [publishBehavior](cards/publishBehavior.md), [publishLast](cards/publishLast.md), [publishReplay](cards/publishReplay.md). Explicit upstream activation, observation lifetime, connector retention and reset are distinct. Official API deprecation is metadata, not semantic exclusion in RxJS 7.8.2. All 103 cards pin [registry 0.22.0](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/knowledge/rkus.json). [OP-20 report](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/docs/OP-20.md). Draft; native and catalog CI pending.

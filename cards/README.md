@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**98 canonical RKUs · RxJS 7.8.2 · registry 0.21.0**
+**103 canonical RKUs · RxJS 7.8.2 · registry 0.22.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6d5ce31fa8c00b5b6cdeabe71a2d2426f8ab48fc/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -58,10 +58,15 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/de
 | [Accumulate state through overlapping inner computations](mergeScan.md) | `mergeScan` | `operator.mergeScan` | reviewed |
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
+| [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Project a fixed nested property path](pluck.md) | `pluck` | `operator.pluck` | reviewed |
+| [Broadcast live with explicit activation](publish.md) | `publish` | `operator.publish` | reviewed |
+| [Broadcast initial and current values with explicit activation](publishBehavior.md) | `publishBehavior` | `operator.publishBehavior` | reviewed |
+| [Broadcast final successful value with explicit activation](publishLast.md) | `publishLast` | `operator.publishLast` | reviewed |
+| [Broadcast retained history with explicit activation](publishReplay.md) | `publishReplay` | `operator.publishReplay` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
