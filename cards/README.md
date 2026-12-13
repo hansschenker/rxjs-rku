@@ -1,18 +1,20 @@
 # Reactive Knowledge Unit catalog
 
-**31 canonical RKUs · RxJS 7.8.2 · registry 0.6.0**
+**36 canonical RKUs · RxJS 7.8.2 · registry 0.7.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/c3e5cfb0086baacc32688260b67c56eaa3b330c0/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
+| [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
 | [Suppress previously seen keys](distinct.md) | `distinct` | `operator.distinct` | reviewed |
 | [Suppress unchanged emitted keys](distinctUntilChanged.md) | `distinctUntilChanged` | `operator.distinctUntilChanged` | reviewed |
 | [Suppress unchanged property values](distinctUntilKeyChanged.md) | `distinctUntilKeyChanged` | `operator.distinctUntilKeyChanged` | reviewed |
 | [Select a positional value](elementAt.md) | `elementAt` | `operator.elementAt` | reviewed |
+| [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
 | [Ignore while busy](exhaustMap.md) | `exhaustMap` | `operator.exhaustMap` | reviewed |
 | [Select matching values](filter.md) | `filter` | `operator.filter` | reviewed |
 | [Observe every teardown](finalize.md) | `finalize` | `operator.finalize` | reviewed |
@@ -23,7 +25,9 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/c3
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
+| [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
+| [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |
@@ -39,5 +43,6 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/c3
 | [Take until a signal](takeUntil.md) | `takeUntil` | `operator.takeUntil` | reviewed |
 | [Take while a condition holds](takeWhile.md) | `takeWhile` | `operator.takeWhile` | reviewed |
 | [Observe without replacing](tap.md) | `tap` | `operator.tap` | reviewed |
+| [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 
 [Project overview](../README.md)
