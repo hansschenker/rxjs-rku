@@ -58,7 +58,7 @@ function renderCatalog(records,facets,manifest){
         "## Sharing profile","",
         "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
         table([["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
-        `[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
+        v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
       ] : []),
       ...(v.values["protocol.representationPolicy"] && !["notApplicable","not-classified"].includes(v.values["protocol.representationPolicy"]) ? [
         "## Notification representation profile","",

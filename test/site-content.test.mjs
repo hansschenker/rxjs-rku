@@ -86,3 +86,13 @@ test('OP-19 aliases appear on canonical cards and in catalog without duplicate b
  assert.ok(pages['cards/repeatWhen.md']);
  assert.ok(pages['cards/timeoutWith.md']);
 });
+
+test('OP-20 five explicit activation cards preserve distinct connector policies',()=>{
+ const {pages}=createSite(input);
+ for(const [name,connector] of [['multicast','configurable-subject'],['publish','live-subject'],['publishBehavior','behavior-subject'],['publishLast','async-subject'],['publishReplay','replay-subject']]){
+  const card=pages['cards/'+name+'.md'];
+  assert.ok(card.includes('| **Activation** | `explicit-connect` |'));
+  assert.ok(card.includes('| **Connector** | `'+connector+'` |'));
+  assert.ok(card.includes('OP-20 explicit activation analysis'));
+ }
+});
