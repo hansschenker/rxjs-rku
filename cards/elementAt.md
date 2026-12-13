@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** For nonnegative integer index, filter source values by exact zero-based index, take first selected value and complete. On normal completion before that position, emit explicitly supplied default or signal ArgumentOutOfRangeError. Negative index throws synchronously when creating the operator, even with default.
 
-**Qualification:** Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.
+**Qualification:** Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever. Completion profile (0.8.0): If still active, completion proves the specified position was not observed. No-default profile signals ArgumentOutOfRangeError; explicit default produces a value instead. A negative index throws at construction, independently of completion.
 
 **Select when:** Select exactly the value at a specified zero-based index, requiring a result unless a default is supplied. Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.
 
 **Exclude when:** Need multiple values, first predicate match instead of position, or silent completion when absent.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes-without-required-result` |
+| **Action** | `error-on-absence` |
+| **Knowledge** | `absence-of-position` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -67,8 +80,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.elementAt`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.elementAt`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/elementAt.ts) — implementation blob `47a1d34b1ee78ffd5010efaa1927fa51d5d41820`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/elementAt-spec.ts).
 - **Validation note:** Pinned implementation inspected and upstream test cases reviewed; scoped OP-03 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only.

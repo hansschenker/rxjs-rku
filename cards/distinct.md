@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** For each source value derive its key, check membership in the remembered set, and add and forward only a new key. Optional flush notifier next clears the set; notifier completion alone does not clear or terminate. Source connects before flush notifier; errors from active inputs or selector fail output.
 
-**Qualification:** No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.
+**Qualification:** No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced. Completion profile (0.8.0): Forward source completion without a final value. Vector is the no-flush profile. If optional flush control is supplied, its completion without next neither clears keys nor completes the output.
 
 **Select when:** Forward the first occurrence of each key within the current history epoch. No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.
 
 **Exclude when:** Only adjacent emitted keys should be compared, or equality across two ordered sequences is needed.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes` |
+| **Action** | `propagate` |
+| **Knowledge** | `end-of-input` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -66,8 +79,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.distinct`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.distinct`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinct.ts) — implementation blob `70ed2c235a5ba293d00a0c568d00dc411e9e3c3e`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinct-spec.ts).
 - **Validation note:** Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only.

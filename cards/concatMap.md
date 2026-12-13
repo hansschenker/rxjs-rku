@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Process outer values in arrival order, with at most one active inner; defer queued projections until capacity becomes available.
 
-**Qualification:** Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.
+**Qualification:** Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained.
 
 **Select when:** Use when all accepted outer values should be processed serially in arrival order.
 
 **Exclude when:** New work must replace or be ignored during existing work, or work must overlap.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `outer-and-inner` |
+| **Condition** | `inner-completion-or-outer-completion-with-drain-check` |
+| **Action** | `advance-queue-and-check-drain` |
+| **Knowledge** | `work-finished-or-outer-ended` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -67,8 +80,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.concatMap`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.concatMap`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts) — implementation blob `1a6dc67104f894b1e4e73d3b87dc0d1f7fb955c9`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatMap-spec.ts).
 - **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.

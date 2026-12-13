@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 
 function renderCatalog(records,facets,manifest){
   const dimensions=[["primaryFamily","Primary family"],["transformation","Transformation"],["topology","Topology"],["input","Input"],["output","Output"],["control","Control"],["timeDependency","Time dependency"],["internalState","Internal state"],["sharing","Sharing"],["cancellation","Cancellation"]];
+  const completionFields=[["completion.origin","Origin"],["completion.condition","Condition"],["completion.action","Action"],["completion.knowledge","Knowledge"]];
   const detailKeys=["title","intention","behavior","decision","completion","failure"];
   const cell=v=>String(v).replace(/\|/g,"\\|").replace(/\r?\n/g," ");
   const table=rows=>["| Dimension | Description |","| --- | --- |",...rows.map(([k,v])=>`| **${cell(k)}** | ${cell(v)} |`)].join("\n");
@@ -20,6 +21,7 @@ function renderCatalog(records,facets,manifest){
     const d=facets[r.id],s=r.semanticIdentity,e=r.evidence,v=r.semanticVector;
     if(!d||[...detailKeys,...dimensions.filter(([key])=>key!=="topology").map(([key])=>key)].some(key=>typeof d[key]!=="string"||!d[key].trim())||typeof s.externalTopology!=="string"||!s.externalTopology.trim())throw Error("Missing required neutral facet: "+r.id);
     if(r.rxjsVersion!==manifest.rxjsVersion||r.dimensionRegistryVersion!==manifest.dimensionRegistryVersion)throw Error("Source version mismatch: "+r.id);
+    if(completionFields.some(([key])=>typeof v.values[key]!=="string"||!v.values[key].trim()))throw Error("Missing completion profile: "+r.id);
     const name=s.operator;
     if(!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name))throw Error("Unsafe operator name: "+name);
     const path=`cards/${name}.md`;
@@ -36,6 +38,9 @@ function renderCatalog(records,facets,manifest){
       table([["Operator","`"+name+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
+      "## Completion profile","","The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
+      table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
+      `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",

@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness.
 
-**Qualification:** Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.
+**Qualification:** Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present. Completion profile (0.8.0): Completion can confirm exactly one qualifying candidate, emit it, and complete; empty input signals EmptyError, nonempty no-match input NotFoundError. A second match errors immediately, before completion.
 
 **Select when:** Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion. Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.
 
 **Exclude when:** Need first/last irrespective of multiplicity, a default on absence or positive success before completion.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes` |
+| **Action** | `emit-unique-or-error` |
+| **Knowledge** | `uniqueness-or-absence` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -67,8 +80,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.single`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.single`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/single.ts) — implementation blob `59c21c571e6cfaf560fe63798f941b804dd31fb6`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/single-spec.ts).
 - **Validation note:** Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only.

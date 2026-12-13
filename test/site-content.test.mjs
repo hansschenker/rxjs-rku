@@ -39,3 +39,16 @@ test('missing or unmatched card fails preparation', () => {
   assert.throws(() => createSite({ ...input, cards: broken }));
   assert.throws(() => createSite({ ...input, cards: { ...cards, 'unmatched.md': '# Unmatched' } }));
 });
+
+
+test('each website RKU preserves all four canonical completion profile fields',()=>{
+  const {pages}=createSite(input);
+  for(const [name,source] of Object.entries(cards)){
+    if(name==='README.md')continue;
+    const section=text=>text.split('## Completion profile')[1]?.split('## Domain examples')[0];
+    const profile=section(source);
+    assert.ok(profile, name+' has a completion profile');
+    for(const field of ['Origin','Condition','Action','Knowledge'])assert.ok(profile.includes('| **'+field+'** | `'),name+' includes '+field);
+    assert.equal(section(pages['cards/'+name]),profile);
+  }
+});

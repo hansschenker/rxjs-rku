@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Optionally filter values by predicate(value,index,source); take the first match then complete. If normal source completion yields no match, emit explicitly supplied default and complete, otherwise signal EmptyError. Predicate and source failures propagate. A non-completing source with no match does not decide absence.
 
-**Qualification:** No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.
+**Qualification:** No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy. Completion profile (0.8.0): If still active, completion establishes no eligible value was found. No-default profile signals EmptyError. Explicit default, including undefined, replaces absence error with a value and completion. A first match already completes earlier.
 
 **Select when:** Find the first eligible value, requiring a result on normal completion unless a default is supplied. No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.
 
 **Exclude when:** Empty completion must be silent without a fallback, or multiple matching values are required.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes-without-required-result` |
+| **Action** | `error-on-absence` |
+| **Knowledge** | `absence-of-match` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -68,8 +81,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.first`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.first`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/first.ts) — implementation blob `337aa59b04cdbdf42e05688f81c6029981cb02fd`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/first-spec.ts).
 - **Validation note:** Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only.

@@ -60,7 +60,7 @@ Every RKU begins with exactly ten fields, in the following order:
 
 Primary family is a human-readable behavioral label; the canonical family and strategy IDs remain in the implementation binding. Transformation can be None (pass-through). Topology is read from the canonical record; control inputs, functions and configuration are identified separately when applicable. Time dependency combines trigger and scheduling information; no introduced scheduling does not mean the behavior has no temporal dependencies.
 
-The title and intention introduce the ten-field card; detailed behavior, decision, completion, failure, implementation binding, evidence and examples remain separate sections. The compact card is not a substitute for the full semantic contract.
+The title and intention introduce the ten-field card; detailed behavior, decision, completion, failure, implementation binding, evidence and examples remain separate sections. The compact card is not a substitute for the full semantic contract. From registry 0.8.0, a separate **Completion profile** presents the four canonical completion dimensions (Origin, Condition, Action, Knowledge) directly from the RKU semantic vector. It does not change the established ten-field technology-neutral table. See the [Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/main/docs/reactive-completion-model.md).
 
 Control is deliberately distinct from input: a predicate, projection, configuration value or separate control signal governs the handling of the data. No extra data-flow port is implied by a function parameter.
 

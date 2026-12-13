@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel.
 
-**Qualification:** Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.
+**Qualification:** Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value. Completion profile (0.8.0): If still active, completion establishes no match; emit undefined and complete. A matching undefined is not distinguishable from absence by payload alone. An earlier match completes immediately.
 
 **Select when:** Find the first matching value or emit undefined on normal completion without a match. Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.
 
 **Exclude when:** Need required presence with absence error, a position instead of value, final match, uniqueness or unambiguous distinction between a matching undefined and no match.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes-without-required-result` |
+| **Action** | `emit-undefined-and-complete` |
+| **Knowledge** | `absence-of-match` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -68,8 +81,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.find`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.find`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/find.ts) — implementation blob `0697abf552bb3e671c05c3c393d5a5f24b1c9410`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/find-spec.ts).
 - **Validation note:** Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only.

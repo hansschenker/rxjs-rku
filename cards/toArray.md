@@ -46,11 +46,24 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound.
 
-**Qualification:** Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.
+**Qualification:** Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention. Completion profile (0.8.0): Normal completion establishes the complete observed collection and releases its fresh array, including empty array for empty input. No partial array on error/cancellation.
 
 **Select when:** Collect all source values into one ordered array and emit it on normal completion. Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.
 
 **Exclude when:** Need bounded memory, incremental results, chunks or flush on cancellation; unending source with unbounded arrivals.
+
+## Completion profile
+
+The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.
+
+| Dimension | Description |
+| --- | --- |
+| **Origin** | `data-source` |
+| **Condition** | `source-completes` |
+| **Action** | `emit-final-and-complete` |
+| **Knowledge** | `final-aggregate` |
+
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -67,8 +80,8 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/83e07b9f3a36ef11bc7135a0abda880e0935a332/knowledge/rkus.json) — record `operator.toArray`, schema 0.2.0.
-- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) — template blob `72f7fafdb9cb069f4dcb3103d902d5d92ded4aee`.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/63fd1164a5f667149313129f25e3b165aa15601a/knowledge/rkus.json) — record `operator.toArray`, schema 0.2.0.
+- [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/toArray.ts) — implementation blob `26784724cf4ab4763be782f7edf32ca87e08414f`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/toArray-spec.ts).
 - **Validation note:** Pinned RxJS 7.8.2 implementation and upstream test scenarios reviewed; scoped OP-06 tests authored. CI pending at authoring; see OP-06 report for verification. Legacy fingerprint contextual only.
