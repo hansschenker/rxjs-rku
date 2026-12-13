@@ -1,13 +1,18 @@
 # Reactive Knowledge Unit catalog
 
-**56 canonical RKUs · RxJS 7.8.2 · registry 0.12.0**
+**61 canonical RKUs · RxJS 7.8.2 · registry 0.13.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/22b5a59184fe361c3152bf53ce0fef1492a54cd2/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a603ff476e7fc6a812fd868735a1cd439731f76e/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
+| [Collect until an external release signal](buffer.md) | `buffer` | `operator.buffer` | reviewed |
+| [Collect values in count-based batches](bufferCount.md) | `bufferCount` | `operator.bufferCount` | reviewed |
+| [Collect values in scheduled time batches](bufferTime.md) | `bufferTime` | `operator.bufferTime` | reviewed |
+| [Collect between independently signaled openings and closings](bufferToggle.md) | `bufferToggle` | `operator.bufferToggle` | reviewed |
+| [Collect with a regenerated closing signal](bufferWhen.md) | `bufferWhen` | `operator.bufferWhen` | reviewed |
 | [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` | `operator.combineLatestAll` | reviewed |
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
