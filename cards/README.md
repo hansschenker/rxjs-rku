@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**76 canonical RKUs · RxJS 7.8.2 · registry 0.16.0**
+**81 canonical RKUs · RxJS 7.8.2 · registry 0.17.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/5dd38cf58d0e8c678691a51a2ce57a3bd43ee2e8/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -51,7 +51,9 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/d3
 | [Accumulate state through overlapping inner computations](mergeScan.md) | `mergeScan` | `operator.mergeScan` | reviewed |
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
+| [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
+| [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Release fresh latest value on an external signal](sample.md) | `sample` | `operator.sample` | reviewed |
 | [Release fresh latest value on periodic clock ticks](sampleTime.md) | `sampleTime` | `operator.sampleTime` | reviewed |
@@ -63,6 +65,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/d3
 | [Skip until a signal](skipUntil.md) | `skipUntil` | `operator.skipUntil` | reviewed |
 | [Skip while a condition holds](skipWhile.md) | `skipWhile` | `operator.skipWhile` | reviewed |
 | [Prepend configured values](startWith.md) | `startWith` | `operator.startWith` | reviewed |
+| [Schedule the upstream connection](subscribeOn.md) | `subscribeOn` | `operator.subscribeOn` | reviewed |
 | [Flatten only the latest inner input](switchAll.md) | `switchAll` | `operator.switchAll` | reviewed |
 | [Only latest](switchMap.md) | `switchMap` | `operator.switchMap` | reviewed |
 | [Accumulate state through the latest inner computation](switchScan.md) | `switchScan` | `operator.switchScan` | reviewed |
@@ -74,7 +77,9 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/d3
 | [Limit emissions with a selected suppression interval](throttle.md) | `throttle` | `operator.throttle` | reviewed |
 | [Limit emissions with a fixed suppression duration](throttleTime.md) | `throttleTime` | `operator.throttleTime` | reviewed |
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
+| [Measure elapsed time between data occurrences](timeInterval.md) | `timeInterval` | `operator.timeInterval` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
+| [Annotate data occurrences with observation time](timestamp.md) | `timestamp` | `operator.timestamp` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 | [Expose live chunks separated by an external signal](window.md) | `window` | `operator.window` | reviewed |
 | [Expose live chunks by count and starting stride](windowCount.md) | `windowCount` | `operator.windowCount` | reviewed |

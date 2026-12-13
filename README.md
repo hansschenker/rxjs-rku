@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-14 (76 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-15 (81 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -66,7 +66,7 @@ Control is deliberately distinct from input: a predicate, projection, configurat
 
 ### Temporal behavior profile
 
-The ten OP-13/14 temporal gating/shifting cards include a separate scoped profile of behavior, pending delivery, value/time sensitivity and occurrence preservation, taken from canonical registry 0.16.0. The established ten-field card and completion profile are unchanged. Other RKUs are not classified on these five new dimensions in the canonical RAG snapshot. See [OP-14](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/docs/OP-14.md) and [RSM](https://github.com/hansschenker/rxjs-rsm).
+The ten OP-13/14 temporal gating/shifting cards include a separate scoped profile of behavior, pending delivery, value/time sensitivity and occurrence preservation, taken from canonical registry 0.16.0. The established ten-field card and completion profile are unchanged. Registry 0.17.0 also classifies the five OP-15 profiles (measurement, notification/connection scheduling and race); measurement policy and scheduling target are shown when applicable. The remaining earlier RKUs are not yet classified on the scoped temporal axes. See [OP-14](https://github.com/hansschenker/rxjs-rag/blob/d3ff1de38bd66cc0b19d9e16312c4a060f2725f2/docs/OP-14.md) and [RSM](https://github.com/hansschenker/rxjs-rsm).
 
 ## One knowledge unit, two representations
 
@@ -115,3 +115,7 @@ ChatGPT (OpenAI GPT-6.2) — co-author, semantic card design, documentation and 
 ### Systematic semantic names
 
 The reviewed Batch family uses `batchSignal`, `batchCount`, `batchTime`, `batchToggle`, `batchWhen` as semantic variants. The actual RxJS bindings remain `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen`. See the [OP-11 semantic naming matrix](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-11.md#systematic-semantic-naming--batch-and-chunk). The reviewed Chunk family uses `chunkSignal`, `chunkCount`, `chunkTime`, `chunkToggle`, `chunkWhen` with RxJS bindings `window`, `windowCount`, `windowTime`, `windowToggle`, `windowWhen`. See [OP-12 shared boundary semantics](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-12.md).
+
+## OP-15 — Timing, scheduling and first notification
+
+Five new cards: [timeInterval](cards/timeInterval.md), [timestamp](cards/timestamp.md), [observeOn](cards/observeOn.md), [subscribeOn](cards/subscribeOn.md), [raceWith](cards/raceWith.md). All 81 cards are regenerated from the exact [canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/5dd38cf58d0e8c678691a51a2ce57a3bd43ee2e8/knowledge/rkus.json). Native CI status is recorded separately in the [OP-15 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-15.md).
