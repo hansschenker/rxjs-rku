@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-11 (61 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-12 (66 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -110,4 +110,4 @@ ChatGPT (OpenAI GPT-6.2) — co-author, semantic card design, documentation and 
 
 ### Systematic semantic names
 
-The reviewed Batch family uses `batchSignal`, `batchCount`, `batchTime`, `batchToggle`, `batchWhen` as semantic variants. The actual RxJS bindings remain `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen`. See the [OP-11 semantic naming matrix](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-11.md#systematic-semantic-naming--batch-and-chunk). Planned Chunk names will receive reviewed bindings in OP-12.
+The reviewed Batch family uses `batchSignal`, `batchCount`, `batchTime`, `batchToggle`, `batchWhen` as semantic variants. The actual RxJS bindings remain `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen`. See the [OP-11 semantic naming matrix](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-11.md#systematic-semantic-naming--batch-and-chunk). The reviewed Chunk family uses `chunkSignal`, `chunkCount`, `chunkTime`, `chunkToggle`, `chunkWhen` with RxJS bindings `window`, `windowCount`, `windowTime`, `windowToggle`, `windowWhen`. See [OP-12 shared boundary semantics](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-12.md).

@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**61 canonical RKUs · RxJS 7.8.2 · registry 0.13.0**
+**66 canonical RKUs · RxJS 7.8.2 · registry 0.14.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e14f6348ee84f4e4407e18b6b7249a03ac86214a/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/28c7b1506b0ba2e95c62fdc5b7dedd50717f93e7/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -66,6 +66,11 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e1
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
+| [Expose live chunks separated by an external signal](window.md) | `window` | `operator.window` | reviewed |
+| [Expose live chunks by count and starting stride](windowCount.md) | `windowCount` | `operator.windowCount` | reviewed |
+| [Expose live chunks over scheduled durations](windowTime.md) | `windowTime` | `operator.windowTime` | reviewed |
+| [Expose independently opened and closed live chunks](windowToggle.md) | `windowToggle` | `operator.windowToggle` | reviewed |
+| [Expose live chunks with regenerated closing controls](windowWhen.md) | `windowWhen` | `operator.windowWhen` | reviewed |
 | [Sample auxiliary latest values on a primary trigger](withLatestFrom.md) | `withLatestFrom` | `operator.withLatestFrom` | reviewed |
 | [Collect inner inputs then pair their values by position](zipAll.md) | `zipAll` | `operator.zipAll` | reviewed |
 | [Pair input values by position](zipWith.md) | `zipWith` | `operator.zipWith` | reviewed |

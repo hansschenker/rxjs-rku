@@ -62,3 +62,15 @@ test('Batch family semantic names are visible separately from RxJS implementatio
   assert.ok(card.includes('| **Operator** | `'+name+'` |'));
  }
 });
+
+
+test('Chunk family semantic names and reciprocal Batch counterparts survive site rendering',()=>{
+ const {pages}=createSite(input);
+ for(const [name,alias,batch] of [["window","chunkSignal","buffer"],["windowCount","chunkCount","bufferCount"],["windowTime","chunkTime","bufferTime"],["windowToggle","chunkToggle","bufferToggle"],["windowWhen","chunkWhen","bufferWhen"]]){
+  const card=pages['cards/'+name+'.md'];
+  assert.ok(card.includes('| **Variant** | '+alias+' —'));
+  assert.ok(card.includes('| **Operator** | `'+name+'` |'));
+  assert.ok(card.includes(']('+batch+'.md)'));
+  assert.ok(pages['cards/'+batch+'.md'].includes(']('+name+'.md)'));
+ }
+});
