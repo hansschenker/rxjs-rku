@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-15 (81 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-16 (86 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -119,3 +119,7 @@ The reviewed Batch family uses `batchSignal`, `batchCount`, `batchTime`, `batchT
 ## OP-15 — Timing, scheduling and first notification
 
 Five new cards: [timeInterval](cards/timeInterval.md), [timestamp](cards/timestamp.md), [observeOn](cards/observeOn.md), [subscribeOn](cards/subscribeOn.md), [raceWith](cards/raceWith.md). All 81 cards are regenerated from the exact [canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/5dd38cf58d0e8c678691a51a2ce57a3bd43ee2e8/knowledge/rkus.json). Native CI status is recorded separately in the [OP-15 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-15.md).
+
+## OP-16 — Recovery and repetition
+
+Five new cards: [catchError](cards/catchError.md), [retry](cards/retry.md), [repeat](cards/repeat.md), [onErrorResumeNextWith](cards/onErrorResumeNextWith.md), [retryWhen](cards/retryWhen.md). Registry 0.18.0 includes a separate recovery profile for trigger, target, permission and budget. All 86 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/a5b041a81f44b7fc632ec0a86329badb16f1ca78/knowledge/rkus.json). See [OP-16 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-16.md); native verification is separate.

@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**81 canonical RKUs · RxJS 7.8.2 · registry 0.17.0**
+**86 canonical RKUs · RxJS 7.8.2 · registry 0.18.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/5dd38cf58d0e8c678691a51a2ce57a3bd43ee2e8/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a5b041a81f44b7fc632ec0a86329badb16f1ca78/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/5d
 | [Collect values in scheduled time batches](bufferTime.md) | `bufferTime` | `operator.bufferTime` | reviewed |
 | [Collect between independently signaled openings and closings](bufferToggle.md) | `bufferToggle` | `operator.bufferToggle` | reviewed |
 | [Collect with a regenerated closing signal](bufferWhen.md) | `bufferWhen` | `operator.bufferWhen` | reviewed |
+| [Replace a failed execution](catchError.md) | `catchError` | `operator.catchError` | reviewed |
 | [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` | `operator.combineLatestAll` | reviewed |
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
@@ -52,9 +53,13 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/5d
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
+| [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
+| [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
+| [Reconnect to the same source after error](retry.md) | `retry` | `operator.retry` | reviewed |
+| [Reconnect on error under persistent control](retryWhen.md) | `retryWhen` | `operator.retryWhen` | reviewed |
 | [Release fresh latest value on an external signal](sample.md) | `sample` | `operator.sample` | reviewed |
 | [Release fresh latest value on periodic clock ticks](sampleTime.md) | `sampleTime` | `operator.sampleTime` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |

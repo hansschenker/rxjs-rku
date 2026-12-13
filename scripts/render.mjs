@@ -47,6 +47,12 @@ function renderCatalog(records,facets,manifest){
         table([["Behavior","`"+v.values["temporal.behavior"]+"`"],["Pending delivery","`"+v.values["temporal.pendingPolicy"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"], ...(v.values["time.measurementPolicy"] && !["not-classified","notApplicable"].includes(v.values["time.measurementPolicy"]) ? [["Measurement policy","`"+v.values["time.measurementPolicy"]+"`"]] : []), ...(v.values["scheduling.target"] && !["not-classified","notApplicable"].includes(v.values["scheduling.target"]) ? [["Scheduling target","`"+v.values["scheduling.target"]+"`"]] : [])]),"",
         "[Reactive Semantic Matrix — Sensitivity and lossiness](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/README.md). Read the qualified behavior for parameter and completion conditions.",""
       ] : []),
+      ...(v.values["recovery.trigger"] && v.values["recovery.trigger"]!=="not-classified" ? [
+        "## Recovery and repetition profile","",
+        "Trigger, continuation target, permission and budget classify the scoped policy independently of payload and output termination.","",
+        table([["Trigger","`"+v.values["recovery.trigger"]+"`"],["Target","`"+v.values["recovery.target"]+"`"],["Permission","`"+v.values["recovery.permission"]+"`"],["Budget","`"+v.values["recovery.budget"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
+        `[OP-16 recovery analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.`,""
+      ] : []),
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",
