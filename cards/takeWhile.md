@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate` |
 | **Knowledge** | `end-of-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -81,7 +81,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/knowledge/rkus.json) — record `operator.takeWhile`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/knowledge/rkus.json) — record `operator.takeWhile`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts) — implementation blob `b48e34c06e39955e6cfad9f9a8c27b07f0f59e23`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeWhile-spec.ts).

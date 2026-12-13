@@ -1,13 +1,15 @@
 # Reactive Knowledge Unit catalog
 
-**41 canonical RKUs · RxJS 7.8.2 · registry 0.9.0**
+**46 canonical RKUs · RxJS 7.8.2 · registry 0.10.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
+| [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` | `operator.combineLatestAll` | reviewed |
+| [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
@@ -17,6 +19,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/33
 | [Select a positional value](elementAt.md) | `elementAt` | `operator.elementAt` | reviewed |
 | [Append configured values after normal completion](endWith.md) | `endWith` | `operator.endWith` | reviewed |
 | [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
+| [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` | `operator.exhaustAll` | reviewed |
 | [Ignore while busy](exhaustMap.md) | `exhaustMap` | `operator.exhaustMap` | reviewed |
 | [Select matching values](filter.md) | `filter` | `operator.filter` | reviewed |
 | [Observe every teardown](finalize.md) | `finalize` | `operator.finalize` | reviewed |
@@ -28,6 +31,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/33
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
+| [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
@@ -40,6 +44,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/33
 | [Skip until a signal](skipUntil.md) | `skipUntil` | `operator.skipUntil` | reviewed |
 | [Skip while a condition holds](skipWhile.md) | `skipWhile` | `operator.skipWhile` | reviewed |
 | [Prepend configured values](startWith.md) | `startWith` | `operator.startWith` | reviewed |
+| [Flatten only the latest inner input](switchAll.md) | `switchAll` | `operator.switchAll` | reviewed |
 | [Only latest](switchMap.md) | `switchMap` | `operator.switchMap` | reviewed |
 | [Take a prefix](take.md) | `take` | `operator.take` | reviewed |
 | [Take a suffix](takeLast.md) | `takeLast` | `operator.takeLast` | reviewed |

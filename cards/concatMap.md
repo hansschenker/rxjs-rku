@@ -46,7 +46,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** Process outer values in arrival order, with at most one active inner; defer queued projections until capacity becomes available.
 
-**Qualification:** Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained.
+**Qualification:** Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained. Higher-order profile (0.10.0): project is invoked at admission; the queue retains outer values, not precomputed inner descriptions.
 
 **Select when:** Use when all accepted outer values should be processed serially in arrival order.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `advance-queue-and-check-drain` |
 | **Knowledge** | `work-finished-or-outer-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -80,7 +80,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/knowledge/rkus.json) — record `operator.concatMap`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/knowledge/rkus.json) — record `operator.concatMap`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts) — implementation blob `1a6dc67104f894b1e4e73d3b87dc0d1f7fb955c9`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatMap-spec.ts).

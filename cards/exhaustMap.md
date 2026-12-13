@@ -46,7 +46,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Canonical behavior:** When idle, project and subscribe; while busy, discard outer values without invoking the projection; accept again after inner completion.
 
-**Qualification:** Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification. Completion profile (0.8.0): Normal completion of the accepted inner reopens admission while outer remains active; if outer has completed, the last inner completion permits output completion. Busy arrivals were discarded, not queued.
+**Qualification:** Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification. Completion profile (0.8.0): Normal completion of the accepted inner reopens admission while outer remains active; if outer has completed, the last inner completion permits output completion. Busy arrivals were discarded, not queued. Higher-order profile (0.10.0): project is invoked at admission; ignored busy values never invoke project.
 
 **Select when:** Use when existing work is retained and new outer values must be discarded while busy.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `reopen-admission-and-check-drain` |
 | **Knowledge** | `work-finished-or-outer-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -80,7 +80,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/33422c1d22b469fceda09d25280781e6ebf534d0/knowledge/rkus.json) — record `operator.exhaustMap`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/767f0ba70e6e3a4c432fc0709d316e228405ece9/knowledge/rkus.json) — record `operator.exhaustMap`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts) — implementation blob `bf666830ab21fddd66bf5ff92d80e7d01a5f28b2`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/exhaustMap-spec.ts).
