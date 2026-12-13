@@ -52,3 +52,13 @@ test('each website RKU preserves all four canonical completion profile fields',(
     assert.equal(section(pages['cards/'+name]),profile);
   }
 });
+
+
+test('Batch family semantic names are visible separately from RxJS implementation bindings',()=>{
+ const {pages}=createSite(input);
+ for(const [name,alias] of [["buffer","batchSignal"],["bufferCount","batchCount"],["bufferTime","batchTime"],["bufferToggle","batchToggle"],["bufferWhen","batchWhen"]]){
+  const card=pages['cards/'+name+'.md'];
+  assert.ok(card.includes('| **Variant** | '+alias+' —'));
+  assert.ok(card.includes('| **Operator** | `'+name+'` |'));
+ }
+});

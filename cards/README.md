@@ -4,7 +4,7 @@
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a603ff476e7fc6a812fd868735a1cd439731f76e/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e14f6348ee84f4e4407e18b6b7249a03ac86214a/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |

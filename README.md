@@ -107,3 +107,7 @@ The renderer is dependency-free (Node.js). It checks one-to-one coverage, requir
 
 Hans Schenker — project direction, reactive semantics and collaborative design.  
 ChatGPT (OpenAI GPT-6.2) — co-author, semantic card design, documentation and tooling.
+
+### Systematic semantic names
+
+The reviewed Batch family uses `batchSignal`, `batchCount`, `batchTime`, `batchToggle`, `batchWhen` as semantic variants. The actual RxJS bindings remain `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen`. See the [OP-11 semantic naming matrix](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-11.md#systematic-semantic-naming--batch-and-chunk). Planned Chunk names will receive reviewed bindings in OP-12.

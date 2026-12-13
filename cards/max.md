@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `emit-final-if-present-and-complete` |
 | **Knowledge** | `final-aggregate` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/a603ff476e7fc6a812fd868735a1cd439731f76e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e14f6348ee84f4e4407e18b6b7249a03ac86214a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -80,7 +80,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/a603ff476e7fc6a812fd868735a1cd439731f76e/knowledge/rkus.json) — record `operator.max`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e14f6348ee84f4e4407e18b6b7249a03ac86214a/knowledge/rkus.json) — record `operator.max`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/max.ts) — implementation blob `8c2f5d035dcce8ca1ab6f144dc8ce81b5dfb7ff4`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/max-spec.ts).
