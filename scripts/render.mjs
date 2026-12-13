@@ -64,6 +64,12 @@ function renderCatalog(records,facets,manifest){
         table([["Representation","`"+v.values["protocol.representationPolicy"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
         `[OP-17 notification analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — protocol, data and terminal semantics.`,""
       ] : []),
+      ...(v.values["projection.mode"] && !["notApplicable","not-classified"].includes(v.values["projection.mode"]) ? [
+        "## Projection parameterization profile","",
+        "The projection mechanism and role of its result are independent of the selected execution policy. A fixed ObservableInput does not imply shared execution.","",
+        table([["Projection mode","`"+v.values["projection.mode"]+"`"],["Output role","`"+v.values["projection.outputRole"]+"`"],["Legacy result selector","`"+v.values["projection.legacyResultSelector"]+"`"]]),"",
+        `[OP-18 specialization analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-18.md) — generalization, fixed projection and migration qualifications.`,""
+      ] : []),
       "## Domain examples","","| Domain | Intention | Input | Expected output |","| --- | --- | --- | --- |",...examples,"",
       "## Related behavior", "",...(neighbors.length?neighbors:["No neighbor recorded in this snapshot."]),"",
       "## Provenance","",

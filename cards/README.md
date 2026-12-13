@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**91 canonical RKUs · RxJS 7.8.2 · registry 0.19.0**
+**96 canonical RKUs · RxJS 7.8.2 · registry 0.20.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a8f060d5f2f2379afd2455623f87f93f06faf635/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a8
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
+| [Queue subscriptions to a fixed inner description](concatMapTo.md) | `concatMapTo` | `operator.concatMapTo` | reviewed |
 | [Connect fixed inputs in sequence](concatWith.md) | `concatWith` | `operator.concatWith` | reviewed |
 | [Distribute one execution within a selector scope](connect.md) | `connect` | `operator.connect` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
@@ -48,16 +49,19 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a8
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
+| [Project every occurrence to a fixed value](mapTo.md) | `mapTo` | `operator.mapTo` | reviewed |
 | [Encode protocol notifications as data](materialize.md) | `materialize` | `operator.materialize` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
+| [Overlap subscriptions to a fixed inner description](mergeMapTo.md) | `mergeMapTo` | `operator.mergeMapTo` | reviewed |
 | [Accumulate state through overlapping inner computations](mergeScan.md) | `mergeScan` | `operator.mergeScan` | reviewed |
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
+| [Project a fixed nested property path](pluck.md) | `pluck` | `operator.pluck` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
@@ -78,6 +82,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/a8
 | [Schedule the upstream connection](subscribeOn.md) | `subscribeOn` | `operator.subscribeOn` | reviewed |
 | [Flatten only the latest inner input](switchAll.md) | `switchAll` | `operator.switchAll` | reviewed |
 | [Only latest](switchMap.md) | `switchMap` | `operator.switchMap` | reviewed |
+| [Replace the active subscription with a fixed inner description](switchMapTo.md) | `switchMapTo` | `operator.switchMapTo` | reviewed |
 | [Accumulate state through the latest inner computation](switchScan.md) | `switchScan` | `operator.switchScan` | reviewed |
 | [Take a prefix](take.md) | `take` | `operator.take` | reviewed |
 | [Take a suffix](takeLast.md) | `takeLast` | `operator.takeLast` | reviewed |

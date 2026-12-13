@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-17 (91 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-18 (96 total).
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -127,3 +127,7 @@ Five new cards: [catchError](cards/catchError.md), [retry](cards/retry.md), [rep
 ## OP-17 — Sharing and Notification Protocol
 
 Five new cards: [share](cards/share.md), [shareReplay](cards/shareReplay.md), [connect](cards/connect.md), [materialize](cards/materialize.md), [dematerialize](cards/dematerialize.md). Registry 0.19.0 adds separate sharing and notification representation profiles. All 91 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/a8f060d5f2f2379afd2455623f87f93f06faf635/knowledge/rkus.json). See [OP-17 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-17.md); native verification is separate.
+
+## OP-18 — Specialized projection and higher-order mapping
+
+Five new cards: [mapTo](cards/mapTo.md), [pluck](cards/pluck.md), [concatMapTo](cards/concatMapTo.md), [mergeMapTo](cards/mergeMapTo.md), [switchMapTo](cards/switchMapTo.md). The four general parent cards now contain reciprocal specialization links and the new projection parameterization profile. All 96 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json). See [OP-18 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-18.md); deprecated APIs remain valid in pinned 7.8.2.
