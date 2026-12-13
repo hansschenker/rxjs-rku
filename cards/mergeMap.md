@@ -44,6 +44,10 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Reviewed scope** | Default concurrent Infinity; no deprecated resultSelector |
 | **Validation status** | reviewed |
 
+
+**Exact historical API aliases:**
+- [`flatMap`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts) — same function reference as `mergeMap` in RxJS 7.8.2; canonical RKU `operator.mergeMap`. Deprecated API binding, not a second semantic behavior.
+
 **Canonical behavior:** Project accepted outer values, subscribe to inners and forward their emissions. At a finite concurrency cap, queue outer values until capacity is available.
 
 **Qualification:** Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap. Completion profile (0.8.0): Outer completion stops new arrivals but does not cancel admitted work. Each normal inner completion releases its active slot; a finite concurrency cap can then admit queued outer values. Complete only after outer completion, no active inner and no queued work. Default unlimited concurrency has no capacity-induced queue. Higher-order profile (0.10.0): project is invoked at admission; finite capacity queues outer values and defers project; unlimited is the default vector.
@@ -63,7 +67,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `release-capacity-and-check-drain` |
 | **Knowledge** | `work-finished-or-outer-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Projection parameterization profile
 
@@ -75,7 +79,7 @@ The projection mechanism and role of its result are independent of the selected 
 | **Output role** | `inner-input-to-connect` |
 | **Legacy result selector** | `legacy-optional-excluded-from-default-vector` |
 
-[OP-18 specialization analysis](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/OP-18.md) — generalization, fixed projection and migration qualifications.
+[OP-18 specialization analysis](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/OP-18.md) — generalization, fixed projection and migration qualifications.
 
 ## Domain examples
 
@@ -93,7 +97,7 @@ The projection mechanism and role of its result are independent of the selected 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) — record `operator.mergeMap`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) — record `operator.mergeMap`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMap.ts) — implementation blob `5b698ea48497b0b7b28ddfb0acff8046b46b40ea`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeMap-spec.ts).

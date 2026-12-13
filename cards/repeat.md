@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `reconnect-or-complete` |
 | **Knowledge** | `execution-ended-not-necessarily-workflow-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Recovery and repetition profile
 
@@ -79,7 +79,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 | **Time sensitivity** | `no` |
 | **Occurrence preservation** | `observed-next-preserved-across-executions` |
 
-[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
+[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
 
 ## Domain examples
 
@@ -93,10 +93,11 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 - [retry](retry.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
 - [onErrorResumeNextWith](onErrorResumeNextWith.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
 - [retryWhen](retryWhen.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
+- [repeatWhen](repeatWhen.md) — contrast continuation trigger or permission. Repeat a completed execution when a persistent completion-control workflow grants permission.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) — record `operator.repeat`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) — record `operator.repeat`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeat.ts) — implementation blob `21a8cce09c4f4bc431d70cf619c1e19c22ff1ed7`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/repeat-spec.ts).

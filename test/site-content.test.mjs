@@ -74,3 +74,15 @@ test('Chunk family semantic names and reciprocal Batch counterparts survive site
   assert.ok(pages['cards/'+batch+'.md'].includes(']('+name+'.md)'));
  }
 });
+
+test('OP-19 aliases appear on canonical cards and in catalog without duplicate behavior pages',()=>{
+ const {pages}=createSite(input);
+ for(const [alias,canonical] of [['combineAll','combineLatestAll'],['exhaust','exhaustAll'],['flatMap','mergeMap']]){
+  assert.ok(pages['cards/'+canonical+'.md'].includes('Exact historical API aliases'));
+  assert.ok(pages['cards/'+canonical+'.md'].includes('`'+alias+'`'));
+  assert.ok(pages['cards/index.md'].includes('`'+alias+'` (alias)'));
+  assert.ok(!Object.hasOwn(pages,'cards/'+alias+'.md'));
+ }
+ assert.ok(pages['cards/repeatWhen.md']);
+ assert.ok(pages['cards/timeoutWith.md']);
+});

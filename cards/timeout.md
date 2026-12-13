@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `cancel-deadline-and-propagate` |
 | **Knowledge** | `source-ended-before-deadline` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -78,10 +78,11 @@ The incoming normal completion event, its condition, action and knowledge are cl
 - [takeUntil](takeUntil.md) — contrast boundary trigger, action and lifecycle. Distinguish subscription activation, normal completion, next, elapsed-time deadlines and teardown.
 - [every](every.md) — contrast boundary trigger, action and lifecycle. Distinguish subscription activation, normal completion, next, elapsed-time deadlines and teardown.
 - [switchMap](switchMap.md) — contrast boundary trigger, action and lifecycle. Distinguish subscription activation, normal completion, next, elapsed-time deadlines and teardown.
+- [timeoutWith](timeoutWith.md) — contrast continuation trigger or permission. Switch once to a fixed replacement when the source misses its deadline.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) — record `operator.timeout`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) — record `operator.timeout`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeout.ts) — implementation blob `a2e1635e6fc18d6eff125f97cfc428591023cc41`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/timeout-spec.ts).

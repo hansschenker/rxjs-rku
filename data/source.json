@@ -2,10 +2,10 @@
   "schemaVersion": "1.0.0",
   "repository": "hansschenker/rxjs-rag",
   "path": "knowledge/rkus.json",
-  "commit": "8b9db015d2276b208d4131001dfb41b687cee0c2",
-  "blob": "034d0cb51278ce16ca2959d3037e47b626ca6ede",
-  "recordCount": 96,
+  "commit": "dedf67d8b571dc9ca16c94e32538bafb46ec390a",
+  "blob": "b2e1d8b569603b2e8a6c8ee3380cc6fe7dcc083d",
+  "recordCount": 98,
   "rxjsVersion": "7.8.2",
-  "dimensionRegistryVersion": "0.20.0",
+  "dimensionRegistryVersion": "0.21.0",
   "reviewDate": "2026-12-13"
 }

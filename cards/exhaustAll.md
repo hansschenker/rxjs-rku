@@ -44,6 +44,10 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Reviewed scope** | Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee. |
 | **Validation status** | reviewed |
 
+
+**Exact historical API aliases:**
+- [`exhaust`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts) — same function reference as `exhaustAll` in RxJS 7.8.2; canonical RKU `operator.exhaustAll`. Deprecated API binding, not a second semantic behavior.
+
 **Canonical behavior:** When idle, convert/connect incoming ObservableInput and forward its next values. While busy, ignore further outer arrivals without subscribing to or queueing them. Normal completion of accepted inner reopens admission; outer completion waits for an accepted active inner. A never-completing accepted inner keeps the gate closed indefinitely. Outer or accepted inner failure terminates output and releases owned connections. Downstream cancellation closes outer and accepted inner. Dropping an already-created input does not undo its earlier construction or external work. No scheduling or implicit sharing.
 
 **Qualification:** When idle, convert/connect incoming ObservableInput and forward its next values. While busy, ignore further outer arrivals without subscribing to or queueing them. Normal completion of accepted inner reopens admission; outer completion waits for an accepted active inner. A never-completing accepted inner keeps the gate closed indefinitely. Outer or accepted inner failure terminates output and releases owned connections. Downstream cancellation closes outer and accepted inner. Dropping an already-created input does not undo its earlier construction or external work. No scheduling or implicit sharing. Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee. Completion profile (0.10.0): Accepted inner completion reopens admission or permits final output completion if outer ended. Busy arrivals were discarded, not retained for later execution.
@@ -63,7 +67,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `reopen-admission-and-check-drain` |
 | **Knowledge** | `work-finished-or-outer-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -81,7 +85,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) — record `operator.exhaustAll`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) — record `operator.exhaustAll`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustAll.ts) — implementation blob `4a58a5e7045e0c247cab2e0d5e8d3cd941b324bb`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/exhaustAll-spec.ts).

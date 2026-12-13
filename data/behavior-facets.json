@@ -1630,5 +1630,39 @@
     "decision": "Even repeated equal triggers reconnect. Already delivered values are not undone; underlying producer cancellation is not guaranteed.",
     "completion": "Wait for the active inner after outer completion.",
     "failure": "Propagate outer or active inner error and tear down."
+  },
+  "operator.repeatWhen": {
+    "title": "Repeat a completed execution on control permission",
+    "primaryFamily": "Lifetime — Repeat",
+    "transformation": "Preserve observed values across permitted executions; no value transformation.",
+    "input": "T* — source description and a control-workflow selector receiving completion signals.",
+    "output": "T* — observed values from permitted executions.",
+    "control": "A persistent Control Source created on first data completion. Control next grants reconnection.",
+    "timeDependency": "Completion and notifier events, with no inherent scheduler. Control remains subscribed across executions.",
+    "internalState": "Completion signal Subject, active connection reference, synchronous reconnect flag, main and control completion flags.",
+    "sharing": "None introduced across output subscriptions; each connection owns its completion subject and control.",
+    "cancellation": "Close owned data and control subscriptions; no new repetition after downstream cancellation.",
+    "intention": "Restart a completed execution whenever its persistent control workflow grants permission.",
+    "behavior": "Forward observed source values. On completion notify persistent control; reconnect on control next. Scope assumes one permission per completed attempt; unsolicited next can create overlapping executions.",
+    "decision": "A normal completion initiates or feeds control; a control next authorizes another connection, not necessarily a restarted shared producer.",
+    "completion": "Complete when main and persistent control have both completed in the correlated scope. If control completes during a permitted attempt, let the attempt finish.",
+    "failure": "Source error, control error or throwing selector terminates output."
+  },
+  "operator.timeoutWith": {
+    "title": "Switch to a fixed replacement on a missed deadline",
+    "primaryFamily": "Time — Deadline",
+    "transformation": "Forward original values then replacement values; the output type can be a union.",
+    "input": "T* — original source, deadline, fixed replacement description R*, and optional scheduler.",
+    "output": "(T | R)* — timely source values followed by observed replacement values if expiry occurs.",
+    "control": "Positive relative duration for initial and inter-next deadlines, or valid Date for initial-only deadline; fixed replacement.",
+    "timeDependency": "Scheduler governs absence-of-next decision. No deadline is imposed on the replacement.",
+    "internalState": "Original source connection, timer handle, seen count and current replacement connection.",
+    "sharing": "None introduced; fixed replacement may itself have independent cold or shared semantics.",
+    "cancellation": "Cancel original connection before activating replacement; downstream cancellation releases current owned connection and timer.",
+    "intention": "Continue a workflow from a fixed fallback when the preferred source misses its deadline.",
+    "behavior": "Forward timely source next. Reset timer after applicable next. On expiry close original connection and subscribe once to replacement; forward its notifications.",
+    "decision": "Expiry—not an ordinary source error or normal completion—selects replacement. Absolute Date checks first value only.",
+    "completion": "Complete on original completion before expiry or on replacement completion after expiry.",
+    "failure": "Original source error before expiry or replacement error after expiry propagates. No built-in TimeoutError on expiry itself."
   }
 }

@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**96 canonical RKUs · RxJS 7.8.2 · registry 0.20.0**
+**98 canonical RKUs · RxJS 7.8.2 · registry 0.21.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b
 | [Collect between independently signaled openings and closings](bufferToggle.md) | `bufferToggle` | `operator.bufferToggle` | reviewed |
 | [Collect with a regenerated closing signal](bufferWhen.md) | `bufferWhen` | `operator.bufferWhen` | reviewed |
 | [Replace a failed execution](catchError.md) | `catchError` | `operator.catchError` | reviewed |
-| [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` | `operator.combineLatestAll` | reviewed |
+| [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` / `combineAll` (alias) | `operator.combineLatestAll` | reviewed |
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
@@ -36,7 +36,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b
 | [Select a positional value](elementAt.md) | `elementAt` | `operator.elementAt` | reviewed |
 | [Append configured values after normal completion](endWith.md) | `endWith` | `operator.endWith` | reviewed |
 | [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
-| [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` | `operator.exhaustAll` | reviewed |
+| [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` / `exhaust` (alias) | `operator.exhaustAll` | reviewed |
 | [Ignore while busy](exhaustMap.md) | `exhaustMap` | `operator.exhaustMap` | reviewed |
 | [Recursively expand emitted values](expand.md) | `expand` | `operator.expand` | reviewed |
 | [Select matching values](filter.md) | `filter` | `operator.filter` | reviewed |
@@ -53,7 +53,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b
 | [Encode protocol notifications as data](materialize.md) | `materialize` | `operator.materialize` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
-| [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
+| [Allow overlap](mergeMap.md) | `mergeMap` / `flatMap` (alias) | `operator.mergeMap` | reviewed |
 | [Overlap subscriptions to a fixed inner description](mergeMapTo.md) | `mergeMapTo` | `operator.mergeMapTo` | reviewed |
 | [Accumulate state through overlapping inner computations](mergeScan.md) | `mergeScan` | `operator.mergeScan` | reviewed |
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
@@ -65,6 +65,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
+| [Repeat a completed execution on control permission](repeatWhen.md) | `repeatWhen` | `operator.repeatWhen` | reviewed |
 | [Reconnect to the same source after error](retry.md) | `retry` | `operator.retry` | reviewed |
 | [Reconnect on error under persistent control](retryWhen.md) | `retryWhen` | `operator.retryWhen` | reviewed |
 | [Release fresh latest value on an external signal](sample.md) | `sample` | `operator.sample` | reviewed |
@@ -94,6 +95,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/8b
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
 | [Measure elapsed time between data occurrences](timeInterval.md) | `timeInterval` | `operator.timeInterval` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
+| [Switch to a fixed replacement on a missed deadline](timeoutWith.md) | `timeoutWith` | `operator.timeoutWith` | reviewed |
 | [Annotate data occurrences with observation time](timestamp.md) | `timestamp` | `operator.timestamp` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 | [Expose live chunks separated by an external signal](window.md) | `window` | `operator.window` | reviewed |

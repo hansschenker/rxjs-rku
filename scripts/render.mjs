@@ -36,6 +36,7 @@ function renderCatalog(records,facets,manifest){
       "## Behavioral contract","","**Behavior:** "+d.behavior,"","**Decision:** "+d.decision,"","**Completion:** "+d.completion,"","**Failure:** "+d.failure,"",
       "## Implementation binding — RxJS","",
       table([["Operator","`"+name+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
+      ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${a.name}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
       "## Completion profile","","The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
@@ -80,7 +81,7 @@ function renderCatalog(records,facets,manifest){
       `- **Validation note:** ${e.validationNote}`,"",
       "[← Catalog](README.md) · [RKU project](../README.md)",""
     ].join("\n");
-    index.push(`| [${cell(d.title)}](${name}.md) | \`${name}\` | \`${r.id}\` | ${cell(r.validationStatus)} |`);
+    index.push(`| [${cell(d.title)}](${name}.md) | \`${name}\`${(e.apiAliases??[]).map(a=>" / `"+a.name+"` (alias)").join("")} | \`${r.id}\` | ${cell(r.validationStatus)} |`);
   }
   index.push("","[Project overview](../README.md)","");
   out["cards/README.md"]=index.join("\n");

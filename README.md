@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, including six baseline records and five records each from OP-01 through OP-18 (96 total).
+[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 98 canonical records covering 101 reviewed public operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 
@@ -131,3 +131,7 @@ Five new cards: [share](cards/share.md), [shareReplay](cards/shareReplay.md), [c
 ## OP-18 — Specialized projection and higher-order mapping
 
 Five new cards: [mapTo](cards/mapTo.md), [pluck](cards/pluck.md), [concatMapTo](cards/concatMapTo.md), [mergeMapTo](cards/mergeMapTo.md), [switchMapTo](cards/switchMapTo.md). The four general parent cards now contain reciprocal specialization links and the new projection parameterization profile. All 96 cards are rendered from [the exact canonical snapshot](https://github.com/hansschenker/rxjs-rag/blob/8b9db015d2276b208d4131001dfb41b687cee0c2/knowledge/rkus.json). See [OP-18 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-18.md); deprecated APIs remain valid in pinned 7.8.2.
+
+## OP-19 — Exact API aliases, repetition and timeout
+
+New canonical cards: [repeatWhen](cards/repeatWhen.md) and [timeoutWith](cards/timeoutWith.md). Historical API aliases [combineAll → combineLatestAll](cards/combineLatestAll.md), [exhaust → exhaustAll](cards/exhaustAll.md), and [flatMap → mergeMap](cards/mergeMap.md) now appear on their canonical cards and in the catalog. Three aliases contribute to public-name coverage, not the number of distinct RKUs. All 98 cards pin [registry 0.21.0](https://github.com/hansschenker/rxjs-rag/blob/dedf67d8b571dc9ca16c94e32538bafb46ec390a/knowledge/rkus.json). See [OP-19 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-19.md). Native verification is tracked separately.
