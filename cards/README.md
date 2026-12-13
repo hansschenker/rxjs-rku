@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**26 canonical RKUs · RxJS 7.8.2 · registry 0.5.1**
+**31 canonical RKUs · RxJS 7.8.2 · registry 0.6.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/3f3090304eb626ef5cf37eee7e508e8ca1f09880/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/c3e5cfb0086baacc32688260b67c56eaa3b330c0/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -16,14 +16,19 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/3f
 | [Ignore while busy](exhaustMap.md) | `exhaustMap` | `operator.exhaustMap` | reviewed |
 | [Select matching values](filter.md) | `filter` | `operator.filter` | reviewed |
 | [Observe every teardown](finalize.md) | `finalize` | `operator.finalize` | reviewed |
+| [Find the first matching value](find.md) | `find` | `operator.find` | reviewed |
+| [Find the position of the first match](findIndex.md) | `findIndex` | `operator.findIndex` | reviewed |
 | [Select the first eligible value](first.md) | `first` | `operator.first` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
+| [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
+| [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |
 | [Compare ordered sequences](sequenceEqual.md) | `sequenceEqual` | `operator.sequenceEqual` | reviewed |
+| [Require exactly one eligible value](single.md) | `single` | `operator.single` | reviewed |
 | [Skip a prefix](skip.md) | `skip` | `operator.skip` | reviewed |
 | [Skip a suffix](skipLast.md) | `skipLast` | `operator.skipLast` | reviewed |
 | [Skip until a signal](skipUntil.md) | `skipUntil` | `operator.skipUntil` | reviewed |
