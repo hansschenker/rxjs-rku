@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**51 canonical RKUs · RxJS 7.8.2 · registry 0.11.0**
+**56 canonical RKUs · RxJS 7.8.2 · registry 0.12.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/562b598d90570359b17043823595ea27ee5caaff/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/22b5a59184fe361c3152bf53ce0fef1492a54cd2/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -23,11 +23,13 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/56
 | [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
 | [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` | `operator.exhaustAll` | reviewed |
 | [Ignore while busy](exhaustMap.md) | `exhaustMap` | `operator.exhaustMap` | reviewed |
+| [Recursively expand emitted values](expand.md) | `expand` | `operator.expand` | reviewed |
 | [Select matching values](filter.md) | `filter` | `operator.filter` | reviewed |
 | [Observe every teardown](finalize.md) | `finalize` | `operator.finalize` | reviewed |
 | [Find the first matching value](find.md) | `find` | `operator.find` | reviewed |
 | [Find the position of the first match](findIndex.md) | `findIndex` | `operator.findIndex` | reviewed |
 | [Select the first eligible value](first.md) | `first` | `operator.first` | reviewed |
+| [Distribute values into keyed live groups](groupBy.md) | `groupBy` | `operator.groupBy` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
@@ -35,6 +37,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/56
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` | `operator.mergeMap` | reviewed |
+| [Accumulate state through overlapping inner computations](mergeScan.md) | `mergeScan` | `operator.mergeScan` | reviewed |
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
@@ -49,6 +52,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/56
 | [Prepend configured values](startWith.md) | `startWith` | `operator.startWith` | reviewed |
 | [Flatten only the latest inner input](switchAll.md) | `switchAll` | `operator.switchAll` | reviewed |
 | [Only latest](switchMap.md) | `switchMap` | `operator.switchMap` | reviewed |
+| [Accumulate state through the latest inner computation](switchScan.md) | `switchScan` | `operator.switchScan` | reviewed |
 | [Take a prefix](take.md) | `take` | `operator.take` | reviewed |
 | [Take a suffix](takeLast.md) | `takeLast` | `operator.takeLast` | reviewed |
 | [Take until a signal](takeUntil.md) | `takeUntil` | `operator.takeUntil` | reviewed |
@@ -58,6 +62,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/56
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 | [Sample auxiliary latest values on a primary trigger](withLatestFrom.md) | `withLatestFrom` | `operator.withLatestFrom` | reviewed |
+| [Collect inner inputs then pair their values by position](zipAll.md) | `zipAll` | `operator.zipAll` | reviewed |
 | [Pair input values by position](zipWith.md) | `zipWith` | `operator.zipWith` | reviewed |
 
 [Project overview](../README.md)
