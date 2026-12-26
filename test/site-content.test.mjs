@@ -231,3 +231,64 @@ test('SRC-03 keeps the optional timer period separate from single-tick completio
   assert.match(pages['cards/source-iif.md'], /choose-input-on-subscription/)
   assert.doesNotMatch(pages['cards/source-iif.md'], /\*\*(Scheduled work|First due time|Repeat capability)\*\*/)
 })
+
+const staticNames = ['combineLatest', 'forkJoin', 'zip', 'merge', 'concat']
+
+test('SRC-04 indexes static and pipeable bindings separately with stable routes', () => {
+  const {pages, sidebar} = createSite(input)
+  const group = sidebar.find(section => section.text === 'Static coordination')
+  assert.ok(group)
+  const index = pages['cards/index.md']
+  for (const name of staticNames) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(group.items.some(item => item.link === '/cards/source-' + name + '.html'), name)
+    assert.ok(index.includes('](source-' + name + '.md) | `rxjs:' + name + '` | `source.' + name + '` |'), name)
+    assert.ok(card.includes('| **Static combinator** | `rxjs:' + name + '` |'), name)
+    assert.ok(card.includes('| **Topology** | N → 1 external data-flow ports |'), name)
+    if (name === 'forkJoin') {
+      assert.ok(!pages['cards/forkJoin.md'])
+      continue
+    }
+    const pipeable = pages['cards/' + name + '.md']
+    assert.ok(index.includes('](' + name + '.md) | `rxjs/operators:' + name + '` | `operator.' + name + '` |'), name)
+    assert.ok(pipeable.includes('| **Operator** | `rxjs/operators:' + name + '` |'), name)
+    assert.ok(pipeable.includes('OP-21 pipeable combination analysis'), name)
+    assert.doesNotMatch(pipeable, /## Static coordination/)
+  }
+})
+
+test('SRC-04 related behavior links identify both same-name bindings and the With form', () => {
+  const {pages} = createSite(input)
+  for (const name of ['combineLatest', 'zip', 'merge', 'concat']) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(card.includes('[rxjs/operators:' + name + '](' + name + '.md)'), name)
+    assert.ok(card.includes('](' + name + 'With.md)'), name)
+    for (const pipeable of [name, name + 'With']) {
+      assert.ok(pages['cards/' + pipeable + '.md'].includes('[rxjs:' + name + '](source-' + name + '.md)'), pipeable)
+    }
+  }
+})
+
+test('SRC-04 renders coordination policies, completion and pinned evidence for every static combinator', () => {
+  const {pages} = createSite(input)
+  const snapshot = 'https://github.com/' + input.manifest.repository + '/blob/' + input.manifest.commit
+  const suites = {
+    combineLatest: 'latest-join', forkJoin: 'latest-join', zip: 'static-zip',
+    merge: 'static-flatten', concat: 'static-flatten'
+  }
+  for (const name of staticNames) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.doesNotMatch(card, /## Source production|The SRC family|OP-21 pipeable combination analysis/)
+    const profile = card.split('## Static coordination')[1].split('## Completion profile')[0]
+    assert.ok(profile.includes('| **Input set** | `fixed-static-inputs` |'), name)
+    for (const field of ['Readiness', 'Emission trigger', 'Value retention', 'Subscription order',
+      'Parameterization capability', 'Empty input policy', 'Single array argument', 'Cancellation policy']) {
+      assert.ok(profile.includes('| **' + field + '** | `'), name + ' ' + field)
+    }
+    assert.doesNotMatch(profile, /`(undefined|not-classified)`/)
+    assert.ok(card.includes('An input can finish while the output stays open.'), name)
+    for (const path of ['docs/SRC-04.md', 'test/' + suites[name] + '.test.ts', 'test/static-coordination.test.ts']) {
+      assert.ok(profile.includes('](' + snapshot + '/' + path + ')'), name + ' ' + path)
+    }
+  }
+})

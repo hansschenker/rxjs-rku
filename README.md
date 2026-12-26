@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **125 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 15 source cards cover **15 of 33** planned source and static API names. All 15 passed behavioral verification within their stated scope.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **130 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 15 creation functions and five static coordinators cover **20 of 33** planned source and static API names. All 20 passed behavioral verification within their stated scope.
 
 ## Choosing a source
 
@@ -20,7 +20,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 | Advance by a rule | [generate](cards/source-generate.md) | Start at 1, double while below 8, and receive 1, 2, 4. |
 | Count upward | [range](cards/source-range.md) | `range(5, 3)` emits 5, 6, 7. |
 
-Source IDs use `source.name` and filenames use `source-name.md` so a future static function and a pipeable operator can have the same public name. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
+Source IDs use `source.name` and filenames use `source-name.md` to distinguish static functions from pipeable operators with the same name. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
 
 ## SRC-02 — Event, Callback and Resource Adapters
 
@@ -57,6 +57,24 @@ Each connection owns its counter. Closing it cancels pending ticks silently. A s
 - **Choose one branch.** [iif](cards/source-iif.md) checks the condition once per connection and follows only the selected input. Later changes leave the active branch in place. Wrap each branch factory in [defer](cards/source-defer.md) when constructing the unselected input would start work.
 
 See [SRC-03](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-03.md) for timing traces, cancellation tests and the limits of each scheduler and input.
+
+## SRC-04 — Static Coordination
+
+A panel opens at time 0. Two live sensors send readings without replay. The first sends A at 1 and B at 3, then completes at 5. The second sends X at 2 and Y at 6, then completes at 7. Which readings should the panel show?
+
+| Static function from `rxjs` | Decision | Values and arrival times | Completes at |
+| --- | --- | --- | ---: |
+| [combineLatest](cards/source-combineLatest.md) | Refresh the display whenever either reading changes after both arrive | [A, X] at 2, [B, X] at 3, [B, Y] at 6 | 7 |
+| [forkJoin](cards/source-forkJoin.md) | Report each sensor’s final reading once both finish | [B, Y] at 7 | 7 |
+| [zip](cards/source-zip.md) | Pair readings by position | [A, X] at 2, [B, Y] at 6 | 6 |
+| [merge](cards/source-merge.md) | Show each reading as it arrives | A at 1, X at 2, B at 3, Y at 6 | 7 |
+| [concat](cards/source-concat.md) | Finish the first sensor before connecting to the second | A at 1, B at 3, Y at 6 | 7 |
+
+**Why does `zip` finish at 6?** It can still pair B after the first sensor completes. Once Y consumes B, no further pair is possible. **Why does `concat` miss X?** It connects to the second sensor at 5, after X has passed. Closing the panel silently releases active connections. With `concat`, closing before 5 also prevents the second connection. Each subscriber owns its coordination state.
+
+The five static functions take all inputs as arguments. A pipeable operator receives its first input from the pipeline. Compare the separate declarations [`rxjs/operators:combineLatest`](cards/combineLatest.md), [`rxjs/operators:zip`](cards/zip.md), [`rxjs/operators:merge`](cards/merge.md) and [`rxjs/operators:concat`](cards/concat.md). There is no `rxjs/operators:forkJoin` export in 7.8.2.
+
+See [SRC-04](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-04.md) for input shapes, empty sequences, concurrency limits and teardown tests.
 
 ## Ownership and synchronous delivery
 

@@ -12,14 +12,47 @@ function renderCatalog(records,facets,manifest){
   const cell=v=>String(v).replace(/\|/g,"\\|").replace(/\r?\n/g," ");
   const table=rows=>["| Dimension | Description |","| --- | --- |",...rows.map(([k,v])=>`| **${cell(k)}** | ${cell(v)} |`)].join("\n");
   if(!Array.isArray(records)||records.length!==manifest.recordCount)throw Error("RKU count differs from source manifest");
-  const ids=new Set(records.map(r=>r.id));
-  if(ids.size!==records.length||Object.keys(facets).length!==ids.size||Object.keys(facets).some(id=>!ids.has(id)))throw Error("RKU IDs and reviewed facet IDs must match one-to-one");
+  const byId=new Map(records.map(r=>[r.id,r]));
+  if(byId.size!==records.length||Object.keys(facets).length!==byId.size||Object.keys(facets).some(id=>!byId.has(id)))throw Error("RKU IDs and reviewed facet IDs must match one-to-one");
   const snapshot = `https://github.com/${manifest.repository}/blob/${manifest.commit}`;
   const sourceUrl = `${snapshot}/${manifest.path}`;
-  function sourceProduction({ id, evidence, semanticVector: { values } }) {
-    const { report, runtimeTest } = evidence;
-    if (!/^docs\/SRC-\d+\.md$/.test(report) || !/^test\/[\w.-]+\.test\.ts$/.test(runtimeTest)) {
+  function bindingLabel({ id, semanticIdentity: { operator, apiIds } }) {
+    if (id.startsWith("source.")) return apiIds[0];
+    if (!byId.has("source." + operator)) return operator;
+    const binding = "rxjs/operators:" + operator;
+    if (!apiIds.includes(binding)) throw Error("Missing qualified binding for " + id);
+    return binding;
+  }
+  function sourceProfile({ id, evidence, semanticVector: { values } }, staticCombinator) {
+    const { report, runtimeTest, comparisonTest } = evidence;
+    const testPath = /^test\/[\w.-]+\.test\.ts$/;
+    if (!/^docs\/SRC-\d+\.md$/.test(report) || !testPath.test(runtimeTest) ||
+        (staticCombinator && !testPath.test(comparisonTest))) {
       throw Error("Invalid source report or runtime test path for " + id);
+    }
+    if (staticCombinator) {
+      const policies = [
+        ["coordination.inputSetPolicy", "Input set"],
+        ["coordination.readinessPolicy", "Readiness"],
+        ["coordination.triggerPolicy", "Emission trigger"],
+        ["coordination.valueRetention", "Value retention"],
+        ["coordination.subscriptionPolicy", "Subscription order"],
+        ["coordination.apiParameterization", "Parameterization capability"],
+        ["coordination.emptyInputPolicy", "Empty input policy"],
+        ["coordination.singleArrayRole", "Single array argument"],
+        ["cancellation.policy", "Cancellation policy"]
+      ];
+      const rows = policies.map(([key, label]) => {
+        const value = values[key];
+        if (!value || value === "not-classified") throw Error("Missing " + key + " for " + id);
+        return [label, "`" + value + "`"];
+      });
+      return [
+        "## Static coordination", "",
+        "The call supplies all inputs. The subscription policy determines when each input connects. An input can already be producing values before it connects.", "",
+        table(rows), "",
+        `[Static coordination and verification](${snapshot}/${report}) · [Executable cases](${snapshot}/${runtimeTest}) · [Five-way comparison](${snapshot}/${comparisonTest}).`, ""
+      ];
     }
     const fields = [
       ["source.productionPolicy", "Production policy"],
@@ -66,24 +99,34 @@ function renderCatalog(records,facets,manifest){
     const route = cardRoute(r.id);
     if (route.name !== name) throw Error("Binding and card ID disagree: " + r.id);
     const source = r.id.startsWith("source.");
-    const display = source ? s.apiIds[0] : name;
+    const staticCombinator = source && s.familyId === "COO";
+    const bindingKind = staticCombinator ? "Static combinator" : source ? "Source" : "Operator";
+    const display = bindingLabel(r);
     const path = "cards/" + route.file;
     if(out[path])throw Error("Duplicate card path: "+path);
     const rows=dimensions.map(([key,label])=>[label,key==="topology"?`${s.externalTopology} external data-flow ports`:d[key]]);
     const examples=(r.domainExamples??[]).map(ex=>`| ${cell(ex.domain)} | ${cell(ex.businessIntention)} | ${cell(ex.incoming)} | ${cell(ex.expected)} |`);
-    const neighbors=(r.semanticNeighbors??[]).map(n=>{const target=records.find(x=>x.id===n.id);return `- ${target?`[${target.semanticIdentity.operator}](${cardRoute(target.id).file})`:`\`${n.id}\``} — ${n.relationship}. ${n.sharedBehavior}`;});
+    const neighbors = (r.semanticNeighbors ?? []).map(n => {
+      const target = byId.get(n.id);
+      if (!target) return `- \`${n.id}\` — ${n.relationship}. ${n.sharedBehavior}`;
+      const label = target.semanticIdentity.familyId === "COO" ? bindingLabel(target) : target.semanticIdentity.operator;
+      return `- [${label}](${cardRoute(target.id).file}) — ${n.relationship}. ${n.sharedBehavior}`;
+    });
     out[path]=[
       `# ${d.title}`,"",`**Reactive Knowledge Unit** · \`${r.id}\``,"",
       "> "+d.intention,"","## Technology-neutral behavior","",
       table(rows),"","Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.","",
       "## Behavioral contract","","**Behavior:** "+d.behavior,"","**Decision:** "+d.decision,"","**Completion:** "+d.completion,"","**Failure:** "+d.failure,"",
       "## Implementation binding — RxJS","",
-      table([[source ? "Source" : "Operator","`"+display+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
+      table([[bindingKind,"`"+display+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
       ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${a.name}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
-      ...(source ? sourceProduction(r) : []),
-      "## Completion profile","",source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
+      ...(source ? sourceProfile(r, staticCombinator) : []),
+      "## Completion profile","",
+      staticCombinator
+        ? "An input can finish while the output stays open. The coordination rule determines whether to keep waiting, advance to another input or finish the output. Cancellation is silent."
+        : source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
       table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
       `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
       ...(v.values["temporal.behavior"] && v.values["temporal.behavior"]!=="not-classified" ? [
@@ -119,7 +162,7 @@ function renderCatalog(records,facets,manifest){
         table([["Projection mode","`"+v.values["projection.mode"]+"`"],["Output role","`"+v.values["projection.outputRole"]+"`"],["Legacy result selector","`"+v.values["projection.legacyResultSelector"]+"`"]]),"",
         `[OP-18 specialization analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-18.md) — generalization, fixed projection and migration qualifications.`,""
       ] : []),
-      ...(v.values["coordination.apiParameterization"] && v.values["coordination.apiParameterization"]!=="not-classified" ? [
+      ...(!source && v.values["coordination.apiParameterization"] && v.values["coordination.apiParameterization"]!=="not-classified" ? [
         "## Combination parameterization profile","",
         "The public parameterization capability is distinct from the active default coordination policy. A supported optional parameter does not imply its use.","",
         table([["Parameterization capability","`"+v.values["coordination.apiParameterization"]+"`"]]),"",

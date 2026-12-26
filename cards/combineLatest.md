@@ -35,7 +35,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 | Dimension | Description |
 | --- | --- |
-| **Operator** | `combineLatest` |
+| **Operator** | `rxjs/operators:combineLatest` |
 | **Version** | 7.8.2 |
 | **Semantic family** | COO |
 | **Strategy** | COO.Latest |
@@ -50,7 +50,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Select when:** Combine the latest value of each input whenever any input emits after every input has emitted at least once. optional result selector after readiness; auxiliary input list or variadic arguments. The trailing function is removed at operator construction and invoked with the tuple spread as positional arguments on each combined emission. A sole array is expanded as the auxiliary source list; wrap an array in from to treat it as one data source. The selector can return any value (including an Observable object, not flattened); selector failure propagates and tears down. No scheduler option. Default tuple scope shares the same implementation as combineLatestWith.
 
-**Exclude when:** Need primary-only triggering, positional consumption, uncombined values, dynamic input set, or immediate completion once readiness becomes impossible. Root static function requires separate source-track review.
+**Exclude when:** Need primary-only triggering, positional consumption, uncombined values, dynamic input set, or immediate completion once readiness becomes impossible. Use the separate rxjs:combineLatest binding when every input comes from the call.
 
 ## Completion profile
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `retain-latest-and-check-all-complete` |
 | **Knowledge** | `input-ended-or-all-inputs-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Combination parameterization profile
 
@@ -73,7 +73,7 @@ The public parameterization capability is distinct from the active default coord
 | --- | --- |
 | **Parameterization capability** | `legacy-list-and-selector` |
 
-[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/OP-21.md).
+[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-21.md).
 
 ## Domain examples
 
@@ -89,13 +89,14 @@ The public parameterization capability is distinct from the active default coord
 - [mergeWith](mergeWith.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
 - [concatWith](concatWith.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
 - [combineLatestAll](combineLatestAll.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
+- [rxjs:combineLatest](source-combineLatest.md) — contrast. The legacy pipeable function takes its first input from the pipeline. The root call receives every input explicitly.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/knowledge/rkus.json) — record `operator.combineLatest`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.combineLatest`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatest.ts) — implementation blob `3f0f3a6379e4e989ed838e3b4dc91b8a83dd47c0`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/combineLatest-spec.ts).
-- **Validation note:** Pinned 7.8.2 operator and With implementations reviewed; legacy upstream test reference pinned. Scoped OP-21 tests authored; native CI not yet established. Legacy profile contextual; root static API excluded.
+- **Validation note:** Pinned 7.8.2 operator and With implementations reviewed; legacy upstream test reference pinned. Scoped OP-21 tests in test/reactive.test.ts passed in the SRC-04 run. See source.combineLatest for the root function.
 
 [← Catalog](README.md) · [RKU project](../README.md)

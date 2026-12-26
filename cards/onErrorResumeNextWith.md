@@ -67,7 +67,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `connect-next-input-or-complete` |
 | **Knowledge** | `current-input-ended-or-list-exhausted` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Recovery and repetition profile
 
@@ -83,7 +83,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 | **Time sensitivity** | `no` |
 | **Occurrence preservation** | `observed-next-preserved-across-executions` |
 
-[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
+[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
 
 ## Domain examples
 
@@ -100,7 +100,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/knowledge/rkus.json) — record `operator.onErrorResumeNextWith`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.onErrorResumeNextWith`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts) — implementation blob `9355c3fa546823b822d8a7e65c24b1d3d33a67dc`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/onErrorResumeNext-spec.ts).

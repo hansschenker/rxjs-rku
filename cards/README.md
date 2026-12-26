@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**125 canonical RKUs · RxJS 7.8.2 · registry 0.27.0**
+**130 canonical RKUs · RxJS 7.8.2 · registry 0.28.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -19,10 +19,12 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26
 | [Collect between independently signaled openings and closings](bufferToggle.md) | `bufferToggle` | `operator.bufferToggle` | reviewed |
 | [Collect with a regenerated closing signal](bufferWhen.md) | `bufferWhen` | `operator.bufferWhen` | reviewed |
 | [Replace a failed execution](catchError.md) | `catchError` | `operator.catchError` | reviewed |
-| [Coordinate latest values with optional result projection](combineLatest.md) | `combineLatest` | `operator.combineLatest` | reviewed |
+| [Coordinate latest values with optional result projection](combineLatest.md) | `rxjs/operators:combineLatest` | `operator.combineLatest` | reviewed |
+| [Refresh a snapshot whenever any input changes](source-combineLatest.md) | `rxjs:combineLatest` | `source.combineLatest` | reviewed |
 | [Collect inner inputs then combine their latest values](combineLatestAll.md) | `combineLatestAll` / `combineAll` (alias) | `operator.combineLatestAll` | reviewed |
 | [Combine latest values from all inputs](combineLatestWith.md) | `combineLatestWith` | `operator.combineLatestWith` | reviewed |
-| [Connect ordered inputs with optional admission scheduling](concat.md) | `concat` | `operator.concat` | reviewed |
+| [Connect ordered inputs with optional admission scheduling](concat.md) | `rxjs/operators:concat` | `operator.concat` | reviewed |
+| [Connect one input after another](source-concat.md) | `rxjs:concat` | `source.concat` | reviewed |
 | [Flatten inner inputs sequentially](concatAll.md) | `concatAll` | `operator.concatAll` | reviewed |
 | [Queue](concatMap.md) | `concatMap` | `operator.concatMap` | reviewed |
 | [Queue subscriptions to a fixed inner description](concatMapTo.md) | `concatMapTo` | `operator.concatMapTo` | reviewed |
@@ -50,6 +52,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26
 | [Find the first matching value](find.md) | `find` | `operator.find` | reviewed |
 | [Find the position of the first match](findIndex.md) | `findIndex` | `operator.findIndex` | reviewed |
 | [Select the first eligible value](first.md) | `first` | `operator.first` | reviewed |
+| [Report final values when every input finishes](source-forkJoin.md) | `rxjs:forkJoin` | `source.forkJoin` | reviewed |
 | [Read an existing input](source-from.md) | `rxjs:from` | `source.from` | reviewed |
 | [Listen for a named event](source-fromEvent.md) | `rxjs:fromEvent` | `source.fromEvent` | reviewed |
 | [Register a handler with a custom API](source-fromEventPattern.md) | `rxjs:fromEventPattern` | `source.fromEventPattern` | reviewed |
@@ -64,7 +67,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26
 | [Project every occurrence to a fixed value](mapTo.md) | `mapTo` | `operator.mapTo` | reviewed |
 | [Encode protocol notifications as data](materialize.md) | `materialize` | `operator.materialize` | reviewed |
 | [Determine the maximum value](max.md) | `max` | `operator.max` | reviewed |
-| [Connect inputs with configurable concurrent capacity](merge.md) | `merge` | `operator.merge` | reviewed |
+| [Connect inputs with configurable concurrent capacity](merge.md) | `rxjs/operators:merge` | `operator.merge` | reviewed |
+| [Forward each value from overlapping inputs](source-merge.md) | `rxjs:merge` | `source.merge` | reviewed |
 | [Flatten inner inputs with overlap](mergeAll.md) | `mergeAll` | `operator.mergeAll` | reviewed |
 | [Allow overlap](mergeMap.md) | `mergeMap` / `flatMap` (alias) | `operator.mergeMap` | reviewed |
 | [Overlap subscriptions to a fixed inner description](mergeMapTo.md) | `mergeMapTo` | `operator.mergeMapTo` | reviewed |
@@ -130,7 +134,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26
 | [Expose independently opened and closed live chunks](windowToggle.md) | `windowToggle` | `operator.windowToggle` | reviewed |
 | [Expose live chunks with regenerated closing controls](windowWhen.md) | `windowWhen` | `operator.windowWhen` | reviewed |
 | [Sample auxiliary latest values on a primary trigger](withLatestFrom.md) | `withLatestFrom` | `operator.withLatestFrom` | reviewed |
-| [Pair positions with optional result projection](zip.md) | `zip` | `operator.zip` | reviewed |
+| [Pair positions with optional result projection](zip.md) | `rxjs/operators:zip` | `operator.zip` | reviewed |
+| [Pair the next unused value from every input](source-zip.md) | `rxjs:zip` | `source.zip` | reviewed |
 | [Collect inner inputs then pair their values by position](zipAll.md) | `zipAll` | `operator.zipAll` | reviewed |
 | [Pair input values by position](zipWith.md) | `zipWith` | `operator.zipWith` | reviewed |
 

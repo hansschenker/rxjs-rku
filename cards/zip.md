@@ -35,7 +35,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 | Dimension | Description |
 | --- | --- |
-| **Operator** | `zip` |
+| **Operator** | `rxjs/operators:zip` |
 | **Version** | 7.8.2 |
 | **Semantic family** | COO |
 | **Strategy** | COO.Pair |
@@ -50,7 +50,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Select when:** Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time. variadic inputs with optional trailing result selector; delegates to static zip(source, ...sources). The static argument parser expands a sole array only if it is the sole argument after selector removal; the prepended primary source prevents expansion of the auxiliary array. Despite declared array-of-inputs overload, zip([b$,c$]) observes that array as one input emitting Observable objects, not two auxiliary connections. Use zip(b$,c$) or zip(...inputs) to pair all three streams. Selector receives positional values and emits its result, including Observable objects without flattening; failure terminates. No introduced scheduler.
 
-**Exclude when:** Need latest-value reuse, time-based matching, independent forwarding, or bounded memory without limiting input skew. Root static function requires separate source-track review.
+**Exclude when:** Need latest-value reuse, time-based matching, independent forwarding, or bounded memory without limiting input skew. Use the separate rxjs:zip binding when every input comes from the call.
 
 ## Completion profile
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `mark-completed-and-check-queue-exhaustion` |
 | **Knowledge** | `no-further-complete-tuple-when-exhausted` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Combination parameterization profile
 
@@ -73,7 +73,7 @@ The public parameterization capability is distinct from the active default coord
 | --- | --- |
 | **Parameterization capability** | `legacy-selector-array-overload-mismatch` |
 
-[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/docs/OP-21.md).
+[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-21.md).
 
 ## Domain examples
 
@@ -89,13 +89,14 @@ The public parameterization capability is distinct from the active default coord
 - [mergeWith](mergeWith.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
 - [sequenceEqual](sequenceEqual.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
 - [concatWith](concatWith.md) — contrast trigger, retention, activation or completion. Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle.
+- [rxjs:zip](source-zip.md) — contrast. The legacy pipeable function takes its first input from the pipeline. The root call receives every input explicitly.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/knowledge/rkus.json) — record `operator.zip`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.zip`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zip.ts) — implementation blob `f8c2f684ed885e98b7ec323debacc719eb836a06`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/zip-spec.ts).
-- **Validation note:** Pinned 7.8.2 operator and With implementations reviewed; legacy upstream test reference pinned. Scoped OP-21 tests authored; native CI not yet established. Legacy profile contextual; root static API excluded.
+- **Validation note:** Pinned 7.8.2 operator and With implementations reviewed; legacy upstream test reference pinned. Scoped OP-21 tests in test/reactive.test.ts passed in the SRC-04 run. See source.zip for the root function.
 
 [← Catalog](README.md) · [RKU project](../README.md)
