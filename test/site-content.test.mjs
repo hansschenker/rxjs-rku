@@ -96,3 +96,38 @@ test('OP-20 five explicit activation cards preserve distinct connector policies'
   assert.ok(card.includes('OP-20 explicit activation analysis'));
  }
 });
+
+test('SRC-01 keeps source routes independent of pipeable names and exposes production and evidence', () => {
+  const { pages, sidebar } = createSite(input)
+  const group = sidebar.find(section => section.text === 'Source creation')
+  assert.ok(group)
+  for (const name of ['of', 'from', 'defer', 'generate', 'range']) {
+    const path = 'cards/source-' + name
+    const card = pages[path + '.md']
+    assert.ok(group.items.some(item => item.link === '/' + path + '.html'))
+    assert.ok(pages['cards/index.md'].includes('](source-' + name + '.md)'))
+    assert.ok(card.includes('| **Source** | `rxjs:' + name + '` |'))
+    assert.ok(card.includes('0 → 1 external data-flow ports'))
+    assert.ok(card.includes('## Source production'))
+    assert.ok(card.includes('/' + input.manifest.commit + '/test/sources.test.ts'))
+    assert.ok(card.includes('/spec/observables/' + name + '-spec.ts'))
+  }
+  assert.ok(pages['cards/source-of.md'].includes('](source-from.md)'))
+  assert.ok(pages['cards/source-from.md'].includes('](source-of.md)'))
+})
+
+test('lifetime and synchronous boundaries are visible in the rendered contract', () => {
+  const { pages } = createSite(input)
+  for (const [name, marker] of [
+    ['refCount', 'per-existing-connectable'],
+    ['share', 'per-composed-shared-instance'],
+    ['switchMap', 'Both branches can deliver'],
+    ['take', 'A, error, then teardown'],
+    ['throttle', 'A, A, B, B'],
+    ['sample', 'already closed subscriber'],
+    ['sequenceEqual', 'false positive']
+  ]) assert.ok(pages['cards/' + name + '.md'].includes(marker), name)
+  for (const card of Object.values(cards)) {
+    assert.doesNotMatch(card, /Re-run pending|authored native verification pending|npm registry DNS unavailable/i)
+  }
+})

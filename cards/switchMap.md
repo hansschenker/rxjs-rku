@@ -17,17 +17,17 @@
 | **Time dependency** | Outer value, outer termination, active inner value or termination. No scheduling introduced; reactions follow incoming events. |
 | **Internal state** | Current active inner connection, projection index and outer-completion flag. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
-| **Cancellation** | A new outer value closes the previous inner connection. Downstream cancellation closes the outer and current inner; external work stops only if its teardown supports that. |
+| **Cancellation** | A new ordinary arrival closes the previous branch. Downstream cancellation closes the outer source and all owned branches. External work stops only when its teardown supports that. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
 
 ## Behavioral contract
 
-**Behavior:** On a new input, close the previous inner connection, project and connect the new inner. Forward values only from the currently active inner.
+**Behavior:** For ordinary arrivals, close the previous branch, project the new input and connect its branch. Only that branch delivers values.
 
-**Decision:** Supersede on each outer value; output only from the current inner. Values already delivered are not retracted.
+**Decision:** If projecting A sends B back into the source before returning, B can connect before A and both can deliver. Keep projection and teardown free of synchronous feedback when only the latest request should win.
 
-**Completion:** After outer normal completion and completion of the last active inner.
+**Completion:** Ordinarily, wait for the outer source and current branch to finish. In the nested A and B example, B finishing after the outer source can also tear down A.
 
 **Failure:** Unhandled outer/active-inner or projection failure terminates execution and tears down connections.
 
@@ -41,14 +41,14 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Strategy** | CON.Latest |
 | **Variant** | Only latest |
 | **Parameterization** | project required; deprecated result selector excluded. |
-| **Reviewed scope** | Standard project form; no deprecated resultSelector |
+| **Reviewed scope** | Standard project form without the deprecated result selector. The only-latest guarantee assumes no synchronous re-entry into the outer source during projection or teardown. |
 | **Validation status** | reviewed |
 
-**Canonical behavior:** Unsubscribe the previous inner before projecting and connecting the new inner. Forward only the active inner's values.
+**Canonical behavior:** For ordinary non-reentrant outer arrivals, close the previous branch before projecting the next input. Connect the new branch and forward only its values. Outer completion waits for the active branch, if any.
 
-**Qualification:** Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect. Completion profile (0.8.0): Outer completion waits for the current active inner, if any. Normal completion of that inner clears the active reference and permits output completion when outer is complete. Supersession is unsubscription, not inner completion; it does not establish successful finality of the replaced work. Higher-order profile (0.10.0): project is invoked at admission; the previous inner is unsubscribed before invoking project.
+**Qualification:** Supersession closes a subscription. Physical cancellation depends on teardown and previously delivered results remain in effect. RxJS 7.8.2 evaluates project before assigning the new branch subscription. If projecting A synchronously sends B back to the same outer source, B can connect first, then A. Both branches can deliver. Once the outer source has completed, completion of B can close the result and tear down A. This trace characterizes re-entry during projection, outside the ordinary latest-only policy.
 
-**Select when:** Use when a new outer event must supersede the active inner subscription.
+**Select when:** Choose the latest branch when a new outer input should supersede earlier work and the projection and teardown do not synchronously feed back to the source.
 
 **Exclude when:** All accepted operations must finish, be queued, or new events must be ignored while busy.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `clear-active-inner-and-check-drain` |
 | **Knowledge** | `work-finished-or-outer-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Projection parameterization profile
 
@@ -75,7 +75,7 @@ The projection mechanism and role of its result are independent of the selected 
 | **Output role** | `inner-input-to-connect` |
 | **Legacy result selector** | `legacy-optional-excluded-from-default-vector` |
 
-[OP-18 specialization analysis](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-18.md) — generalization, fixed projection and migration qualifications.
+[OP-18 specialization analysis](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/OP-18.md) — generalization, fixed projection and migration qualifications.
 
 ## Domain examples
 
@@ -94,10 +94,11 @@ The projection mechanism and role of its result are independent of the selected 
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) — record `operator.switchMap`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) — record `operator.switchMap`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts) — implementation blob `0ded7ba9fd788249045b40abd6aa5b61f2bfc703`.
+- [RxJS 7.8.2 characterization tests](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/test/reactive.test.ts).
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/switchMap-spec.ts).
-- **Validation note:** Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification.
+- **Validation note:** The 2026-12-26 RxJS 7.8.2 tests in test/reactive.test.ts cover the ordinary scope and the documented lifetime or synchronous edge case.
 
 [← Catalog](README.md) · [RKU project](../README.md)

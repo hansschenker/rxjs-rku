@@ -8,7 +8,25 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — one card per reviewed canonical RKU, 110 canonical records covering all 114 reviewed public pipeable operator names. Exact API aliases link to their canonical card rather than creating duplicate behavior cards.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **115 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. The first five source cards cover 5 of 33 planned source and static entries. Within the reviewed scope, 113 pipeable names and all five sources passed behavioral verification. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy.
+
+## Choosing a source
+
+| Intention | Card | What a consumer sees |
+| --- | --- | --- |
+| Keep an array intact | [of](cards/source-of.md) | `of([1, 2])` emits one array. |
+| Read the array | [from](cards/source-from.md) | `from([1, 2])` emits 1, then 2. |
+| Acquire an input on each connection | [defer](cards/source-defer.md) | A factory can supply a fresh iterator each time. |
+| Advance by a rule | [generate](cards/source-generate.md) | Start at 1, double while below 8, and receive 1, 2, 4. |
+| Count upward | [range](cards/source-range.md) | `range(5, 3)` emits 5, 6, 7. |
+
+Source IDs use `source.name` and filenames use `source-name.md` so a future static function and a pipeable operator can have the same public name. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
+
+## Ownership and synchronous delivery
+
+Two [refCount](cards/refCount.md) outputs over the same connectable share its count. Two separate [share](cards/share.md) compositions over a cold source own independent connections. See also the synchronous cases for [switchMap](cards/switchMap.md), [take](cards/take.md), [throttle](cards/throttle.md) and [sample](cards/sample.md).
+
+## Reading the cards
 
 Each card begins with a technology-neutral behavioral contract. The RxJS 7.8.2 binding, reviewed scope, limitations, semantic identity, examples and provenance are shown separately. The notation T* means zero or more values; R? means zero or one result; ! means exactly one under the stated successful termination conditions. These cardinalities do not independently promise completion.
 

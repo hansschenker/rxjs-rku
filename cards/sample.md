@@ -14,10 +14,10 @@
 | **Input** | T* — Data Source; independent Control Source. |
 | **Output** | T* — at most one fresh latest value per control next. |
 | **Control** | Persistent notifier next grants permission only if a fresh value exists; payload ignored. |
-| **Time dependency** | Data connection first, control connection second; no introduced scheduling; control timing independent of data arrival. |
+| **Time dependency** | Connect data before control. A synchronous data source can finish before the control connection is attempted. The control supplies its own timing. |
 | **Internal state** | Latest value and has-fresh-value flag. |
 | **Sharing** | No introduced sharing or replay; state and notifier connection per subscription. |
-| **Cancellation** | Close owned data and control connections without pending flush. |
+| **Cancellation** | Close owned connections and discard pending data. A closed result prevents delivery but does not rule out notifier setup side effects. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
 
@@ -27,7 +27,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Decision:** Freshness is occurrence-based, not payload inequality. No repeated stale value, even on multiple control ticks.
 
-**Completion:** Data completion drops unsampled latest and completes immediately. Control completion alone neither releases nor terminates.
+**Completion:** Data completion drops the pending value and completes immediately. The notifier may still start with a closed subscriber and run its teardown immediately. Control completion alone neither releases a value nor ends the result.
 
 **Failure:** Data or notifier error propagates while output is active, discarding pending value.
 
@@ -41,14 +41,14 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Strategy** | TIM.Sample |
 | **Variant** | Release fresh latest value on an external signal |
 | **Parameterization** | notifier: ObservableInput<any>; connected once per output subscription, after Data Source connection. Its timing is supplied, not imposed by sample. |
-| **Reviewed scope** | Ordinary non-reentrant delivery; persistent ObservableInput notifier, independent of Data Source activation. No scheduler introduced by operator. |
+| **Reviewed scope** | Ordinary non-reentrant delivery with one persistent notifier per subscription. Includes synchronous data completion before notifier subscription. No scheduling is introduced. |
 | **Validation status** | reviewed |
 
-**Canonical behavior:** Connect Data Source first, then the persistent notifier (conversion via innerFrom). Every Data Source next sets hasValue and overwrites lastValue; control next emits retained value only if hasValue, clearing flag and slot before delivery. Payload of notifier is ignored. Equal, null or undefined data values count as fresh on each next; empty ticks do not repeat old data. Notifier complete alone does not emit or terminate output; later data can be retained but no further control next from that connection is possible. Normal Data Source completion completes immediately without final sample and releases notifier. A finite synchronous source may complete before notifier has an opportunity to deliver; source-first connection order is important. Source/control error propagates immediately, cancellation drops pending and disconnects owned connections. No scheduling or sharing introduced.
+**Canonical behavior:** Connect the Data Source first, then subscribe to the notifier. Each data occurrence replaces the retained value and marks it fresh, even when equal to the preceding value, null or undefined. A notifier next releases a fresh value once, clearing the flag and slot before delivery. The notifier payload is ignored. Notifier completion alone leaves the result open without another release. Data completion immediately drops any pending value and completes.
 
-**Qualification:** Connect Data Source first, then the persistent notifier (conversion via innerFrom). Every Data Source next sets hasValue and overwrites lastValue; control next emits retained value only if hasValue, clearing flag and slot before delivery. Payload of notifier is ignored. Equal, null or undefined data values count as fresh on each next; empty ticks do not repeat old data. Notifier complete alone does not emit or terminate output; later data can be retained but no further control next from that connection is possible. Normal Data Source completion completes immediately without final sample and releases notifier. A finite synchronous source may complete before notifier has an opportunity to deliver; source-first connection order is important. Source/control error propagates immediately, cancellation drops pending and disconnects owned connections. No scheduling or sharing introduced. Scope: Ordinary non-reentrant delivery; persistent ObservableInput notifier, independent of Data Source activation. No scheduler introduced by operator. Sensitivity/preservation classifications are scoped to this parameterization.
+**Qualification:** In RxJS 7.8.2 a synchronous Data Source can finish before notifier subscription begins. The notifier subscription is still attempted. An Observable initializer can observe an already closed subscriber, perform side effects and immediately run its teardown. No notifier value then reaches the consumer. During active delivery, a source or notifier error propagates. Cancellation releases owned subscriptions and drops pending data. No sharing or scheduling is introduced.
 
-**Select when:** On each Control Source next, emit the most recent Data Source value only if a new data occurrence arrived since the last release. Connect Data Source first, then the persistent notifier (conversion via innerFrom). Every Data Source next sets hasValue and overwrites lastValue; control next emits retained value only if hasValue, clearing flag and slot before delivery. Payload of notifier is ignored. Equal, null or undefined data values count as fresh on each next; empty ticks do not repeat old data. Notifier complete alone does not emit or terminate output; later data can be retained but no further control next from that connection is possible. Normal Data Source completion completes immediately without final sample and releases notifier. A finite synchronous source may complete before notifier has an opportunity to deliver; source-first connection order is important. Source/control error propagates immediately, cancellation drops pending and disconnects owned connections. No scheduling or sharing introduced. Scope: Ordinary non-reentrant delivery; persistent ObservableInput notifier, independent of Data Source activation. No scheduler introduced by operator. Sensitivity/preservation classifications are scoped to this parameterization.
+**Select when:** Use a separate control signal to select the latest fresh data occurrence. Allow for notifier subscription side effects even if the data finishes synchronously.
 
 **Exclude when:** Need old value repeated on each control tick, immediate flush on data completion, or per-value independent release.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `drop-pending-latest-and-complete-on-data` |
 | **Knowledge** | `data-ended-not-control-trigger` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Temporal behavior profile
 
@@ -95,10 +95,11 @@ Scoped classifications derived from the time-value Sensitivity axis and occurren
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) — record `operator.sample`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) — record `operator.sample`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sample.ts) — implementation blob `9008af2f074d906ef53debdde4d8236eadc9cb3a`.
+- [RxJS 7.8.2 characterization tests](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/test/reactive.test.ts).
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/sample-spec.ts).
-- **Validation note:** Pinned RxJS 7.8.2 implementation and upstream test scenarios inspected; scoped OP-14 tests authored. Runtime CI status recorded separately in OP-14 report; legacy fingerprint contextual only.
+- **Validation note:** The 2026-12-26 RxJS 7.8.2 tests in test/reactive.test.ts cover the ordinary scope and the documented lifetime or synchronous edge case.
 
 [← Catalog](README.md) · [RKU project](../README.md)

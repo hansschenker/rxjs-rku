@@ -17,19 +17,19 @@
 | **Time dependency** | Each source next advances the count; limit or source termination ends execution. No scheduling introduced. |
 | **Internal state** | Seen-value counter per connection. |
 | **Sharing** | No implicit sharing or replay; execution and retained state are per connection. |
-| **Cancellation** | At the limit, complete and close upstream; downstream cancellation also closes upstream. N <= 0 never connects. |
+| **Cancellation** | Downstream cancellation closes the connection, including during delivery of value N. Normal completion also releases upstream. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
 
 ## Behavioral contract
 
-**Behavior:** Count incoming values, forward up to the configured limit and complete at that limit. A nonpositive count yields an empty workflow.
+**Behavior:** Forward at most N values. A nonpositive count completes without connecting. For a positive count, check for completion after delivering the last admitted value.
 
-**Decision:** Release each admitted value as it arrives; no waiting for source completion. The counter guards against forwarding extra values on reentrant next.
+**Decision:** The counter blocks extra values even when the consumer synchronously triggers another source value during delivery.
 
-**Completion:** At Nth value or earlier normal source completion. Empty source completes without values.
+**Completion:** Complete after the Nth delivery returns if the result is still open, or earlier if the source completes.
 
-**Failure:** Propagate source failure before the boundary; no source connection for N <= 0.
+**Failure:** The source can still fail during delivery of value N. For take(1), if receiving A synchronously triggers a source error, the consumer receives A followed by the error and no completion.
 
 ## Implementation binding — RxJS
 
@@ -41,14 +41,14 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Strategy** | LIF.Take |
 | **Variant** | Take a prefix |
 | **Parameterization** | Required count; finite positive integer in the vector. Nonpositive count completes without subscribing. Infinity, fractional and NaN counts are outside the reviewed vector. |
-| **Reviewed scope** | Finite positive integer count; nonpositive short-circuit separately documented. |
+| **Reviewed scope** | Finite positive integer counts, with the nonpositive short circuit and synchronous re-entry during delivery of the last value covered separately. |
 | **Validation status** | reviewed |
 
-**Canonical behavior:** For positive integer N, count each source next, forward at most N values, then complete and release upstream when the limit is reached. Earlier source completion ends normally. N <= 0 returns an empty workflow without connecting to source.
+**Canonical behavior:** For a positive integer N, count each source next and forward at most N values. After delivering the Nth value, complete if the result is still open. Earlier source completion ends normally. A nonpositive count completes without connecting to the source.
 
-**Qualification:** Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing. Completion profile (0.8.0): If source completes before the count boundary, complete without filling the missing count. Reaching the count may complete output earlier; nonpositive count skips source connection.
+**Qualification:** The counter prevents an extra next during delivery of the Nth value. The source remains connected while that delivery runs. If the consumer synchronously triggers a source error in that interval, the error reaches the consumer before take can complete. For take(1) the trace can be A, error, then teardown. Downstream cancellation during delivery also prevents completion. No new scheduler or sharing is introduced.
 
-**Select when:** Retain the first N values and end the connection at the limit. Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.
+**Select when:** Retain the first N values. Expect normal completion after delivery of the last admitted value if the connection remains open.
 
 **Exclude when:** A suffix, notifier boundary, continuation predicate or required nonempty match is needed.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate` |
 | **Knowledge** | `end-of-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -81,10 +81,11 @@ The incoming normal completion event, its condition, action and knowledge are cl
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) — record `operator.take`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) — record `operator.take`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts) — implementation blob `b2054e78b2d4805f01b8f1fa8618ee3e7fe569b9`.
+- [RxJS 7.8.2 characterization tests](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/test/reactive.test.ts).
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts).
-- **Validation note:** Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only.
+- **Validation note:** The 2026-12-26 RxJS 7.8.2 tests in test/reactive.test.ts cover the ordinary scope and the documented lifetime or synchronous edge case.
 
 [← Catalog](README.md) · [RKU project](../README.md)

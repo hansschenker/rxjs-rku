@@ -1,3 +1,13 @@
+// Keep existing operator routes stable. A static source can have the same
+// public name as a pipeable operator, so source cards use a separate prefix.
+export function cardRoute(id) {
+  const match = /^(operator|source)\.([A-Za-z][A-Za-z0-9]*)$/.exec(id);
+  if (!match) throw Error("Unsupported RKU identity: " + id);
+  const [, kind, name] = match;
+  const slug = kind === 'source' ? 'source-' + name : name;
+  return { name, slug, file: slug + '.md' };
+}
+
 // Pure projection of the reviewed Markdown catalog into website pages.
 export function createSite({ cards, facets, manifest, readme, home }) {
   const ids = Object.keys(facets);
@@ -11,9 +21,8 @@ export function createSite({ cards, facets, manifest, readme, home }) {
     .replaceAll("](../README.md)", "](../guide/index.md)")
     .replaceAll("](../data/source.json)", "](" + manifestLink + ")");
   for (const id of ids) {
-    const match = /^operator\.([A-Za-z][A-Za-z0-9]*)$/.exec(id);
-    if (!match) throw Error("Unsupported RKU identity; adapt catalog routing: " + id);
-    const name = match[1], file = name + ".md", facet = facets[id];
+    const { name, slug, file } = cardRoute(id);
+    const facet = facets[id];
     if (!facet.title?.trim() || !facet.primaryFamily?.trim()) throw Error("Missing navigation facet: " + id);
     const tick = String.fromCharCode(96);
     if (!Object.hasOwn(cards, file) || !cards[file].includes(tick + id + tick)) throw Error("Missing or mismatched card: " + id);
@@ -21,7 +30,7 @@ export function createSite({ cards, facets, manifest, readme, home }) {
     pages["cards/" + file] = rewriteCardLinks(cards[file]);
     const family = facet.primaryFamily.split(" — ")[0];
     if (!groups.has(family)) groups.set(family, []);
-    groups.get(family).push({ text: facet.title + " · " + name, link: "/cards/" + name + ".html" });
+    groups.get(family).push({ text: facet.title + " · " + name, link: "/cards/" + slug + ".html" });
   }
   if (!Object.hasOwn(cards, "README.md")) throw Error("Missing catalog index");
   const unexpected = Object.keys(cards).filter(file => !expected.has(file));
@@ -29,7 +38,7 @@ export function createSite({ cards, facets, manifest, readme, home }) {
   pages["cards/index.md"] = rewriteCardLinks(cards["README.md"]);
   pages["guide/index.md"] = readme
     .replaceAll("](cards/README.md)", "](../cards/index.md)")
-    .replace(/\]\(cards\/([A-Za-z][A-Za-z0-9]*\.md)\)/g, "](../cards/$1)")
+    .replace(/\]\(cards\/([A-Za-z][A-Za-z0-9-]*\.md)\)/g, "](../cards/$1)")
     .replaceAll("](data/source.json)", "](" + manifestLink + ")");
   const sidebar = [
     { text: "Reactive Knowledge Units", items: [{ text: "Catalog", link: "/cards/" }, { text: "The RKU concept & template", link: "/guide/" }] },

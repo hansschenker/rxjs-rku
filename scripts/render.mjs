@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
+import { cardRoute } from "./site-content.mjs";
 import { createHash } from "node:crypto";
 
 function renderCatalog(records,facets,manifest){
@@ -24,22 +25,31 @@ function renderCatalog(records,facets,manifest){
     if(completionFields.some(([key])=>typeof v.values[key]!=="string"||!v.values[key].trim()))throw Error("Missing completion profile: "+r.id);
     const name=s.operator;
     if(!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name))throw Error("Unsafe operator name: "+name);
-    const path=`cards/${name}.md`;
+    const route = cardRoute(r.id);
+    if (route.name !== name) throw Error("Binding and card ID disagree: " + r.id);
+    const source = r.id.startsWith("source.");
+    const display = source ? s.apiIds[0] : name;
+    const path = "cards/" + route.file;
     if(out[path])throw Error("Duplicate card path: "+path);
     const rows=dimensions.map(([key,label])=>[label,key==="topology"?`${s.externalTopology} external data-flow ports`:d[key]]);
     const examples=(r.domainExamples??[]).map(ex=>`| ${cell(ex.domain)} | ${cell(ex.businessIntention)} | ${cell(ex.incoming)} | ${cell(ex.expected)} |`);
-    const neighbors=(r.semanticNeighbors??[]).map(n=>{const target=records.find(x=>x.id===n.id);return `- ${target?`[${target.semanticIdentity.operator}](${target.semanticIdentity.operator}.md)`:`\`${n.id}\``} — ${n.relationship}. ${n.sharedBehavior}`;});
+    const neighbors=(r.semanticNeighbors??[]).map(n=>{const target=records.find(x=>x.id===n.id);return `- ${target?`[${target.semanticIdentity.operator}](${cardRoute(target.id).file})`:`\`${n.id}\``} — ${n.relationship}. ${n.sharedBehavior}`;});
     out[path]=[
       `# ${d.title}`,"",`**Reactive Knowledge Unit** · \`${r.id}\``,"",
       "> "+d.intention,"","## Technology-neutral behavior","",
       table(rows),"","Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.","",
       "## Behavioral contract","","**Behavior:** "+d.behavior,"","**Decision:** "+d.decision,"","**Completion:** "+d.completion,"","**Failure:** "+d.failure,"",
       "## Implementation binding — RxJS","",
-      table([["Operator","`"+name+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
+      table([[source ? "Source" : "Operator","`"+display+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
       ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${a.name}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
-      "## Completion profile","","The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
+      ...(source ? [
+        "## Source production","",
+        table([["Production policy", "`"+v.values["source.productionPolicy"]+"`"], ["State lifetime", "`"+v.values["lifetime.subscriptionScope"]+"`"]]),"",
+        `The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md) · [Executable cases](https://github.com/${manifest.repository}/blob/${manifest.commit}/test/sources.test.ts).`,""
+      ] : []),
+      "## Completion profile","",source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
       table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
       `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
       ...(v.values["temporal.behavior"] && v.values["temporal.behavior"]!=="not-classified" ? [
@@ -57,7 +67,8 @@ function renderCatalog(records,facets,manifest){
       ...(v.values["sharing.scope"] && !["notApplicable","not-classified"].includes(v.values["sharing.scope"]) ? [
         "## Sharing profile","",
         "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
-        table([["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
+        table([["State lifetime","`"+v.values["lifetime.subscriptionScope"]+"`"],["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
+        name === "refCount" ? `[Counted connection ownership](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md#who-owns-the-connection)` :
         v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
       ] : []),
       ...(v.values["protocol.representationPolicy"] && !["notApplicable","not-classified"].includes(v.values["protocol.representationPolicy"]) ? [
@@ -83,11 +94,13 @@ function renderCatalog(records,facets,manifest){
       `- [Canonical RKU JSON](${sourceUrl}) — record \`${r.id}\`, schema ${r.schemaVersion}.`,
       `- [Semantic template](${r.template.url}) — template blob \`${r.template.blob}\`.`,
       `- [Pinned implementation](${e.implementation.url}) — implementation blob \`${e.implementation.blob}\`.`,
+      ...(e.dependencies ?? []).map(d => `- [${d.path}](${d.url}) · \`${d.blob}\``),
+      ...(["take","switchMap","sample","throttle","refCount","sequenceEqual"].includes(name) ? [`- [RxJS 7.8.2 characterization tests](https://github.com/${manifest.repository}/blob/${manifest.commit}/test/reactive.test.ts).`] : []),
       `- [Upstream test reference](${e.upstreamTestReference}).`,
       `- **Validation note:** ${e.validationNote}`,"",
       "[← Catalog](README.md) · [RKU project](../README.md)",""
     ].join("\n");
-    index.push(`| [${cell(d.title)}](${name}.md) | \`${name}\`${(e.apiAliases??[]).map(a=>" / `"+a.name+"` (alias)").join("")} | \`${r.id}\` | ${cell(r.validationStatus)} |`);
+    index.push(`| [${cell(d.title)}](${route.file}) | \`${display}\`${(e.apiAliases??[]).map(a=>" / `"+a.name+"` (alias)").join("")} | \`${r.id}\` | ${cell(r.validationStatus)} |`);
   }
   index.push("","[Project overview](../README.md)","");
   out["cards/README.md"]=index.join("\n");

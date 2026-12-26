@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate-and-release-owned-source` |
 | **Knowledge** | `selector-scope-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Sharing profile
 
@@ -71,6 +71,7 @@ The description-level operator has one input and one output; distribution realiz
 
 | Dimension | Description |
 | --- | --- |
+| **State lifetime** | `per-subscription` |
 | **Scope** | `within-selector-scope` |
 | **Connector** | `live-subject` |
 | **Activation** | `after-selector-subscription` |
@@ -79,7 +80,7 @@ The description-level operator has one input and one output; distribution realiz
 | **Completion reset** | `new-connector-per-scope` |
 | **Replay policy** | `none-introduced` |
 
-[OP-17 sharing analysis](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-17.md) — defaults and qualified variants.
+[OP-17 sharing analysis](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/OP-17.md) — defaults and qualified variants.
 
 ## Domain examples
 
@@ -95,10 +96,10 @@ The description-level operator has one input and one output; distribution realiz
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) — record `operator.connect`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) — record `operator.connect`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/connect.ts) — implementation blob `4a6b3c4c20b403000b35fa283789a14e710d37d3`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/connect-spec.ts).
-- **Validation note:** Pinned RxJS 7.8.2 implementation and upstream tests reviewed. OP-17 native tests authored; CI pending at authoring. Legacy fingerprints contextual only.
+- **Validation note:** Pinned RxJS 7.8.2 implementation and upstream tests reviewed. OP-17 native tests authored; Scoped tests passed in the 2026-12-26 RxJS 7.8.2 run. Legacy fingerprints contextual only.
 
 [← Catalog](README.md) · [RKU project](../README.md)

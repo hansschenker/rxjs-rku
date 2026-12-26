@@ -15,17 +15,17 @@
 | **Output** | T* per consumer, according to inherited connector and observation interval. |
 | **Control** | Counted consumer connection and teardown; existing connection identity. |
 | **Time dependency** | First observation activates; last counted release disconnects. No clock or scheduler introduced. |
-| **Internal state** | Shared connectable count and current connection; per-observer captured connection identity. |
-| **Sharing** | Inherit sharing and replay from the supplied connectable; no new connector introduced. |
-| **Cancellation** | Release counted observation; last counted release disconnects. During initial synchronous activation downstream may close before upstream subscription is attached, so further upstream work may occur. |
+| **Internal state** | The existing connectable holds the count and active connection. Each counted observer remembers the connection it joined. |
+| **Sharing** | Two separately composed outputs over one connectable share its count, connection and connector. Direct observers of the connectable do not affect the count. |
+| **Cancellation** | The last counted release disconnects the shared connection. During initial synchronous activation upstream work can continue briefly after downstream closes. |
 
 Here `*` means zero or more values, `?` means zero or one; terminal signals are not ordinary values. The description concerns the reviewed behavioral scope, not arbitrary implementations.
 
 ## Behavioral contract
 
-**Behavior:** Attach observer before activating upstream; reuse existing connection; guard disconnect against stale connection identity.
+**Behavior:** Attach the observer before activating upstream. Reuse the existing connection even when a second consumer arrives through a separately composed output.
 
-**Decision:** Connect when a counted consumer remains open after attachment; disconnect on last counted release if connection identity matches or is not yet assigned.
+**Decision:** Connect if the observer remains open after attachment. At the last counted release, disconnect only if the current connection matches the captured one or the observer is still waiting to receive its connection.
 
 **Completion:** Inherit connector terminal delivery and connectable reset; fixed stopped connector can prevent later reactivation.
 
@@ -41,14 +41,14 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **Strategy** | SHR.Connection |
 | **Variant** | countedConnectionLifetime |
 | **Parameterization** | No parameters; legacy ConnectableObservable prerequisite; connector inherited. |
-| **Reviewed scope** | Legacy ConnectableObservable; ordinary counted observation, fixed/factory connectors and synchronous early close qualified. Synchronous initial activation cancellation caveat characterized. |
+| **Reviewed scope** | Legacy ConnectableObservable with a fixed connector or a connector factory. Includes multiple refCount outputs over the same connectable and early cancellation during synchronous activation. |
 | **Validation status** | reviewed |
 
-**Canonical behavior:** Automate an existing legacy ConnectableObservable connection. Increment the shared count before attaching the consumer; call connect only if the consumer remains open, reusing an active connection. On final counted consumer teardown disconnect if the current shared connection matches the captured one or it has not yet been assigned; this protects synchronous early unsubscription. Terminal source events and manual disconnection reset legacy connection bookkeeping; terminal signals go to the captured connector. Connector, replay and retention are inherited, not chosen by refCount. A fixed stopped connector may immediately terminate later observation without reconnecting; a fresh factory can permit fresh execution. Direct observers are not counted. Requires legacy ConnectableObservable semantics, not arbitrary Observable or modern connectable() result. No scheduler or new connector. Pinned runtime characterization: during initial synchronous connect(), upstream subscription is attached to the connection only after subscribe returns. Last-consumer synchronous cancellation (e.g. take(1)) closes downstream delivery but upstream tap still observes 1,2,3 before teardown. Do not guarantee immediate interruption of synchronous activation.
+**Canonical behavior:** Increment the count on the supplied connectable before attaching each observer. If the observer remains open, connect or reuse the active connection. Two refCount outputs over the same connectable share one count and connection. Only counted observers affect that count. Each observer captures the connection it joined. On the last counted release, disconnect the current connection if it matches the captured one or if that observer has yet to receive its connection. Terminal events and manual disconnection reset the connection bookkeeping.
 
-**Qualification:** Automate an existing legacy ConnectableObservable connection. Increment the shared count before attaching the consumer; call connect only if the consumer remains open, reusing an active connection. On final counted consumer teardown disconnect if the current shared connection matches the captured one or it has not yet been assigned; this protects synchronous early unsubscription. Terminal source events and manual disconnection reset legacy connection bookkeeping; terminal signals go to the captured connector. Connector, replay and retention are inherited, not chosen by refCount. A fixed stopped connector may immediately terminate later observation without reconnecting; a fresh factory can permit fresh execution. Direct observers are not counted. Requires legacy ConnectableObservable semantics, not arbitrary Observable or modern connectable() result. No scheduler or new connector. Scope: Legacy ConnectableObservable; ordinary counted observation, fixed/factory connectors and synchronous early close qualified. Pinned runtime characterization: during initial synchronous connect(), upstream subscription is attached to the connection only after subscribe returns. Last-consumer synchronous cancellation (e.g. take(1)) closes downstream delivery but upstream tap still observes 1,2,3 before teardown. Do not guarantee immediate interruption of synchronous activation.
+**Qualification:** The connectable supplies the connector and any replay. A stopped fixed connector can terminate a later observation immediately. A fresh connector factory can permit another execution. During initial synchronous activation the upstream subscription is attached only after subscribe returns. With a synchronous source of 1, 2, 3 and take(1), the consumer can receive only 1 while an upstream tap sees all three values. This behavior depends on the legacy ConnectableObservable implementation. The modern connectable() result has a different contract. No new scheduler is introduced.
 
-**Select when:** Activate an existing connectable execution when observed and disconnect when its last counted consumer leaves. Automate an existing legacy ConnectableObservable connection. Increment the shared count before attaching the consumer; call connect only if the consumer remains open, reusing an active connection. On final counted consumer teardown disconnect if the current shared connection matches the captured one or it has not yet been assigned; this protects synchronous early unsubscription. Terminal source events and manual disconnection reset legacy connection bookkeeping; terminal signals go to the captured connector. Connector, replay and retention are inherited, not chosen by refCount. A fixed stopped connector may immediately terminate later observation without reconnecting; a fresh factory can permit fresh execution. Direct observers are not counted. Requires legacy ConnectableObservable semantics, not arbitrary Observable or modern connectable() result. No scheduler or new connector. Pinned runtime characterization: during initial synchronous connect(), upstream subscription is attached to the connection only after subscribe returns. Last-consumer synchronous cancellation (e.g. take(1)) closes downstream delivery but upstream tap still observes 1,2,3 before teardown. Do not guarantee immediate interruption of synchronous activation.
+**Select when:** Use the existing legacy connectable to coordinate activation and last-consumer disconnection across counted observers.
 
 **Exclude when:** Need new connector or nonlegacy source.
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `inherited-connectable-terminal` |
 | **Knowledge** | `shared-execution-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Sharing profile
 
@@ -71,6 +71,7 @@ The description-level operator has one input and one output; distribution realiz
 
 | Dimension | Description |
 | --- | --- |
+| **State lifetime** | `per-existing-connectable` |
 | **Scope** | `across-output-subscribers` |
 | **Connector** | `inherited-connectable` |
 | **Activation** | `first-subscriber` |
@@ -79,7 +80,7 @@ The description-level operator has one input and one output; distribution realiz
 | **Completion reset** | `connector-defined` |
 | **Replay policy** | `connector-defined` |
 
-[OP-17 sharing analysis](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-17.md) — defaults and qualified variants.
+[Counted connection ownership](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/docs/SRC-01.md#who-owns-the-connection)
 
 ## Domain examples
 
@@ -93,10 +94,11 @@ The description-level operator has one input and one output; distribution realiz
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) — record `operator.refCount`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) — record `operator.refCount`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/refCount.ts) — implementation blob `c4162c0d7030580aaaea1d7b88d661438d7b658e`.
+- [RxJS 7.8.2 characterization tests](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/test/reactive.test.ts).
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/refCount-spec.ts).
-- **Validation note:** Pinned implementation and upstream test cases reviewed. OP-22 native tests authored; CI tracked separately. Initial CI confirmed synchronous activation caveat; revised characterization test asserts actual upstream vs downstream traces.
+- **Validation note:** The 2026-12-26 RxJS 7.8.2 tests in test/reactive.test.ts cover the ordinary scope and the documented lifetime or synchronous edge case.
 
 [← Catalog](README.md) · [RKU project](../README.md)

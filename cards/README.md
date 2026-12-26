@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**110 canonical RKUs · RxJS 7.8.2 · registry 0.24.0**
+**115 canonical RKUs · RxJS 7.8.2 · registry 0.25.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e7
 | [Release the latest value after its selected quiet boundary](debounce.md) | `debounce` | `operator.debounce` | reviewed |
 | [Release the latest value after fixed silence](debounceTime.md) | `debounceTime` | `operator.debounceTime` | reviewed |
 | [Supply a default on empty completion](defaultIfEmpty.md) | `defaultIfEmpty` | `operator.defaultIfEmpty` | reviewed |
+| [Choose an input at connection](source-defer.md) | `rxjs:defer` | `source.defer` | reviewed |
 | [Shift every occurrence by a fixed duration or due date](delay.md) | `delay` | `operator.delay` | reviewed |
 | [Release each occurrence on its selected Control Source](delayWhen.md) | `delayWhen` | `operator.delayWhen` | reviewed |
 | [Decode notification values into protocol signals](dematerialize.md) | `dematerialize` | `operator.dematerialize` | reviewed |
@@ -46,6 +47,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e7
 | [Find the first matching value](find.md) | `find` | `operator.find` | reviewed |
 | [Find the position of the first match](findIndex.md) | `findIndex` | `operator.findIndex` | reviewed |
 | [Select the first eligible value](first.md) | `first` | `operator.first` | reviewed |
+| [Read an existing input](source-from.md) | `rxjs:from` | `source.from` | reviewed |
+| [Generate values from state](source-generate.md) | `rxjs:generate` | `source.generate` | reviewed |
 | [Distribute values into keyed live groups](groupBy.md) | `groupBy` | `operator.groupBy` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
@@ -63,6 +66,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e7
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
+| [Emit the supplied values intact](source-of.md) | `rxjs:of` | `source.of` | reviewed |
 | [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` / `onErrorResumeNext` (alias) | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Describe complementary conditional branches](partition.md) | `partition` | `operator.partition` | reviewed |
@@ -73,6 +77,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/e7
 | [Broadcast retained history with explicit activation](publishReplay.md) | `publishReplay` | `operator.publishReplay` | reviewed |
 | [Select first-notifying source with list normalization](race.md) | `race` | `operator.race` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
+| [Count consecutive integers](source-range.md) | `rxjs:range` | `source.range` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
 | [Reference-counted connection lifetime](refCount.md) | `refCount` | `operator.refCount` | reviewed |
 | [Reconnect to the same source after completion](repeat.md) | `repeat` | `operator.repeat` | reviewed |
