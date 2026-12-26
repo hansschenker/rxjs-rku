@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **120 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 10 source cards cover **10 of 33** planned source and static API names.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **125 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 15 source cards cover **15 of 33** planned source and static API names. All 15 passed behavioral verification within their stated scope.
 
 ## Choosing a source
 
@@ -39,6 +39,24 @@ If both displays disconnect while a callback operation is running, the adapters 
 **What if setup fails after the sensor opens?** In RxJS 7.8.2, if the second factory in `using(openSensor, setup)` throws, the observer receives the error but the sensor can remain open. With `using(openSensor, handle => defer(() => setup(handle)))`, [defer](cards/source-defer.md) turns that exception into a source error. The [resource lifetime tests](https://github.com/hansschenker/rxjs-rag/blob/main/test/using.test.ts) show the order of events. The sensor opens, setup fails, the observer receives the error and the sensor closes.
 
 See [SRC-02](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-02.md) for the comparison and verification cases.
+
+## SRC-03 — Time and Conditional Creation
+
+Connect three counters at time 0 on the same virtual clock. All start counting at zero. What changes is when the first value arrives and whether another follows.
+
+| Source | Time of value 0 | Time of value 1 | Time of value 2 |
+| --- | ---: | ---: | ---: |
+| [interval(3)](cards/source-interval.md) | 3 | 6 | 9 |
+| [timer(1, 3)](cards/source-timer.md) | 1 | 4 | 7 |
+| [timer(3)](cards/source-timer.md) | 3, then complete | — | — |
+
+Each connection owns its counter. Closing it cancels pending ticks silently. A second connection starts a fresh count. Both functions use `asyncScheduler` by default. With `queueScheduler`, a zero delay can run synchronously.
+
+- **Follow the display.** [animationFrames](cards/source-animationFrames.md) emits `{ timestamp, elapsed }` on each browser animation frame. Each connection measures elapsed time from its own start. A custom timestamp provider changes the time readings while the browser still controls frame requests.
+- **Schedule an existing input.** [scheduled](cards/source-scheduled.md) schedules work according to the input type. For an array it schedules successive reads. For an Observable it schedules subscription and delivery. Closing stops delivery but cannot abort work already running in a Promise.
+- **Choose one branch.** [iif](cards/source-iif.md) checks the condition once per connection and follows only the selected input. Later changes leave the active branch in place. Wrap each branch factory in [defer](cards/source-defer.md) when constructing the unselected input would start work.
+
+See [SRC-03](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-03.md) for timing traces, cancellation tests and the limits of each scheduler and input.
 
 ## Ownership and synchronous delivery
 

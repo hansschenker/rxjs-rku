@@ -1,13 +1,14 @@
 # Reactive Knowledge Unit catalog
 
-**120 canonical RKUs · RxJS 7.8.2 · registry 0.26.0**
+**125 canonical RKUs · RxJS 7.8.2 · registry 0.27.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/7d3285217a4b6885c03c8449cc73b0ff7767653f/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
+| [Measure elapsed time on each animation frame](source-animationFrames.md) | `rxjs:animationFrames` | `source.animationFrames` | reviewed |
 | [Release latest value at the active interval boundary](audit.md) | `audit` | `operator.audit` | reviewed |
 | [Release latest at a data-activated time boundary](auditTime.md) | `auditTime` | `operator.auditTime` | reviewed |
 | [Share one callback result](source-bindCallback.md) | `rxjs:bindCallback` | `source.bindCallback` | reviewed |
@@ -55,6 +56,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/7d
 | [Generate values from state](source-generate.md) | `rxjs:generate` | `source.generate` | reviewed |
 | [Distribute values into keyed live groups](groupBy.md) | `groupBy` | `operator.groupBy` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
+| [Choose one branch on connection](source-iif.md) | `rxjs:iif` | `source.iif` | reviewed |
+| [Count after each period](source-interval.md) | `rxjs:interval` | `source.interval` | reviewed |
 | [Determine whether a sequence is empty](isEmpty.md) | `isEmpty` | `operator.isEmpty` | reviewed |
 | [Select the last eligible value](last.md) | `last` | `operator.last` | reviewed |
 | [Project each value](map.md) | `map` | `operator.map` | reviewed |
@@ -91,6 +94,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/7d
 | [Release fresh latest value on an external signal](sample.md) | `sample` | `operator.sample` | reviewed |
 | [Release fresh latest value on periodic clock ticks](sampleTime.md) | `sampleTime` | `operator.sampleTime` | reviewed |
 | [Incremental accumulation](scan.md) | `scan` | `operator.scan` | reviewed |
+| [Schedule an existing input](source-scheduled.md) | `rxjs:scheduled` | `source.scheduled` | reviewed |
 | [Compare ordered sequences](sequenceEqual.md) | `sequenceEqual` | `operator.sequenceEqual` | reviewed |
 | [Distribute live values across consumers](share.md) | `share` | `operator.share` | reviewed |
 | [Distribute execution with retained history](shareReplay.md) | `shareReplay` | `operator.shareReplay` | reviewed |
@@ -116,6 +120,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/7d
 | [Measure elapsed time between data occurrences](timeInterval.md) | `timeInterval` | `operator.timeInterval` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |
 | [Switch to a fixed replacement on a missed deadline](timeoutWith.md) | `timeoutWith` | `operator.timeoutWith` | reviewed |
+| [Wait until a due time and optionally repeat](source-timer.md) | `rxjs:timer` | `source.timer` | reviewed |
 | [Annotate data occurrences with observation time](timestamp.md) | `timestamp` | `operator.timestamp` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 | [Tie a resource to a connection](source-using.md) | `rxjs:using` | `source.using` | reviewed |

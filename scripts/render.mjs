@@ -23,6 +23,9 @@ function renderCatalog(records,facets,manifest){
     }
     const fields = [
       ["source.productionPolicy", "Production policy"],
+      ["source.firstDuePolicy", "First due time"],
+      ["source.repeatPolicy", "Repeat capability"],
+      ["scheduling.target", "Scheduled work"],
       ["source.adapterKind", "Adapter kind"],
       ["source.callbackConvention", "Callback convention"],
       ["source.zeroArgumentResult", "Zero-argument result"],
@@ -34,6 +37,9 @@ function renderCatalog(records,facets,manifest){
       .map(([key, label]) => [label, "`" + values[key] + "`"]);
     const zero = values["source.zeroArgumentResult"];
     const notes = [];
+    if (values["source.repeatPolicy"] === "optional-period") {
+      notes.push("The completion profile below describes a single tick. A nonnegative repeat period, including zero, keeps the counter running until closed.", "");
+    }
     if (zero === "undefined-value" || zero === "empty-array") {
       const result = zero === "undefined-value" ? "`undefined`" : "an empty array (`[]`)";
       const node = values["source.callbackConvention"] === "error-first-non-nullish";

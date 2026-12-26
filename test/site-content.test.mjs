@@ -193,3 +193,41 @@ test('lifetime and synchronous boundaries are visible in the rendered contract',
     assert.doesNotMatch(card, /Re-run pending|authored native verification pending|npm registry DNS unavailable/i)
   }
 })
+
+test('SRC-03 exposes each source with its pinned report, runtime suite and upstream spec', () => {
+  const {pages} = createSite(input)
+  const snapshot = 'https://github.com/' + input.manifest.repository + '/blob/' + input.manifest.commit
+  for (const [name, suite, spec] of [
+    ['interval', 'time-sources', 'observables/interval'],
+    ['timer', 'time-sources', 'observables/timer'],
+    ['animationFrames', 'animation-frames', 'observables/dom/animationFrames'],
+    ['scheduled', 'scheduled', 'scheduled/scheduled'],
+    ['iif', 'iif', 'observables/if']
+  ]) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(card.includes('| **Source** | `rxjs:' + name + '` |'), name)
+    assert.ok(card.includes('](' + snapshot + '/docs/SRC-03.md)'), name)
+    assert.ok(card.includes('](' + snapshot + '/test/' + suite + '.test.ts)'), name)
+    assert.ok(card.includes('](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/' + spec + '-spec.ts)'), name)
+    assert.doesNotMatch(card, /\*\*(Adapter kind|Callback convention|Zero-argument result)\*\*|## Sharing profile/)
+  }
+})
+
+test('SRC-03 keeps the optional timer period separate from single-tick completion', () => {
+  const {pages} = createSite(input)
+  for (const [name, first, repeat, scheduled] of [
+    ['interval', 'after-one-period', 'every-period', 'counter-ticks'],
+    ['timer', 'relative-delay-or-date', 'optional-period', 'counter-ticks'],
+    ['animationFrames', 'next-host-frame', 'request-next-frame', 'host-frame-request']
+  ]) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(card.includes('| **First due time** | `' + first + '` |'), name)
+    assert.ok(card.includes('| **Repeat capability** | `' + repeat + '` |'), name)
+    assert.ok(card.includes('| **Scheduled work** | `' + scheduled + '` |'), name)
+    assert.equal(card.includes('first-tick-delivered'), name === 'timer')
+    assert.equal(card.includes('nonnegative repeat period, including zero'), name === 'timer')
+  }
+  assert.match(pages['cards/source-scheduled.md'], /input-protocol-dependent/)
+  assert.match(pages['cards/source-iif.md'], /choose-input-on-subscription/)
+  assert.doesNotMatch(pages['cards/source-iif.md'], /\*\*(Scheduled work|First due time|Repeat capability)\*\*/)
+})
