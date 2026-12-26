@@ -109,11 +109,73 @@ test('SRC-01 keeps source routes independent of pipeable names and exposes produ
     assert.ok(card.includes('| **Source** | `rxjs:' + name + '` |'))
     assert.ok(card.includes('0 → 1 external data-flow ports'))
     assert.ok(card.includes('## Source production'))
+    assert.match(card, /\| \*\*Cancellation policy\*\* \| `[a-z-]+` \|/)
+    assert.doesNotMatch(card, /\*\*(Adapter kind|Callback convention|Zero-argument result)\*\*/)
+    assert.ok(card.includes('/' + input.manifest.commit + '/docs/SRC-01.md'))
     assert.ok(card.includes('/' + input.manifest.commit + '/test/sources.test.ts'))
     assert.ok(card.includes('/spec/observables/' + name + '-spec.ts'))
   }
   assert.ok(pages['cards/source-of.md'].includes('](source-from.md)'))
   assert.ok(pages['cards/source-from.md'].includes('](source-of.md)'))
+})
+
+test('SRC-02 source cards link to the adapter report and the matching tests at the pinned revision', () => {
+  const { pages, sidebar } = createSite(input)
+  const snapshot = `https://github.com/${input.manifest.repository}/blob/${input.manifest.commit}`
+  for (const [name, kind, suite] of [
+    ['fromEvent', 'event', 'events'],
+    ['fromEventPattern', 'event', 'events'],
+    ['bindCallback', 'callback', 'callbacks'],
+    ['bindNodeCallback', 'callback', 'callbacks'],
+    ['using', 'resource', 'using']
+  ]) {
+    const path = 'cards/source-' + name
+    const card = pages[path + '.md']
+    assert.ok(sidebar.some(group => group.items.some(item => item.link === '/' + path + '.html')), name)
+    assert.ok(pages['cards/index.md'].includes('](source-' + name + '.md)'))
+    assert.ok(card.includes('| **Source** | `rxjs:' + name + '` |'), name)
+    assert.ok(card.includes('| **Adapter kind** | `' + kind + '` |'), name)
+    assert.match(card, /\| \*\*Cancellation policy\*\* \| `[a-z-]+` \|/, name)
+    assert.ok(card.includes('](' + snapshot + '/docs/SRC-02.md)'), name)
+    assert.ok(card.includes('](' + snapshot + '/test/' + suite + '.test.ts)'), name)
+    assert.doesNotMatch(card, /\/docs\/SRC-01\.md|\/test\/sources\.test\.ts/, name)
+  }
+})
+
+test('SRC-02 records the value before result selection and counts Node results after removing the error slot', () => {
+  const { pages } = createSite(input)
+  for (const [name, result] of [
+    ['fromEvent', 'undefined-value'],
+    ['fromEventPattern', 'empty-array'],
+    ['bindCallback', 'undefined-value'],
+    ['bindNodeCallback', 'undefined-value']
+  ]) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(card.includes('| **Zero-argument result** | `' + result + '` |'), name)
+    assert.match(card, /before any result selector/, name)
+    if (name === 'bindNodeCallback') assert.match(card, /remove the error slot before counting result arguments/)
+    else assert.doesNotMatch(card, /remove the error slot/)
+  }
+  const using = pages['cards/source-using.md']
+  assert.doesNotMatch(using, /\*\*(Callback convention|Zero-argument result)\*\*|before any result selector/)
+})
+
+test('SRC-02 callback adapters share only within each invocation and keep their own error convention', () => {
+  const { pages } = createSite(input)
+  for (const [name, convention] of [
+    ['bindCallback', 'all-arguments-as-data'],
+    ['bindNodeCallback', 'error-first-non-nullish']
+  ]) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(card.includes('| **Callback convention** | `' + convention + '` |'), name)
+    assert.ok(card.includes('| **State lifetime** | `per-bound-invocation` |'), name)
+    assert.ok(card.includes('## Sharing profile'), name)
+    assert.match(card, /Subscriptions to that Observable share one execution/)
+    assert.match(card, /does not abort the underlying work/)
+    assert.doesNotMatch(card, /one input and one output|\/docs\/OP-17\.md/)
+  }
+  assert.ok(pages['cards/share.md'].includes('OP-17 sharing analysis'))
+  assert.doesNotMatch(pages['cards/share.md'], /## Source production|per-bound-invocation/)
 })
 
 test('lifetime and synchronous boundaries are visible in the rendered contract', () => {

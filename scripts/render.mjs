@@ -14,7 +14,39 @@ function renderCatalog(records,facets,manifest){
   if(!Array.isArray(records)||records.length!==manifest.recordCount)throw Error("RKU count differs from source manifest");
   const ids=new Set(records.map(r=>r.id));
   if(ids.size!==records.length||Object.keys(facets).length!==ids.size||Object.keys(facets).some(id=>!ids.has(id)))throw Error("RKU IDs and reviewed facet IDs must match one-to-one");
-  const sourceUrl=`https://github.com/${manifest.repository}/blob/${manifest.commit}/${manifest.path}`;
+  const snapshot = `https://github.com/${manifest.repository}/blob/${manifest.commit}`;
+  const sourceUrl = `${snapshot}/${manifest.path}`;
+  function sourceProduction({ id, evidence, semanticVector: { values } }) {
+    const { report, runtimeTest } = evidence;
+    if (!/^docs\/SRC-\d+\.md$/.test(report) || !/^test\/[\w.-]+\.test\.ts$/.test(runtimeTest)) {
+      throw Error("Invalid source report or runtime test path for " + id);
+    }
+    const fields = [
+      ["source.productionPolicy", "Production policy"],
+      ["source.adapterKind", "Adapter kind"],
+      ["source.callbackConvention", "Callback convention"],
+      ["source.zeroArgumentResult", "Zero-argument result"],
+      ["lifetime.subscriptionScope", "State lifetime"],
+      ["cancellation.policy", "Cancellation policy"]
+    ];
+    const rows = fields
+      .filter(([key]) => values[key] && !["notApplicable", "not-classified"].includes(values[key]))
+      .map(([key, label]) => [label, "`" + values[key] + "`"]);
+    const zero = values["source.zeroArgumentResult"];
+    const notes = [];
+    if (zero === "undefined-value" || zero === "empty-array") {
+      const result = zero === "undefined-value" ? "`undefined`" : "an empty array (`[]`)";
+      const node = values["source.callbackConvention"] === "error-first-non-nullish";
+      if (node) notes.push("A non-nullish first argument signals an error. On success, remove the error slot before counting result arguments.");
+      notes.push(`With zero result arguments, the value before any result selector is ${result}.`, "");
+    }
+    return [
+      "## Source production", "",
+      table(rows), "",
+      ...notes,
+      `The SRC family and strategies belong to the local registry. [Source comparisons and verification](${snapshot}/${report}) · [Executable cases](${snapshot}/${runtimeTest}).`, ""
+    ];
+  }
   const out={};
   const sorted=[...records].sort((a,b)=>a.semanticIdentity.operator.localeCompare(b.semanticIdentity.operator,"en"));
   const index=["# Reactive Knowledge Unit catalog","",`**${records.length} canonical RKUs · RxJS ${manifest.rxjsVersion} · registry ${manifest.dimensionRegistryVersion}**`,"","Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.","",`Canonical snapshot: [rkus.json](${sourceUrl}) · [source manifest](../data/source.json).`,"","| Behavior | RxJS binding | RKU ID | Status |","| --- | --- | --- | --- |"];
@@ -44,11 +76,7 @@ function renderCatalog(records,facets,manifest){
       ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${a.name}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
-      ...(source ? [
-        "## Source production","",
-        table([["Production policy", "`"+v.values["source.productionPolicy"]+"`"], ["State lifetime", "`"+v.values["lifetime.subscriptionScope"]+"`"]]),"",
-        `The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md) · [Executable cases](https://github.com/${manifest.repository}/blob/${manifest.commit}/test/sources.test.ts).`,""
-      ] : []),
+      ...(source ? sourceProduction(r) : []),
       "## Completion profile","",source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
       table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
       `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
@@ -66,8 +94,11 @@ function renderCatalog(records,facets,manifest){
       ] : []),
       ...(v.values["sharing.scope"] && !["notApplicable","not-classified"].includes(v.values["sharing.scope"]) ? [
         "## Sharing profile","",
-        "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
+        source
+          ? "Each call to the bound function creates a new Observable. Subscriptions to that Observable share one execution and can replay its successful result. Calling the bound function again starts a separate lifetime, even with the same arguments."
+          : "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
         table([["State lifetime","`"+v.values["lifetime.subscriptionScope"]+"`"],["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
+        source ? "The first subscription that reaches the producer starts the operation. Disconnecting the last observer after activation does not abort the underlying work." :
         name === "refCount" ? `[Counted connection ownership](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md#who-owns-the-connection)` :
         v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
       ] : []),

@@ -1,15 +1,17 @@
 # Reactive Knowledge Unit catalog
 
-**115 canonical RKUs · RxJS 7.8.2 · registry 0.25.0**
+**120 canonical RKUs · RxJS 7.8.2 · registry 0.26.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/9f1cb059f213b4324b00b38931023d1af9b4321a/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/7d3285217a4b6885c03c8449cc73b0ff7767653f/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
 | [Release latest value at the active interval boundary](audit.md) | `audit` | `operator.audit` | reviewed |
 | [Release latest at a data-activated time boundary](auditTime.md) | `auditTime` | `operator.auditTime` | reviewed |
+| [Share one callback result](source-bindCallback.md) | `rxjs:bindCallback` | `source.bindCallback` | reviewed |
+| [Separate a callback failure from its result](source-bindNodeCallback.md) | `rxjs:bindNodeCallback` | `source.bindNodeCallback` | reviewed |
 | [Collect until an external release signal](buffer.md) | `buffer` | `operator.buffer` | reviewed |
 | [Collect values in count-based batches](bufferCount.md) | `bufferCount` | `operator.bufferCount` | reviewed |
 | [Collect values in scheduled time batches](bufferTime.md) | `bufferTime` | `operator.bufferTime` | reviewed |
@@ -48,6 +50,8 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/9f
 | [Find the position of the first match](findIndex.md) | `findIndex` | `operator.findIndex` | reviewed |
 | [Select the first eligible value](first.md) | `first` | `operator.first` | reviewed |
 | [Read an existing input](source-from.md) | `rxjs:from` | `source.from` | reviewed |
+| [Listen for a named event](source-fromEvent.md) | `rxjs:fromEvent` | `source.fromEvent` | reviewed |
+| [Register a handler with a custom API](source-fromEventPattern.md) | `rxjs:fromEventPattern` | `source.fromEventPattern` | reviewed |
 | [Generate values from state](source-generate.md) | `rxjs:generate` | `source.generate` | reviewed |
 | [Distribute values into keyed live groups](groupBy.md) | `groupBy` | `operator.groupBy` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
@@ -114,6 +118,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/9f
 | [Switch to a fixed replacement on a missed deadline](timeoutWith.md) | `timeoutWith` | `operator.timeoutWith` | reviewed |
 | [Annotate data occurrences with observation time](timestamp.md) | `timestamp` | `operator.timestamp` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
+| [Tie a resource to a connection](source-using.md) | `rxjs:using` | `source.using` | reviewed |
 | [Expose live chunks separated by an external signal](window.md) | `window` | `operator.window` | reviewed |
 | [Expose live chunks by count and starting stride](windowCount.md) | `windowCount` | `operator.windowCount` | reviewed |
 | [Expose live chunks over scheduled durations](windowTime.md) | `windowTime` | `operator.windowTime` | reviewed |

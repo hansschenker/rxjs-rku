@@ -8,7 +8,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **115 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. The first five source cards cover 5 of 33 planned source and static entries. Within the reviewed scope, 113 pipeable names and all five sources passed behavioral verification. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **120 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 10 source cards cover **10 of 33** planned source and static API names.
 
 ## Choosing a source
 
@@ -21,6 +21,24 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 | Count upward | [range](cards/source-range.md) | `range(5, 3)` emits 5, 6, 7. |
 
 Source IDs use `source.name` and filenames use `source-name.md` so a future static function and a pipeable operator can have the same public name. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
+
+## SRC-02 — Event, Callback and Resource Adapters
+
+Two displays need a sensor reading. Should each listen for future readings, share one measurement or open its own session?
+
+| Intention | Card | What happens on connection |
+| --- | --- | --- |
+| Follow a live event target | [fromEvent](cards/source-fromEvent.md) | Each display adds its own listener. Disconnecting removes that listener. |
+| Register through a custom sensor API | [fromEventPattern](cards/source-fromEventPattern.md) | Each connection registers a handler. On teardown the supplied remover receives that handler and its registration token. |
+| Request one measurement | [bindCallback](cards/source-bindCallback.md) | The first subscriber starts the operation. Both displays can share the returned Observable and a late subscriber can receive the saved result. |
+| Request one measurement with an error-first callback | [bindNodeCallback](cards/source-bindNodeCallback.md) | The same sharing rule applies. A first argument other than `null` or `undefined` signals an error. |
+| Own a sensor session | [using](cards/source-using.md) | Each connection acquires a resource. After successful setup, completion, error or cancellation releases it. |
+
+If both displays disconnect while a callback operation is running, the adapters stop delivery to them. The operation can still finish and supply the result to a later subscriber. Calling the bound function again creates a separate Observable for a fresh measurement.
+
+**What if setup fails after the sensor opens?** In RxJS 7.8.2, if the second factory in `using(openSensor, setup)` throws, the observer receives the error but the sensor can remain open. With `using(openSensor, handle => defer(() => setup(handle)))`, [defer](cards/source-defer.md) turns that exception into a source error. The [resource lifetime tests](https://github.com/hansschenker/rxjs-rag/blob/main/test/using.test.ts) show the order of events. The sensor opens, setup fails, the observer receives the error and the sensor closes.
+
+See [SRC-02](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-02.md) for the comparison and verification cases.
 
 ## Ownership and synchronous delivery
 
