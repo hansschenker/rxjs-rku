@@ -292,3 +292,63 @@ test('SRC-04 renders coordination policies, completion and pinned evidence for e
     }
   }
 })
+
+test('SRC-05 preserves root bindings, topologies and the verification links for all five cards', () => {
+  const { pages } = createSite(input)
+  const snapshot = 'https://github.com/' + input.manifest.repository + '/blob/' + input.manifest.commit
+  for (const [name, strategy, topology, suite] of [
+    ['race', 'COO.Race', 'N → 1', 'static-routing'],
+    ['partition', 'VAL.Select', '1 → 2', 'static-routing'],
+    ['onErrorResumeNext', 'ERR.Resume', 'N → 1', 'static-errors'],
+    ['connectable', 'SHR.Connection', '1 → 1', 'connectable'],
+    ['throwError', 'SRC.Error', '0 → 1', 'static-errors']
+  ]) {
+    const card = pages['cards/source-' + name + '.md']
+    assert.ok(pages['cards/index.md'].includes('](source-' + name + '.md) | `rxjs:' + name + '` | `source.' + name + '` |'), name)
+    assert.ok(card.includes('| **Topology** | ' + topology + ' external data-flow ports |'), name)
+    assert.ok(card.includes('| **Strategy** | ' + strategy + ' |'), name)
+    assert.ok(card.includes('](' + snapshot + '/docs/SRC-05.md)'), name)
+    assert.ok(card.includes('](' + snapshot + '/test/' + suite + '.test.ts)'), name)
+    assert.ok(card.includes('](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/observables/' + name + '-spec.ts)'), name)
+    assert.equal(card.includes('## Source production'), name === 'throwError', name)
+    assert.doesNotMatch(card, /Five-way comparison|static-coordination\.test\.ts|\| `(undefined|not-classified)` \|/, name)
+  }
+})
+
+test('SRC-05 same-name pipeables and the historical resume alias link to their canonical cards', () => {
+  const { pages } = createSite(input)
+  const index = pages['cards/index.md']
+  for (const name of ['race', 'partition', 'onErrorResumeNext']) {
+    const alias = name === 'onErrorResumeNext'
+    const canonical = alias ? 'onErrorResumeNextWith' : name
+    const binding = 'rxjs/operators:' + name
+    const root = pages['cards/source-' + name + '.md']
+    const pipeable = pages['cards/' + canonical + '.md']
+    assert.ok(root.includes('[' + binding + '](' + canonical + '.md)'), name)
+    assert.ok(pipeable.includes('[rxjs:' + name + '](source-' + name + '.md)'), name)
+    assert.ok(pipeable.includes('`' + binding + '`'), name)
+    assert.ok(index.includes('`' + binding + '`' + (alias ? ' (alias)' : '') + ' | `operator.' + canonical + '` |'), name)
+  }
+  assert.ok(!pages['cards/onErrorResumeNext.md'])
+  assert.doesNotMatch(pages['cards/source-onErrorResumeNext.md'], /Exact historical API aliases/)
+})
+
+test('SRC-05 separates the first winner, independent branches, continuation, manual sharing and failure', () => {
+  const { pages } = createSite(input)
+  const card = name => pages['cards/source-' + name + '.md']
+  for (const name of ['race', 'onErrorResumeNext']) {
+    for (const field of ['Readiness', 'Emission trigger', 'Subscription order', 'Empty input policy', 'Single array argument']) {
+      assert.ok(card(name).includes('| **' + field + '** | `'), name + ' ' + field)
+    }
+  }
+  assert.doesNotMatch(card('race'), /An input can finish while the output stays open/)
+  assert.match(card('partition'), /## Static routing/)
+  assert.doesNotMatch(card('partition'), /## Sharing profile|## Static coordination/)
+  assert.match(card('onErrorResumeNext'), /## Recovery and repetition profile/)
+  assert.match(card('onErrorResumeNext'), /\| \*\*Trigger\*\* \| `error-or-complete` \|/)
+  assert.match(card('connectable'), /## Sharing profile/)
+  assert.match(card('connectable'), /\| \*\*Activation\*\* \| `explicit-connect` \|/)
+  assert.match(card('connectable'), /`resetOnDisconnect: false`/)
+  assert.doesNotMatch(card('connectable'), /bound function|first subscription that reaches the producer|OP-20 explicit activation analysis/)
+  assert.match(card('throwError').split('## Completion profile')[1], /no normal completion/)
+})

@@ -60,7 +60,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **State lifetime** | `per-subscription` |
 | **Cancellation policy** | `release-selected-input` |
 
-The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/SRC-01.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/test/sources.test.ts).
+The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/SRC-01.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/test/sources.test.ts).
 
 ## Completion profile
 
@@ -73,7 +73,7 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 | **Action** | `propagate` |
 | **Knowledge** | `end-of-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -83,14 +83,14 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 
 ## Related behavior
 
-- [from](source-from.md) — contrast. Both adapt inputs. The factory postpones acquisition until connection.
-- [of](source-of.md) — contrast. A factory can read a changed value on a later connection.
-- [using](source-using.md) — contrast. Both choose an input at connection. A resource with a separate release step calls for using.
-- [iif](source-iif.md) — contrast. A condition can choose one of two supplied inputs, while a factory can compute any input.
+- [rxjs:from](source-from.md) — contrast. Both adapt inputs. The factory postpones acquisition until connection.
+- [rxjs:of](source-of.md) — contrast. A factory can read a changed value on a later connection.
+- [rxjs:using](source-using.md) — contrast. Both choose an input at connection. A resource with a separate release step calls for using.
+- [rxjs:iif](source-iif.md) — contrast. A condition can choose one of two supplied inputs, while a factory can compute any input.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `source.defer`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `source.defer`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/defer.ts) — implementation blob `2bd3db90bcd7bdcdff5e821946f5e9c602bc2718`.
 - [src/internal/observable/innerFrom.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/innerFrom.ts) · `c3852c15e468818680e8be2e551705f21fe2a186`

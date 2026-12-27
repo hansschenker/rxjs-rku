@@ -16,22 +16,48 @@ function renderCatalog(records,facets,manifest){
   if(byId.size!==records.length||Object.keys(facets).length!==byId.size||Object.keys(facets).some(id=>!byId.has(id)))throw Error("RKU IDs and reviewed facet IDs must match one-to-one");
   const snapshot = `https://github.com/${manifest.repository}/blob/${manifest.commit}`;
   const sourceUrl = `${snapshot}/${manifest.path}`;
-  function bindingLabel({ id, semanticIdentity: { operator, apiIds } }) {
-    if (id.startsWith("source.")) return apiIds[0];
-    if (!byId.has("source." + operator)) return operator;
-    const binding = "rxjs/operators:" + operator;
-    if (!apiIds.includes(binding)) throw Error("Missing qualified binding for " + id);
+  function pipeableLabel({ name, apiIds }) {
+    if (!byId.has("source." + name)) return name;
+    const binding = "rxjs/operators:" + name;
+    if (!apiIds.includes(binding)) throw Error("Missing qualified binding for " + name);
     return binding;
   }
-  function sourceProfile({ id, evidence, semanticVector: { values } }, staticCombinator) {
+  function bindingLabel({ id, semanticIdentity: { operator, apiIds } }) {
+    return id.startsWith("source.") ? apiIds[0] : pipeableLabel({ name: operator, apiIds });
+  }
+  const sourceNotes = {
+    "COO.Race": {
+      completion: "An input that completes before the first value ends the race immediately. Once a value wins, only the winner can finish the result. An empty list stays open."
+    },
+    "VAL.Select": {
+      kind: "Static routing",
+      introduction: "Each branch subscribes and counts input values independently. To observe one synchronous execution, attach both branches to a connectable input before calling `connect()`.",
+      completion: "Each branch follows the end of its own input subscription. Closing one branch leaves the other branch attached."
+    },
+    "ERR.Resume": {
+      kind: "Static continuation",
+      introduction: "Supply the entire list at the call site. Either completion or error advances to the next input. A live input can already have sent values before its turn.",
+      completion: "The output completes when the list runs out, even if every input failed. An input that stays open blocks progress."
+    },
+    "SHR.Connection": {
+      kind: "Explicit connection",
+      introduction: "Subscribe to attach a consumer. Call `connect()` to start the source, even when there are no consumers. Keep the returned connection to stop the source.",
+      completion: "Source completion reaches consumers on the current connector. A manual disconnect is silent. By default, existing consumers stay attached to the old subject and must subscribe again to follow a new connection."
+    },
+    "SRC.Error": {
+      completion: "There is no normal completion. The source signals an error without sending a value. Cancelling pending scheduled work is silent."
+    }
+  };
+  function sourceProfile({ id, semanticIdentity, evidence, semanticVector: { values } }, notes) {
     const { report, runtimeTest, comparisonTest } = evidence;
     const testPath = /^test\/[\w.-]+\.test\.ts$/;
     if (!/^docs\/SRC-\d+\.md$/.test(report) || !testPath.test(runtimeTest) ||
-        (staticCombinator && !testPath.test(comparisonTest))) {
+        ((report === "docs/SRC-04.md" || comparisonTest !== undefined) && !testPath.test(comparisonTest))) {
       throw Error("Invalid source report or runtime test path for " + id);
     }
-    if (staticCombinator) {
-      const policies = [
+    if (semanticIdentity.familyId !== "SRC") {
+      const coordination = semanticIdentity.familyId === "COO" || semanticIdentity.strategyId === "ERR.Resume";
+      const policies = coordination ? [
         ["coordination.inputSetPolicy", "Input set"],
         ["coordination.readinessPolicy", "Readiness"],
         ["coordination.triggerPolicy", "Emission trigger"],
@@ -41,17 +67,25 @@ function renderCatalog(records,facets,manifest){
         ["coordination.emptyInputPolicy", "Empty input policy"],
         ["coordination.singleArrayRole", "Single array argument"],
         ["cancellation.policy", "Cancellation policy"]
+      ] : [
+        ["value.emissionPolicy", "Emission policy"],
+        ["lifetime.subscriptionScope", "State lifetime"],
+        ["termination.errorPolicy", "Error policy"],
+        ["cancellation.policy", "Cancellation policy"]
       ];
       const rows = policies.map(([key, label]) => {
         const value = values[key];
         if (!value || value === "not-classified") throw Error("Missing " + key + " for " + id);
         return [label, "`" + value + "`"];
       });
+      const title = notes.kind ?? "Static coordination";
+      const links = [`[${title} and verification](${snapshot}/${report})`, `[Executable cases](${snapshot}/${runtimeTest})`];
+      if (comparisonTest) links.push(`[Five-way comparison](${snapshot}/${comparisonTest})`);
       return [
-        "## Static coordination", "",
-        "The call supplies all inputs. The subscription policy determines when each input connects. An input can already be producing values before it connects.", "",
+        "## " + title, "",
+        notes.introduction ?? "The call supplies all inputs. The subscription policy determines when each input connects. An input can already be producing values before it connects.", "",
         table(rows), "",
-        `[Static coordination and verification](${snapshot}/${report}) · [Executable cases](${snapshot}/${runtimeTest}) · [Five-way comparison](${snapshot}/${comparisonTest}).`, ""
+        links.join(" · ") + ".", ""
       ];
     }
     const fields = [
@@ -69,20 +103,20 @@ function renderCatalog(records,facets,manifest){
       .filter(([key]) => values[key] && !["notApplicable", "not-classified"].includes(values[key]))
       .map(([key, label]) => [label, "`" + values[key] + "`"]);
     const zero = values["source.zeroArgumentResult"];
-    const notes = [];
+    const productionNotes = [];
     if (values["source.repeatPolicy"] === "optional-period") {
-      notes.push("The completion profile below describes a single tick. A nonnegative repeat period, including zero, keeps the counter running until closed.", "");
+      productionNotes.push("The completion profile below describes a single tick. A nonnegative repeat period, including zero, keeps the counter running until closed.", "");
     }
     if (zero === "undefined-value" || zero === "empty-array") {
       const result = zero === "undefined-value" ? "`undefined`" : "an empty array (`[]`)";
       const node = values["source.callbackConvention"] === "error-first-non-nullish";
-      if (node) notes.push("A non-nullish first argument signals an error. On success, remove the error slot before counting result arguments.");
-      notes.push(`With zero result arguments, the value before any result selector is ${result}.`, "");
+      if (node) productionNotes.push("A non-nullish first argument signals an error. On success, remove the error slot before counting result arguments.");
+      productionNotes.push(`With zero result arguments, the value before any result selector is ${result}.`, "");
     }
     return [
       "## Source production", "",
       table(rows), "",
-      ...notes,
+      ...productionNotes,
       `The SRC family and strategies belong to the local registry. [Source comparisons and verification](${snapshot}/${report}) · [Executable cases](${snapshot}/${runtimeTest}).`, ""
     ];
   }
@@ -100,7 +134,9 @@ function renderCatalog(records,facets,manifest){
     if (route.name !== name) throw Error("Binding and card ID disagree: " + r.id);
     const source = r.id.startsWith("source.");
     const staticCombinator = source && s.familyId === "COO";
-    const bindingKind = staticCombinator ? "Static combinator" : source ? "Source" : "Operator";
+    const notes = source ? sourceNotes[s.strategyId] ?? {} : {};
+    const bindingKind = notes.kind ?? (staticCombinator ? "Static combinator" : source ? "Source" : "Operator");
+    const explicitConnection = source && s.strategyId === "SHR.Connection";
     const display = bindingLabel(r);
     const path = "cards/" + route.file;
     if(out[path])throw Error("Duplicate card path: "+path);
@@ -109,8 +145,10 @@ function renderCatalog(records,facets,manifest){
     const neighbors = (r.semanticNeighbors ?? []).map(n => {
       const target = byId.get(n.id);
       if (!target) return `- \`${n.id}\` — ${n.relationship}. ${n.sharedBehavior}`;
-      const label = target.semanticIdentity.familyId === "COO" ? bindingLabel(target) : target.semanticIdentity.operator;
-      return `- [${label}](${cardRoute(target.id).file}) — ${n.relationship}. ${n.sharedBehavior}`;
+      const alias = source && target.evidence.apiAliases?.find(a => a.name === name);
+      const label = alias ? pipeableLabel(alias) : bindingLabel(target);
+      const qualification = alias ? " (alias of `" + bindingLabel(target) + "`)" : "";
+      return `- [${label}](${cardRoute(target.id).file})${qualification} — ${n.relationship}. ${n.sharedBehavior}`;
     });
     out[path]=[
       `# ${d.title}`,"",`**Reactive Knowledge Unit** · \`${r.id}\``,"",
@@ -119,14 +157,14 @@ function renderCatalog(records,facets,manifest){
       "## Behavioral contract","","**Behavior:** "+d.behavior,"","**Decision:** "+d.decision,"","**Completion:** "+d.completion,"","**Failure:** "+d.failure,"",
       "## Implementation binding — RxJS","",
       table([[bindingKind,"`"+display+"`"],["Version",r.rxjsVersion],["Semantic family",s.familyId],["Strategy",s.strategyId],["Variant",s.localBehaviorVariant],["Parameterization",s.parameterization],["Reviewed scope",r.scope],["Validation status",r.validationStatus]]),"",
-      ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${a.name}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
+      ...(e.apiAliases?.length ? ["","**Exact historical API aliases:**",...e.apiAliases.map(a=>`- [\`${pipeableLabel(a)}\`](${a.implementation.url}) — same function reference as \`${name}\` in RxJS 7.8.2; canonical RKU \`${a.canonicalRkuId}\`. Deprecated API binding, not a second semantic behavior.`),""] : []),
       "**Canonical behavior:** "+s.behavioralDefinition,"","**Qualification:** "+v.qualification,"",
       "**Select when:** "+r.semanticDiscriminators.positiveSelectionRule,"","**Exclude when:** "+r.semanticDiscriminators.exclusionRule,"",
-      ...(source ? sourceProfile(r, staticCombinator) : []),
+      ...(source ? sourceProfile(r, notes) : []),
       "## Completion profile","",
-      staticCombinator
+      notes.completion ?? (staticCombinator
         ? "An input can finish while the output stays open. The coordination rule determines whether to keep waiting, advance to another input or finish the output. Cancellation is silent."
-        : source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table.","",
+        : source ? "A producer can reach its own stopping condition or relay the end of an adapted input. Closing a connection sends no completion notification." : "The incoming normal completion event, its condition, action and knowledge are classified independently of error and cancellation. These are scoped retrieval categories, not a complete transition table."),"",
       table(completionFields.map(([key,label])=>[label,"`"+v.values[key]+"`"])),"",
       `[Reactive Completion Model](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.`,"",
       ...(v.values["temporal.behavior"] && v.values["temporal.behavior"]!=="not-classified" ? [
@@ -139,14 +177,16 @@ function renderCatalog(records,facets,manifest){
         "## Recovery and repetition profile","",
         "Trigger, continuation target, permission and budget classify the scoped policy independently of payload and output termination.","",
         table([["Trigger","`"+v.values["recovery.trigger"]+"`"],["Target","`"+v.values["recovery.target"]+"`"],["Permission","`"+v.values["recovery.permission"]+"`"],["Budget","`"+v.values["recovery.budget"]+"`"],["Value sensitivity","`"+v.values["sensitivity.value"]+"`"],["Time sensitivity","`"+v.values["sensitivity.time"]+"`"],["Occurrence preservation","`"+v.values["preservation.occurrences"]+"`"]]),"",
+        source ? `[Static continuation and cancellation](${snapshot}/${e.report}).` :
         `[OP-16 recovery analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.`,""
       ] : []),
       ...(v.values["sharing.scope"] && !["notApplicable","not-classified"].includes(v.values["sharing.scope"]) ? [
         "## Sharing profile","",
-        source
+        explicitConnection ? "The default Subject delivers live values to attached consumers. A custom connector can replay values. Removing the last consumer leaves the source connected." : source
           ? "Each call to the bound function creates a new Observable. Subscriptions to that Observable share one execution and can replay its successful result. Calling the bound function again starts a separate lifetime, even with the same arguments."
           : "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
         table([["State lifetime","`"+v.values["lifetime.subscriptionScope"]+"`"],["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
+        explicitConnection ? "By default each disconnect creates a fresh Subject. With `resetOnDisconnect: false`, a live subject keeps its observers across a gap. A subject that already completed or errored stays stopped even if another `connect()` starts fresh source work." :
         source ? "The first subscription that reaches the producer starts the operation. Disconnecting the last observer after activation does not abort the underlying work." :
         name === "refCount" ? `[Counted connection ownership](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md#who-owns-the-connection)` :
         v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
@@ -180,7 +220,7 @@ function renderCatalog(records,facets,manifest){
       `- **Validation note:** ${e.validationNote}`,"",
       "[← Catalog](README.md) · [RKU project](../README.md)",""
     ].join("\n");
-    index.push(`| [${cell(d.title)}](${route.file}) | \`${display}\`${(e.apiAliases??[]).map(a=>" / `"+a.name+"` (alias)").join("")} | \`${r.id}\` | ${cell(r.validationStatus)} |`);
+    index.push(`| [${cell(d.title)}](${route.file}) | \`${display}\`${(e.apiAliases??[]).map(a=>" / `"+pipeableLabel(a)+"` (alias)").join("")} | \`${r.id}\` | ${cell(r.validationStatus)} |`);
   }
   index.push("","[Project overview](../README.md)","");
   out["cards/README.md"]=index.join("\n");

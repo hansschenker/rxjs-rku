@@ -68,7 +68,7 @@ The call supplies all inputs. The subscription policy determines when each input
 | **Single array argument** | `single-input` |
 | **Cancellation policy** | `close-active-and-drop-pending` |
 
-[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/SRC-04.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/test/static-flatten.test.ts) · [Five-way comparison](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/test/static-coordination.test.ts).
+[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/SRC-04.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/test/static-flatten.test.ts) · [Five-way comparison](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/test/static-coordination.test.ts).
 
 ## Completion profile
 
@@ -81,7 +81,7 @@ An input can finish while the output stays open. The coordination rule determine
 | **Action** | `decrement-active-and-check-all-complete` |
 | **Knowledge** | `input-ended-or-all-inputs-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -95,10 +95,11 @@ An input can finish while the output stays open. The coordination rule determine
 - [rxjs:combineLatest](source-combineLatest.md) — contrast. Merging needs no first value from a peer. A snapshot waits for every slot.
 - [rxjs/operators:merge](merge.md) — contrast. The legacy pipeable function takes its first input from the pipeline. The root call receives every input explicitly.
 - [mergeWith](mergeWith.md) — contrast. Use the With form for a primary sequence already in a pipeline. The static form has no implicit primary sequence.
+- [rxjs:race](source-race.md) — contrast. Both admit competing inputs. Only race closes peers on the first value.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `source.merge`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `source.merge`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/merge.ts) — implementation blob `de8ac13f3e1f9847509dade87b26a1d23282f560`.
 - [src/internal/util/args.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/util/args.ts) · `0ce104bf2d2a80d50134fe36f8e26b968f71d6aa`

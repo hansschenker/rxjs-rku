@@ -46,7 +46,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 
 **Exact historical API aliases:**
-- [`onErrorResumeNext`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts) — same function reference as `onErrorResumeNextWith` in RxJS 7.8.2; canonical RKU `operator.onErrorResumeNextWith`. Deprecated API binding, not a second semantic behavior.
+- [`rxjs/operators:onErrorResumeNext`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts) — same function reference as `onErrorResumeNextWith` in RxJS 7.8.2; canonical RKU `operator.onErrorResumeNextWith`. Deprecated API binding, not a second semantic behavior.
 
 **Canonical behavior:** Construct a fixed sequence beginning with the primary source and then declared additional inputs. Convert each input lazily at its turn; conversion failure is skipped. Forward next from the current input; swallow its error or completion and proceed to the next input through an inner teardown callback. After list exhaustion complete normally, even if every input failed. A never-ending input blocks progress. No scheduler or sharing is introduced. Cancellation stops downstream delivery and detaches active owned subscriptions; because 7.8.2 attaches progression to teardown without a closed guard, later source subscription-side effects can still be attempted on cancellation (source-reviewed; do not promise no later activation). Already emitted values are not rolled back. Zero extras still suppresses primary error; a sole array of input descriptions is accepted. Pipeable onErrorResumeNext is exact alias; root static onErrorResumeNext is separate.
 
@@ -67,7 +67,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `connect-next-input-or-complete` |
 | **Knowledge** | `current-input-ended-or-list-exhausted` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Recovery and repetition profile
 
@@ -83,7 +83,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 | **Time sensitivity** | `no` |
 | **Occurrence preservation** | `observed-next-preserved-across-executions` |
 
-[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
+[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
 
 ## Domain examples
 
@@ -97,13 +97,14 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 - [retry](retry.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
 - [repeat](repeat.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
 - [retryWhen](retryWhen.md) — contrast termination-triggered continuation policies. Distinguish trigger, continuation target, permission and budget.
+- [rxjs:onErrorResumeNext](source-onErrorResumeNext.md) — contrast. The pipeable form starts with the pipeline input. Its legacy alias is rxjs/operators:onErrorResumeNext. The root onErrorResumeNext takes the entire list.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.onErrorResumeNextWith`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `operator.onErrorResumeNextWith`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts) — implementation blob `9355c3fa546823b822d8a7e65c24b1d3d33a67dc`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/onErrorResumeNext-spec.ts).
-- **Validation note:** Pinned RxJS 7.8.2 implementation and upstream tests reviewed. OP-16 native tests authored; Scoped tests passed in the 2026-12-26 RxJS 7.8.2 run. Legacy fingerprints contextual only.
+- **Validation note:** Pinned RxJS 7.8.2 implementation and upstream tests reviewed. The OP-16 and OP-22 cases and the SRC-05 import comparison passed. Only the legacy pipeable binding is an exact alias. See source.onErrorResumeNext for the static form.
 
 [← Catalog](README.md) · [RKU project](../README.md)

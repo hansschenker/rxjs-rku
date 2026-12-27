@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**130 canonical RKUs · RxJS 7.8.2 · registry 0.28.0**
+**135 canonical RKUs · RxJS 7.8.2 · registry 0.29.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/4e
 | [Queue subscriptions to a fixed inner description](concatMapTo.md) | `concatMapTo` | `operator.concatMapTo` | reviewed |
 | [Connect fixed inputs in sequence](concatWith.md) | `concatWith` | `operator.concatWith` | reviewed |
 | [Distribute one execution within a selector scope](connect.md) | `connect` | `operator.connect` | reviewed |
+| [Start one shared run on command](source-connectable.md) | `rxjs:connectable` | `source.connectable` | reviewed |
 | [Count eligible values](count.md) | `count` | `operator.count` | reviewed |
 | [Release the latest value after its selected quiet boundary](debounce.md) | `debounce` | `operator.debounce` | reviewed |
 | [Release the latest value after fixed silence](debounceTime.md) | `debounceTime` | `operator.debounceTime` | reviewed |
@@ -78,15 +79,18 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/4e
 | [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Emit the supplied values intact](source-of.md) | `rxjs:of` | `source.of` | reviewed |
-| [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` / `onErrorResumeNext` (alias) | `operator.onErrorResumeNextWith` | reviewed |
+| [Move on after success or failure](source-onErrorResumeNext.md) | `rxjs:onErrorResumeNext` | `source.onErrorResumeNext` | reviewed |
+| [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` / `rxjs/operators:onErrorResumeNext` (alias) | `operator.onErrorResumeNextWith` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
-| [Describe complementary conditional branches](partition.md) | `partition` | `operator.partition` | reviewed |
+| [Describe complementary conditional branches](partition.md) | `rxjs/operators:partition` | `operator.partition` | reviewed |
+| [Offer matching and remaining values separately](source-partition.md) | `rxjs:partition` | `source.partition` | reviewed |
 | [Project a fixed nested property path](pluck.md) | `pluck` | `operator.pluck` | reviewed |
 | [Broadcast live with explicit activation](publish.md) | `publish` | `operator.publish` | reviewed |
 | [Broadcast initial and current values with explicit activation](publishBehavior.md) | `publishBehavior` | `operator.publishBehavior` | reviewed |
 | [Broadcast final successful value with explicit activation](publishLast.md) | `publishLast` | `operator.publishLast` | reviewed |
 | [Broadcast retained history with explicit activation](publishReplay.md) | `publishReplay` | `operator.publishReplay` | reviewed |
-| [Select first-notifying source with list normalization](race.md) | `race` | `operator.race` | reviewed |
+| [Select first-notifying source with list normalization](race.md) | `rxjs/operators:race` | `operator.race` | reviewed |
+| [Follow the first input to send a value](source-race.md) | `rxjs:race` | `source.race` | reviewed |
 | [Mirror the first-notifying source](raceWith.md) | `raceWith` | `operator.raceWith` | reviewed |
 | [Count consecutive integers](source-range.md) | `rxjs:range` | `source.range` | reviewed |
 | [Terminal accumulation](reduce.md) | `reduce` | `operator.reduce` | reviewed |
@@ -120,6 +124,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/4e
 | [Observe without replacing](tap.md) | `tap` | `operator.tap` | reviewed |
 | [Limit emissions with a selected suppression interval](throttle.md) | `throttle` | `operator.throttle` | reviewed |
 | [Limit emissions with a fixed suppression duration](throttleTime.md) | `throttleTime` | `operator.throttleTime` | reviewed |
+| [Signal a failure on subscription](source-throwError.md) | `rxjs:throwError` | `source.throwError` | reviewed |
 | [Require a nonempty sequence](throwIfEmpty.md) | `throwIfEmpty` | `operator.throwIfEmpty` | reviewed |
 | [Measure elapsed time between data occurrences](timeInterval.md) | `timeInterval` | `operator.timeInterval` | reviewed |
 | [Enforce a temporal deadline](timeout.md) | `timeout` | `operator.timeout` | reviewed |

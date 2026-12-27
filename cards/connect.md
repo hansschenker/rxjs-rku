@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate-and-release-owned-source` |
 | **Knowledge** | `selector-scope-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Sharing profile
 
@@ -80,7 +80,7 @@ The description-level operator has one input and one output; distribution realiz
 | **Completion reset** | `new-connector-per-scope` |
 | **Replay policy** | `none-introduced` |
 
-[OP-17 sharing analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-17.md) — defaults and qualified variants.
+[OP-17 sharing analysis](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/OP-17.md) — defaults and qualified variants.
 
 ## Domain examples
 
@@ -93,10 +93,11 @@ The description-level operator has one input and one output; distribution realiz
 - [share](share.md) — contrast sharing scope, connector and reset policy. One shared execution with explicit connection ownership.
 - [shareReplay](shareReplay.md) — contrast sharing scope, connector and reset policy. One shared execution with explicit connection ownership.
 - [multicast](multicast.md) — contrast activation or connector retention. Explicit activation and connector-specific delivery.
+- [rxjs:connectable](source-connectable.md) — contrast. The connect operator scopes a shared execution to a selector result. The static helper exposes a separate connection handle.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.connect`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `operator.connect`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/connect.ts) — implementation blob `4a6b3c4c20b403000b35fa283789a14e710d37d3`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/connect-spec.ts).

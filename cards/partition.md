@@ -35,7 +35,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 | Dimension | Description |
 | --- | --- |
-| **Operator** | `partition` |
+| **Operator** | `rxjs/operators:partition` |
 | **Version** | 7.8.2 |
 | **Semantic family** | VAL |
 | **Strategy** | VAL.Select |
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate-per-branch` |
 | **Knowledge** | `end-of-branch-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -74,13 +74,14 @@ The incoming normal completion event, its condition, action and knowledge are cl
 ## Related behavior
 
 - [filter](filter.md) — contrast execution or routing policy. Distinguish topology, activation and sharing.
+- [rxjs:partition](source-partition.md) — contrast. The root call receives an ObservableInput directly. The legacy pipeable partition receives its source through the pipeline.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.partition`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `operator.partition`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/partition.ts) — implementation blob `9f29f8540f73fe58d4fa4ea727739fcbfe9b77bf`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts).
-- **Validation note:** Pinned implementation and filter delegate tests reviewed; dedicated pipeable partition spec not found at expected path. OP-22 native tests authored; CI tracked separately.
+- **Validation note:** Reviewed the pipeable implementation and its filter delegate. The OP-22 cases and the SRC-05 import comparison passed. The upstream observables/partition spec belongs to the root function, source.partition.
 
 [← Catalog](README.md) · [RKU project](../README.md)

@@ -35,7 +35,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 | Dimension | Description |
 | --- | --- |
-| **Operator** | `race` |
+| **Operator** | `rxjs/operators:race` |
 | **Version** | 7.8.2 |
 | **Semantic family** | COO |
 | **Strategy** | COO.Race |
@@ -50,7 +50,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 **Select when:** Race a fixed set of sources and mirror the first source to notify, without switching later. accept either variadic inputs or one auxiliary input array; argsOrArgArray normalizes a sole array into a list and calls raceWith(...inputs). This is a distinct wrapper, not an exact function-reference alias. raceWith([a,b]) treats the array as one ObservableInput emitting a and b as values, while race([a,b]) races the streams themselves; use from(array) to race array values explicitly. Empty list and no extras return identity. Early completion/error before any next terminates the race.
 
-**Exclude when:** Need first successful value despite early failures, later switching, or all inputs' values. Root static function requires separate source-track review.
+**Exclude when:** Use a different strategy for the first successful value despite earlier failures, later switching or all input values. Use rxjs:race when the call supplies every contender.
 
 ## Completion profile
 
@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate-and-release-racers` |
 | **Knowledge** | `race-ended-without-winner-or-winner-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Temporal behavior profile
 
@@ -87,7 +87,7 @@ The public parameterization capability is distinct from the active default coord
 | --- | --- |
 | **Parameterization capability** | `legacy-list-normalization` |
 
-[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/OP-21.md).
+[OP-21 pipeable combination analysis](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/OP-21.md).
 
 ## Domain examples
 
@@ -100,13 +100,14 @@ The public parameterization capability is distinct from the active default coord
 - [raceWith](raceWith.md) — extends-parameterization. Same default coordination policy; distinguish the public argument contract and optional capabilities. Not a same-function-reference alias.
 - [mergeWith](mergeWith.md) — contrast temporal measurement, delivery, connection or source-selection policy. Compare explicit timing responsibility, occurrence preservation, termination and cancellation.
 - [switchMap](switchMap.md) — contrast temporal measurement, delivery, connection or source-selection policy. Compare explicit timing responsibility, occurrence preservation, termination and cancellation.
+- [rxjs:race](source-race.md) — contrast. The legacy pipeable race takes the first contender from the pipeline. The root call takes them all explicitly.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `operator.race`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `operator.race`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/race.ts) — implementation blob `efa8cd94cb37a91d1860df3cb9814d478f83e159`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/raceWith-spec.ts).
-- **Validation note:** Pinned 7.8.2 operator and With implementations reviewed; With upstream test reference retained for shared default scope; no same-name legacy spec at that path. Scoped OP-21 tests authored; native CI not yet established. Legacy profile contextual; root static API excluded.
+- **Validation note:** The pinned 7.8.2 pipeable race delegates to raceWith for the reviewed scope. The shared upstream spec and the OP-21 cases in test/reactive.test.ts passed in the SRC-05 run. See source.race for the root function.
 
 [← Catalog](README.md) · [RKU project](../README.md)

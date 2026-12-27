@@ -8,7 +8,10 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **130 canonical cards**. The 110 pipeable behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy. The 15 creation functions and five static coordinators cover **20 of 33** planned source and static API names. All 20 passed behavioral verification within their stated scope.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **135 canonical cards**.
+
+- **Pipeable operators** — 110 behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy.
+- **Sources and static APIs** — **25 of 33** planned names have cards and passed behavioral verification within their stated scope. These cover 16 creation functions, seven functions that coordinate multiple inputs into one output, one split and one explicitly shared connection.
 
 ## Choosing a source
 
@@ -75,6 +78,45 @@ A panel opens at time 0. Two live sensors send readings without replay. The firs
 The five static functions take all inputs as arguments. A pipeable operator receives its first input from the pipeline. Compare the separate declarations [`rxjs/operators:combineLatest`](cards/combineLatest.md), [`rxjs/operators:zip`](cards/zip.md), [`rxjs/operators:merge`](cards/merge.md) and [`rxjs/operators:concat`](cards/concat.md). There is no `rxjs/operators:forkJoin` export in 7.8.2.
 
 See [SRC-04](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-04.md) for input shapes, empty sequences, concurrency limits and teardown tests.
+
+## SRC-05 — Static Routing, Connection and Error
+
+**How can two displays read the same four measurements from one sensor run?** One display needs even values and the other needs odd values. [partition](cards/source-partition.md) gives each display its own filter. Subscribe both filters directly to an on-demand sensor and it runs twice.
+
+[connectable](cards/source-connectable.md) lets both displays get ready before the sensor starts. With both subscriptions in place, a single `connect()` sends 1, 2, 3 and 4 through both filters. The even display receives 2 and 4. The odd display receives 1 and 3. Both complete.
+
+```ts
+import { connectable, defer, partition } from 'rxjs'
+
+let starts = 0
+const sensor$ = connectable(defer(() => {
+  starts++
+  return [1, 2, 3, 4]
+}))
+const [even$, odd$] = partition(sensor$, n => n % 2 === 0)
+
+even$.subscribe(n => console.log('even', n))
+odd$.subscribe(n => console.log('odd', n))
+// starts === 0
+sensor$.connect()
+// starts === 1
+```
+
+The array runs synchronously. A display that subscribes after `connect()` returns has missed the whole run. The default connector has no replay. For a continuous sensor, keep the subscription returned by `connect()` and unsubscribe it to stop the sensor. Closing both displays alone leaves the sensor running.
+
+**What should happen if a sensor fails?**
+
+| Intention | Example from `rxjs` | Observable behavior |
+| --- | --- | --- |
+| Follow the first sensor to respond | [race](cards/source-race.md) — `race(a$, b$)` | If B sends a reading first, A is disconnected before that reading reaches the display. If either sensor completes or errors before any reading, the result ends immediately with that signal. |
+| Represent a failed reading | [throwError](cards/source-throwError.md) — `throwError(() => new Error('offline'))` | Each subscription creates a fresh error and delivers it immediately, without a reading or completion. |
+| Read sensors in order even after a failure | [onErrorResumeNext](cards/source-onErrorResumeNext.md) — `onErrorResumeNext(a$, b$)` | A sends 1 and fails. B then sends 2 and fails. The display sees 1, 2 and completion. Normal completion of A also starts B. |
+
+In RxJS 7.8.2, `onErrorResumeNext` advances during teardown. Cancelling stops delivery, yet a later sensor’s setup can still run with an already closed subscriber. See the [cancellation tests](https://github.com/hansschenker/rxjs-rag/blob/main/test/static-errors.test.ts).
+
+**Check the import path.** The examples use root exports from `rxjs`. The pipeable [`rxjs/operators:race`](cards/race.md) and [`rxjs/operators:partition`](cards/partition.md) receive the source from a pipeline. [`rxjs/operators:onErrorResumeNext`](cards/onErrorResumeNextWith.md) is an exact alias of `onErrorResumeNextWith`. The static `rxjs:onErrorResumeNext` takes the whole input list.
+
+See [SRC-05](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-05.md), the [single sensor run](https://github.com/hansschenker/rxjs-rag/blob/main/test/connectable.test.ts) and the [timed routing tests](https://github.com/hansschenker/rxjs-rag/blob/main/test/static-routing.test.ts).
 
 ## Ownership and synchronous delivery
 
@@ -214,10 +256,10 @@ Five new cards: [multicast](cards/multicast.md), [publish](cards/publish.md), [p
 
 ## OP-21 — Pipeable Combination Operators
 
-Five new cards: [combineLatest](cards/combineLatest.md), [concat](cards/concat.md), [merge](cards/merge.md), [race](cards/race.md), [zip](cards/zip.md). Their default coordination semantics match the modern With forms; optional public parameterization is separately classified. Root static functions remain outside the reviewed scope. All 108 cards pin [registry 0.23.0](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/knowledge/rkus.json). [OP-21 report](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/docs/OP-21.md). Deterministic rendering and catalog build passed. [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49117049029) passed 24/24 retrieval suites, 261/261 native RxJS tests (13 new OP-21 tests), and source TypeScript check. The zip auxiliary-array mismatch, race list normalization, scheduler admission, capacity and cancellation characterizations passed. [108 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/f8652a2291bce20e2d6abe54f79bc50f452e8694) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/aee5517a7901b081aa0d4d7166a6558057cb4119), JSON blob 25c393c26e59b1fe6ac8139fc36da9e56f301149. The exact committed renderer independently regenerated 108 cards and catalog index; the resulting Git tree equals 71c02f05349bad2a907aa396ccd29c1d14c5e56f. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49117124719) passed. Pages deployment failed at Configure Pages; the existing site configuration blocker remains. Prior sequenceEqual and timeout diagnostic limitations retained.
+OP-21 covered five pipeable bindings from `rxjs/operators` — [combineLatest](cards/combineLatest.md), [concat](cards/concat.md), [merge](cards/merge.md), [race](cards/race.md) and [zip](cards/zip.md). Their defaults match the corresponding `With` forms. Optional parameters are classified separately. The root static functions have separate cards in [SRC-04](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-04.md) and [SRC-05](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-05.md). All 108 cards pin [registry 0.23.0](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/knowledge/rkus.json). [OP-21 report](https://github.com/hansschenker/rxjs-rag/blob/aee5517a7901b081aa0d4d7166a6558057cb4119/docs/OP-21.md). Deterministic rendering and catalog build passed. [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49117049029) passed 24/24 retrieval suites, 261/261 native RxJS tests (13 new OP-21 tests), and source TypeScript check. The zip auxiliary-array mismatch, race list normalization, scheduler admission, capacity and cancellation characterizations passed. [108 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/f8652a2291bce20e2d6abe54f79bc50f452e8694) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/aee5517a7901b081aa0d4d7166a6558057cb4119), JSON blob 25c393c26e59b1fe6ac8139fc36da9e56f301149. The exact committed renderer independently regenerated 108 cards and catalog index; the resulting Git tree equals 71c02f05349bad2a907aa396ccd29c1d14c5e56f. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49117124719) passed. Pages deployment failed at Configure Pages; the existing site configuration blocker remains. Prior sequenceEqual and timeout diagnostic limitations retained.
 
 ## OP-22 — Final pipeable coverage
 
-New canonical cards: [refCount](cards/refCount.md), [partition](cards/partition.md). [onErrorResumeNext](cards/onErrorResumeNextWith.md) is an exact historical alias, not another behavior. [scan](cards/scan.md) and [reduce](cards/reduce.md) re-reviewed against their common fold implementation. All 110 cards pin [registry 0.24.0](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json); [OP-22 report](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-22.md). Canonical source review and native verification complete; site build passed; Pages deployment blocked. The synchronous refCount activation caveat is explicit in its card.
+OP-22 added [refCount](cards/refCount.md) and [`rxjs/operators:partition`](cards/partition.md). [`rxjs/operators:onErrorResumeNext`](cards/onErrorResumeNextWith.md) is an exact alias of `onErrorResumeNextWith`. The root functions [`rxjs:partition`](cards/source-partition.md) and [`rxjs:onErrorResumeNext`](cards/source-onErrorResumeNext.md) have their own SRC-05 cards. [scan](cards/scan.md) and [reduce](cards/reduce.md) re-reviewed against their common fold implementation. All 110 cards pin [registry 0.24.0](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json); [OP-22 report](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-22.md). Canonical source review and native verification complete; site build passed; Pages deployment blocked. The synchronous refCount activation caveat is explicit in its card.
 
-**OP-22 final verification (2026-12-13):** [Initial native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540) exposed the synchronous refCount initial-activation caveat (upstream [1,2,3], downstream [1]); revised characterization preserves it. [Final native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556) passed 25/25 retrieval suites, 272/272 runtime tests (11 new OP-22 cases), and source TypeScript check. [110 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd), JSON blob ebc9fcab05a8363115a23a9aec3dfff51e5e79c8. Exact committed renderer independently regenerated 110 cards and catalog index; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962) passed; Pages Configure Pages failed and deploy skipped. 114/114 reviewed names, 110 canonical RKUs, four aliases, 113 verified names under scoped rule (sequenceEqual characterization excluded), 0 remaining. Complete pipeable operator track; source/static track SRC-01–07 remains planned. Prior timeout diagnostic and qualified implementation limitations retained.
+**OP-22 final verification (2026-12-13):** [Initial native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540) exposed the synchronous refCount initial-activation caveat (upstream [1,2,3], downstream [1]); revised characterization preserves it. [Final native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556) passed 25/25 retrieval suites, 272/272 runtime tests (11 new OP-22 cases), and source TypeScript check. [110 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd), JSON blob ebc9fcab05a8363115a23a9aec3dfff51e5e79c8. Exact committed renderer independently regenerated 110 cards and catalog index; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962) passed; Pages Configure Pages failed and deploy skipped. 114/114 reviewed names, 110 canonical RKUs, four aliases, 113 verified names under scoped rule (sequenceEqual characterization excluded), 0 remaining. This completed the pipeable operator track. SRC-01 through SRC-05 now cover the first 25 source and static APIs. Prior timeout diagnostic and qualified implementation limitations retained.

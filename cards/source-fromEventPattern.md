@@ -64,7 +64,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 
 With zero result arguments, the value before any result selector is an empty array (`[]`).
 
-The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/SRC-02.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/test/events.test.ts).
+The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/SRC-02.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/test/events.test.ts).
 
 ## Completion profile
 
@@ -77,7 +77,7 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 | **Action** | `notApplicable` |
 | **Knowledge** | `notApplicable` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -87,12 +87,12 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 
 ## Related behavior
 
-- [fromEvent](source-fromEvent.md) — contrast. Both follow live occurrences. The named-event adapter can select a built-in registration pair.
-- [using](source-using.md) — contrast. Both tie setup to a connection. A resource can instead own a whole selected sequence.
+- [rxjs:fromEvent](source-fromEvent.md) — contrast. Both follow live occurrences. The named-event adapter can select a built-in registration pair.
+- [rxjs:using](source-using.md) — contrast. Both tie setup to a connection. A resource can instead own a whole selected sequence.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/4ef0f08a53e87cd101058b2a17bc86cd276a2c61/knowledge/rkus.json) — record `source.fromEventPattern`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `source.fromEventPattern`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/fromEventPattern.ts) — implementation blob `6e700b1862afbc4dfd2ba3ce2551a3aa339f0b67`.
 - [src/internal/util/mapOneOrManyArgs.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/util/mapOneOrManyArgs.ts) · `ded142046e7fd6fc8776839cd319e7662ab1a022`
