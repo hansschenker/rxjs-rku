@@ -68,7 +68,7 @@ The call supplies all inputs. The subscription policy determines when each input
 | **Single array argument** | `single-input` |
 | **Cancellation policy** | `close-active-and-drop-pending` |
 
-[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/SRC-04.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/static-flatten.test.ts) · [Five-way comparison](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/static-coordination.test.ts).
+[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/SRC-04.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/test/static-flatten.test.ts) · [Five-way comparison](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/test/static-coordination.test.ts).
 
 ## Completion profile
 
@@ -81,7 +81,7 @@ An input can finish while the output stays open. The coordination rule determine
 | **Action** | `connect-next-input-or-complete` |
 | **Knowledge** | `current-input-ended-or-all-drained` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -99,7 +99,7 @@ An input can finish while the output stays open. The coordination rule determine
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `source.concat`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) — record `source.concat`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/concat.ts) — implementation blob `edbaa31de9e0bc0738244535e4ef59ba46379baa`.
 - [src/internal/util/args.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/util/args.ts) · `0ce104bf2d2a80d50134fe36f8e26b968f71d6aa`

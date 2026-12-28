@@ -63,7 +63,7 @@ The incoming normal completion event, its condition, action and knowledge are cl
 | **Action** | `propagate` |
 | **Knowledge** | `end-of-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Recovery and repetition profile
 
@@ -79,7 +79,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 | **Time sensitivity** | `no` |
 | **Occurrence preservation** | `observed-next-preserved-across-executions` |
 
-[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
+[OP-16 recovery analysis](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/OP-16.md) — read the scoped behavior and cancellation qualifications.
 
 ## Domain examples
 
@@ -96,7 +96,7 @@ Trigger, continuation target, permission and budget classify the scoped policy i
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `operator.retry`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) — record `operator.retry`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/retry.ts) — implementation blob `dbb5164315fa86140fa52ce5182e9227315ef1bc`.
 - [Upstream test reference](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/retry-spec.ts).

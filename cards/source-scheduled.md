@@ -61,7 +61,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **State lifetime** | `input-dependent` |
 | **Cancellation policy** | `cancel-scheduled-work-and-release-input-by-protocol` |
 
-The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/SRC-03.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/scheduled.test.ts).
+The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/SRC-03.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/test/scheduled.test.ts).
 
 ## Completion profile
 
@@ -74,7 +74,7 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 | **Action** | `propagate` |
 | **Knowledge** | `end-of-input` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -87,10 +87,11 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 - [rxjs:from](source-from.md) — contrast. Both adapt an input. This form requires an explicit scheduler.
 - [rxjs:timer](source-timer.md) — contrast. A timer produces a counter at deadlines. Input scheduling follows a supplied sequence.
 - [rxjs:empty](source-empty.md) — contrast. The default empty factory completes synchronously. A scheduled empty array places completion under scheduler control.
+- [rxjs:pairs](source-pairs.md) — contrast. pairs captures and delivers synchronously by default; scheduled explicitly controls input delivery.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `source.scheduled`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) — record `source.scheduled`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/scheduled/scheduled.ts) — implementation blob `bb2e42574eb6586795460799400bf66d1a957896`.
 - [src/internal/scheduled/scheduleObservable.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/scheduled/scheduleObservable.ts) · `29ba3b50323fd2a68973777d71fd5c1b31a6fb45`

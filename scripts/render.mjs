@@ -60,6 +60,20 @@ function renderCatalog(records,facets,manifest){
       release: "Outgoing values can queue before the socket opens. When the last subscriber leaves, an opening or open socket is asked to close. A later subscription can start a new connection.",
       completion: "A clean close event completes the incoming sequence. An unclean close event signals an error. A consumer who unsubscribes receives neither notification."
     },
+    "SRC.ObjectEntries": {
+      introduction: "The deprecated `pairs(obj, scheduler?)` captures `Object.entries(obj)` at the factory call, before subscription. Prefer `from(Object.entries(obj))`, or `scheduled(Object.entries(obj), scheduler)` for scheduled delivery. Use `defer(() => from(Object.entries(obj)))` to capture afresh per connection.",
+      completion: "After delivering all captured tuples, the producer completes. Empty input completes without a value. Closing before exhaustion stops delivery silently."
+    },
+    "SRC.EmptyConstant": {
+      kind: "Source constant",
+      introduction: "Use `EMPTY` directly, without parentheses. `empty()` returns this exact Observable instance, not an alias of the constant declaration. A scheduler-controlled completion requires `scheduled([], scheduler)`.",
+      completion: "Each subscription completes synchronously without a value. Reusing the same description does not share a producer or subscription."
+    },
+    "SRC.NeverConstant": {
+      kind: "Source constant",
+      introduction: "Use `NEVER` directly, without parentheses. `never()` returns this exact Observable instance. There is no timer or work shared by subscribers.",
+      completion: "No value, completion or error is delivered. External cancellation releases the subscription silently."
+    },
     "SRC.Empty": {
       introduction: "The deprecated function `empty()` returns `EMPTY`. For scheduled completion, use `scheduled([], scheduler)` in place of `empty(scheduler)`.",
       completion: "With no scheduler the subscription completes synchronously, without a value. A supplied scheduler controls the completion action. Cancelling a pending action prevents completion."

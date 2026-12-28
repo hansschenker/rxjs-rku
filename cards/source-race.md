@@ -68,7 +68,7 @@ The call supplies all inputs. The subscription policy determines when each input
 | **Single array argument** | `input-list` |
 | **Cancellation policy** | `cancel-losing-sources` |
 
-[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/SRC-05.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/static-routing.test.ts).
+[Static coordination and verification](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/SRC-05.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/test/static-routing.test.ts).
 
 ## Completion profile
 
@@ -81,7 +81,7 @@ An input that completes before the first value ends the race immediately. Once a
 | **Action** | `propagate-and-release-racers` |
 | **Knowledge** | `race-ended-without-winner-or-winner-ended` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Temporal behavior profile
 
@@ -111,7 +111,7 @@ Scoped classifications derived from the time-value Sensitivity axis and occurren
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `source.race`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) — record `source.race`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/race.ts) — implementation blob `d87293fda355b4afe15066dfbf990e901a693f9f`.
 - [src/internal/util/argsOrArgArray.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/util/argsOrArgArray.ts) · `b0096ce6ec64d0bb90166e2da37781f832215d26`

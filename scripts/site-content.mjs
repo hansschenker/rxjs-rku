@@ -4,7 +4,9 @@ export function cardRoute(id) {
   const match = /^(operator|source)\.([A-Za-z][A-Za-z0-9]*)$/.exec(id);
   if (!match) throw Error("Unsupported RKU identity: " + id);
   const [, kind, name] = match;
-  const slug = kind === 'source' ? 'source-' + name : name;
+  // Keep legacy lowercase factory paths stable on case-insensitive filesystems.
+  const constant = kind === 'source' && (name === 'EMPTY' || name === 'NEVER');
+  const slug = constant ? 'source-constant-' + name.toLowerCase() : kind === 'source' ? 'source-' + name : name;
   return { name, slug, file: slug + '.md' };
 }
 

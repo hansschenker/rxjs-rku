@@ -8,10 +8,10 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **140 canonical cards**.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **143 canonical cards**.
 
 - **Pipeable operators** — 110 behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy.
-- **Sources and static APIs** — **30 of 33** planned names have cards and passed behavioral verification within their stated scope. These cover 21 creation functions, seven functions that coordinate multiple inputs into one output, one split and one explicitly shared connection.
+- **Sources and static APIs** — **33 of 33** planned names have cards and passed behavioral verification within their stated scope. These cover 22 creation functions, two Observable constants, seven functions that coordinate multiple inputs into one output, one split and one explicitly shared connection.
 
 ## Choosing a source
 
@@ -23,7 +23,7 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 | Advance by a rule | [generate](cards/source-generate.md) | Start at 1, double while below 8, and receive 1, 2, 4. |
 | Count upward | [range](cards/source-range.md) | `range(5, 3)` emits 5, 6, 7. |
 
-Source IDs use `source.name` and filenames use `source-name.md` to distinguish static functions from pipeable operators with the same name. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
+Source IDs use `source.name` and filenames use `source-name.md` to distinguish static functions from pipeable operators with the same name. The constant IDs `source.EMPTY` and `source.NEVER` use `source-constant-empty.md` and `source-constant-never.md` to avoid case-only filename collisions. [SRC-01](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-01.md) documents the local strategies and graph evidence.
 
 ## SRC-02 — Event, Callback and Resource Adapters
 
@@ -147,9 +147,43 @@ const waiting = panel(never()).subscribe(console.log)
 waiting.unsubscribe()
 ```
 
-Both functions are deprecated in RxJS 7.8.2. Prefer `EMPTY` and `NEVER` for these two cases, or `scheduled([], scheduler)` for scheduled completion. The constants have separate entries planned for SRC-07.
+Both functions are deprecated in RxJS 7.8.2. Prefer `EMPTY` and `NEVER` for these two cases, or `scheduled([], scheduler)` for scheduled completion. The constants have separate entries in SRC-07 below.
 
 See the [SRC-06 verification report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-06.md) and the experiments on [download progress](https://github.com/hansschenker/rxjs-rag/blob/main/test/ajax.test.ts), [response lifetime](https://github.com/hansschenker/rxjs-rag/blob/main/test/from-fetch.test.ts) and [silent sources](https://github.com/hansschenker/rxjs-rag/blob/main/test/silent-sources.test.ts).
+
+## SRC-07 — Compatibility and Source Constants
+
+The final source batch separates what a description captures from what a subscriber receives.
+
+| Source | What happens at construction? | What happens on connection? |
+| --- | --- | --- |
+| [pairs](cards/source-pairs.md) | Capture own enumerable string-keyed entries once. | Send the captured tuples in order, then complete. |
+| [EMPTY](cards/source-constant-empty.md) | Reuse an Observable constant. | Send no values and immediately complete. |
+| [NEVER](cards/source-constant-never.md) | Reuse an Observable constant. | Send no values and stay open until cancelled. |
+
+```ts
+import { concat, defer, EMPTY, from, NEVER, of, pairs } from 'rxjs'
+
+const labels = { a: 1, b: 2 }
+const snapshot$ = pairs(labels)
+const latest$ = defer(() => from(Object.entries(labels)))
+labels.a = 9
+
+snapshot$.subscribe(console.log) // ['a', 1], ['b', 2]
+latest$.subscribe(console.log)   // ['a', 9], ['b', 2]
+
+concat(EMPTY, of('ready')).subscribe(console.log) // ready
+const waiting = concat(NEVER, of('ready')).subscribe(console.log) // no values
+waiting.unsubscribe()
+```
+
+Use `from(Object.entries(labels))` instead of the deprecated `pairs` for the same eager snapshot, or use `defer` to take a fresh snapshot per connection. For scheduled delivery prefer `scheduled(Object.entries(labels), scheduler)`. Property reads can throw before the source is returned, and object payloads are not deep-copied.
+
+**Essential Statement:** The number of delivered values does not determine the lifetime of a reactive computation. A completion signal releases the next step; silence alone does not.
+
+`empty()` returns `EMPTY` and `never()` returns `NEVER`, but the constants are not callable or exact function aliases. Reusing the same object does not share subscription lifetimes. Prefer the non-deprecated constants when no scheduler is needed.
+
+See the [SRC-07 report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-07.md) and [executable experiments](https://github.com/hansschenker/rxjs-rag/blob/main/test/compatibility-sources.test.ts). Both planned OP and SRC tracks are complete: 147 reviewed names, 143 canonical binding-scope cards, four exact aliases, and 146 names with scoped behavioral verification. The known sequenceEqual discrepancy remains open.
 
 ## Ownership and synchronous delivery
 

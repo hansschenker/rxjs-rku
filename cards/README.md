@@ -1,10 +1,10 @@
 # Reactive Knowledge Unit catalog
 
-**140 canonical RKUs · RxJS 7.8.2 · registry 0.30.0**
+**143 canonical RKUs · RxJS 7.8.2 · registry 0.31.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f1
 | [Suppress unchanged property values](distinctUntilKeyChanged.md) | `distinctUntilKeyChanged` | `operator.distinctUntilKeyChanged` | reviewed |
 | [Select a positional value](elementAt.md) | `elementAt` | `operator.elementAt` | reviewed |
 | [Finish without sending a value](source-empty.md) | `rxjs:empty` | `source.empty` | reviewed |
+| [Finish without sending a value — constant](source-constant-empty.md) | `rxjs:EMPTY` | `source.EMPTY` | reviewed |
 | [Append configured values after normal completion](endWith.md) | `endWith` | `operator.endWith` | reviewed |
 | [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
 | [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` / `exhaust` (alias) | `operator.exhaustAll` | reviewed |
@@ -81,10 +82,12 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f1
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
 | [Stay open without sending a value](source-never.md) | `rxjs:never` | `source.never` | reviewed |
+| [Stay open without sending a value — constant](source-constant-never.md) | `rxjs:NEVER` | `source.NEVER` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Emit the supplied values intact](source-of.md) | `rxjs:of` | `source.of` | reviewed |
 | [Move on after success or failure](source-onErrorResumeNext.md) | `rxjs:onErrorResumeNext` | `source.onErrorResumeNext` | reviewed |
 | [Advance through sources on termination](onErrorResumeNextWith.md) | `onErrorResumeNextWith` / `rxjs/operators:onErrorResumeNext` (alias) | `operator.onErrorResumeNextWith` | reviewed |
+| [Deliver captured object entries](source-pairs.md) | `rxjs:pairs` | `source.pairs` | reviewed |
 | [Pair adjacent values](pairwise.md) | `pairwise` | `operator.pairwise` | reviewed |
 | [Describe complementary conditional branches](partition.md) | `rxjs/operators:partition` | `operator.partition` | reviewed |
 | [Offer matching and remaining values separately](source-partition.md) | `rxjs:partition` | `source.partition` | reviewed |

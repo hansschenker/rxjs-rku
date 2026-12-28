@@ -414,3 +414,47 @@ test('SRC-06 distinguishes deprecated silent factories from their constants and 
     .split('\n').find(line => line.includes('/observables/never-spec.ts'))
   assert.ok(reference?.includes('`NEVER`') && reference.includes('`never()`'))
 })
+
+test('SRC-07 keeps constant card routes distinct on case-insensitive filesystems and preserves exact bindings', () => {
+  const { pages, sidebar } = createSite(input)
+  const links = sidebar.slice(1).flatMap(group => group.items.map(item => item.link.toLowerCase()))
+  assert.equal(new Set(links).size, links.length)
+  const snapshot = 'https://github.com/' + input.manifest.repository + '/blob/' + input.manifest.commit
+  for (const [name,file,strategy,spec] of [
+    ['pairs','source-pairs.md','ObjectEntries','pairs'],
+    ['EMPTY','source-constant-empty.md','EmptyConstant','empty'],
+    ['NEVER','source-constant-never.md','NeverConstant','never']
+  ]) {
+    const card = pages['cards/' + file]
+    const kind = name === 'pairs' ? 'Source' : 'Source constant'
+    assert.ok(card.includes('| **' + kind + '** | `rxjs:' + name + '` |'))
+    assert.ok(pages['cards/index.md'].includes('](' + file + ') | `rxjs:' + name + '` | `source.' + name + '` |'))
+    assert.ok(card.includes('| **Strategy** | SRC.' + strategy + ' |'))
+    assert.ok(card.includes('](' + snapshot + '/docs/SRC-07.md)'))
+    assert.ok(card.includes('](' + snapshot + '/test/compatibility-sources.test.ts)'))
+    assert.ok(card.includes('](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/observables/' + spec + '-spec.ts)'))
+    assert.doesNotMatch(card, /Exact historical API aliases|\| `(undefined|not-classified)` \|/)
+  }
+  assert.ok(pages['cards/source-empty.md'].includes('](source-constant-empty.md)'))
+  assert.ok(pages['cards/source-never.md'].includes('](source-constant-never.md)'))
+})
+
+test('SRC-07 teaches capture timing, cancellation and constant completion independently', () => {
+  const { pages } = createSite(input)
+  const pair = pages['cards/source-pairs.md']
+  assert.match(pair, /Object\.entries\(obj\).*factory call/)
+  assert.match(pair, /shallow/)
+  assert.match(pair, /before an Observable is returned/)
+  assert.match(pair, /defer\(\(\) => from\(Object\.entries\(obj\)\)\)/)
+  assert.match(pair, /\| \*\*Production policy\*\* \| `snapshot-object-entries` \|/)
+  const empty = pages['cards/source-constant-empty.md']
+  const never = pages['cards/source-constant-never.md']
+  assert.match(empty, /\| \*\*Condition\*\* \| `immediate-on-subscription` \|/)
+  assert.match(never, /\| \*\*Condition\*\* \| `notApplicable` \|/)
+  for (const card of [empty,never]) {
+    assert.match(card, /without parentheses/)
+    assert.doesNotMatch(card, /## Sharing profile|## Temporal behavior profile/)
+  }
+  assert.match(empty, /\]\(source-constant-never\.md\)/)
+  assert.match(never, /\]\(source-constant-empty\.md\)/)
+})

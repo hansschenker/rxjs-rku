@@ -60,7 +60,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **State lifetime** | `per-subscription` |
 | **Cancellation policy** | `stop-production` |
 
-The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/SRC-01.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/sources.test.ts).
+The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/SRC-01.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/test/sources.test.ts).
 
 ## Completion profile
 
@@ -73,7 +73,7 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 | **Action** | `complete-output` |
 | **Knowledge** | `end-of-values` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -87,10 +87,12 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 - [rxjs:defer](source-defer.md) — contrast. A fixed value and a fresh selection have different lifetimes.
 - [rxjs:throwError](source-throwError.md) — contrast. An Error passed to of is an ordinary next value. The error source sends a terminal notification instead.
 - [rxjs:empty](source-empty.md) — contrast. An empty sequence sends no value. Passing undefined to of sends one value.
+- [rxjs:pairs](source-pairs.md) — contrast. pairs emits captured entries individually; of(object) emits the entire object once.
+- [rxjs:EMPTY](source-constant-empty.md) — contrast. EMPTY sends no value. of(undefined) sends one value before completion.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `source.of`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6/knowledge/rkus.json) — record `source.of`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/of.ts) — implementation blob `a1c9357b17781d0e7a92dbaa00ebd671b04b3a48`.
 - [src/internal/observable/from.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/from.ts) · `42e1a42dac182c4e1990177583613dd414d17f05`
