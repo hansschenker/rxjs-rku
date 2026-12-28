@@ -42,10 +42,32 @@ function renderCatalog(records,facets,manifest){
     "SHR.Connection": {
       kind: "Explicit connection",
       introduction: "Subscribe to attach a consumer. Call `connect()` to start the source, even when there are no consumers. Keep the returned connection to stop the source.",
+      sharing: "The default Subject delivers live values to attached consumers. A custom connector can replay values. Removing the last consumer leaves the source connected.",
+      release: "By default each disconnect creates a fresh Subject. With `resetOnDisconnect: false`, a live subject keeps its observers across a gap. A subject that already completed or errored stays stopped even if another `connect()` starts fresh source work.",
       completion: "Source completion reaches consumers on the current connector. A manual disconnect is silent. By default, existing consumers stay attached to the old subject and must subscribe again to follow a new connection."
     },
     "SRC.Error": {
       completion: "There is no normal completion. The source signals an error without sending a value. Cancelling pending scheduled work is silent."
+    },
+    "SRC.XhrRequest": {
+      completion: "On a successful load, the final response is followed by completion. Progress events can add earlier values. Closing the subscription while the request is in progress asks the transport to abort."
+    },
+    "SRC.FetchRequest": {
+      completion: "By default the Response arrives and the sequence completes as soon as the headers are available. The body can still be arriving. With a selector, completion follows the selected input."
+    },
+    "SRC.SocketSession": {
+      sharing: "The first subscriber opens the socket. Overlapping subscribers to the same WebSocketSubject receive live messages from that connection. Earlier incoming messages are not replayed.",
+      release: "Outgoing values can queue before the socket opens. When the last subscriber leaves, an opening or open socket is asked to close. A later subscription can start a new connection.",
+      completion: "A clean close event completes the incoming sequence. An unclean close event signals an error. A consumer who unsubscribes receives neither notification."
+    },
+    "SRC.Empty": {
+      introduction: "The deprecated function `empty()` returns `EMPTY`. For scheduled completion, use `scheduled([], scheduler)` in place of `empty(scheduler)`.",
+      completion: "With no scheduler the subscription completes synchronously, without a value. A supplied scheduler controls the completion action. Cancelling a pending action prevents completion."
+    },
+    "SRC.Never": {
+      introduction: "The deprecated function `never()` returns `NEVER`. Each subscription stays open independently until cancelled.",
+      completion: "The source sends no values, completion or error. Unsubscribing closes the connection silently.",
+      upstreamScope: "The upstream spec exercises only the `NEVER` constant. The local tests verify the `never()` factory in RxJS 7.8.2."
     }
   };
   function sourceProfile({ id, semanticIdentity, evidence, semanticVector: { values } }, notes) {
@@ -94,6 +116,7 @@ function renderCatalog(records,facets,manifest){
       ["source.repeatPolicy", "Repeat capability"],
       ["scheduling.target", "Scheduled work"],
       ["source.adapterKind", "Adapter kind"],
+      ["source.responsePolicy", "Response policy"],
       ["source.callbackConvention", "Callback convention"],
       ["source.zeroArgumentResult", "Zero-argument result"],
       ["lifetime.subscriptionScope", "State lifetime"],
@@ -103,7 +126,7 @@ function renderCatalog(records,facets,manifest){
       .filter(([key]) => values[key] && !["notApplicable", "not-classified"].includes(values[key]))
       .map(([key, label]) => [label, "`" + values[key] + "`"]);
     const zero = values["source.zeroArgumentResult"];
-    const productionNotes = [];
+    const productionNotes = notes.introduction ? [notes.introduction, ""] : [];
     if (values["source.repeatPolicy"] === "optional-period") {
       productionNotes.push("The completion profile below describes a single tick. A nonnegative repeat period, including zero, keeps the counter running until closed.", "");
     }
@@ -136,7 +159,6 @@ function renderCatalog(records,facets,manifest){
     const staticCombinator = source && s.familyId === "COO";
     const notes = source ? sourceNotes[s.strategyId] ?? {} : {};
     const bindingKind = notes.kind ?? (staticCombinator ? "Static combinator" : source ? "Source" : "Operator");
-    const explicitConnection = source && s.strategyId === "SHR.Connection";
     const display = bindingLabel(r);
     const path = "cards/" + route.file;
     if(out[path])throw Error("Duplicate card path: "+path);
@@ -182,14 +204,13 @@ function renderCatalog(records,facets,manifest){
       ] : []),
       ...(v.values["sharing.scope"] && !["notApplicable","not-classified"].includes(v.values["sharing.scope"]) ? [
         "## Sharing profile","",
-        explicitConnection ? "The default Subject delivers live values to attached consumers. A custom connector can replay values. Removing the last consumer leaves the source connected." : source
+        notes.sharing ?? (source
           ? "Each call to the bound function creates a new Observable. Subscriptions to that Observable share one execution and can replay its successful result. Calling the bound function again starts a separate lifetime, even with the same arguments."
-          : "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope.","",
+          : "The description-level operator has one input and one output; distribution realizes one execution to multiple consumers within the stated scope."),"",
         table([["State lifetime","`"+v.values["lifetime.subscriptionScope"]+"`"],["Scope","`"+v.values["sharing.scope"]+"`"],["Connector","`"+v.values["sharing.connectorPolicy"]+"`"],["Activation","`"+v.values["sharing.activationPolicy"]+"`"],["Zero-consumer policy","`"+v.values["sharing.zeroConsumerPolicy"]+"`"],["Error reset","`"+v.values["sharing.errorResetPolicy"]+"`"],["Completion reset","`"+v.values["sharing.completionResetPolicy"]+"`"],["Replay policy","`"+v.values["sharing.replayPolicy"]+"`"]]),"",
-        explicitConnection ? "By default each disconnect creates a fresh Subject. With `resetOnDisconnect: false`, a live subject keeps its observers across a gap. A subject that already completed or errored stays stopped even if another `connect()` starts fresh source work." :
-        source ? "The first subscription that reaches the producer starts the operation. Disconnecting the last observer after activation does not abort the underlying work." :
+        notes.release ?? (source ? "The first subscription that reaches the producer starts the operation. Disconnecting the last observer after activation does not abort the underlying work." :
         name === "refCount" ? `[Counted connection ownership](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/SRC-01.md#who-owns-the-connection)` :
-        v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`,""
+        v.values["sharing.activationPolicy"]==="explicit-connect"?`[OP-20 explicit activation analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-20.md) — manual scope, connector retention and qualified selector variants. Official deprecation is API metadata, not semantic exclusion in 7.8.2.`:`[OP-17 sharing analysis](https://github.com/${manifest.repository}/blob/${manifest.commit}/docs/OP-17.md) — defaults and qualified variants.`),""
       ] : []),
       ...(v.values["protocol.representationPolicy"] && !["notApplicable","not-classified"].includes(v.values["protocol.representationPolicy"]) ? [
         "## Notification representation profile","",
@@ -216,7 +237,7 @@ function renderCatalog(records,facets,manifest){
       `- [Pinned implementation](${e.implementation.url}) — implementation blob \`${e.implementation.blob}\`.`,
       ...(e.dependencies ?? []).map(d => `- [${d.path}](${d.url}) · \`${d.blob}\``),
       ...(["take","switchMap","sample","throttle","refCount","sequenceEqual"].includes(name) ? [`- [RxJS 7.8.2 characterization tests](https://github.com/${manifest.repository}/blob/${manifest.commit}/test/reactive.test.ts).`] : []),
-      `- [Upstream test reference](${e.upstreamTestReference}).`,
+      `- [Upstream test reference](${e.upstreamTestReference}).` + (notes.upstreamScope ? " " + notes.upstreamScope : ""),
       `- **Validation note:** ${e.validationNote}`,"",
       "[← Catalog](README.md) · [RKU project](../README.md)",""
     ].join("\n");

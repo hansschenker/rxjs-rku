@@ -352,3 +352,65 @@ test('SRC-05 separates the first winner, independent branches, continuation, man
   assert.doesNotMatch(card('connectable'), /bound function|first subscription that reaches the producer|OP-20 explicit activation analysis/)
   assert.match(card('throwError').split('## Completion profile')[1], /no normal completion/)
 })
+
+test('SRC-06 indexes the qualified package exports and pins their own report, test suites and upstream specs', () => {
+  const { pages } = createSite(input)
+  const snapshot = 'https://github.com/' + input.manifest.repository + '/blob/' + input.manifest.commit
+  for (const [binding, strategy, suite, spec] of [
+    ['rxjs/ajax:ajax', 'XhrRequest', 'ajax', 'dom/ajax'],
+    ['rxjs/fetch:fromFetch', 'FetchRequest', 'from-fetch', 'dom/fetch'],
+    ['rxjs/webSocket:webSocket', 'SocketSession', 'web-socket', 'dom/webSocket'],
+    ['rxjs:empty', 'Empty', 'silent-sources', 'empty'],
+    ['rxjs:never', 'Never', 'silent-sources', 'never']
+  ]) {
+    const name = binding.split(':')[1]
+    const file = 'source-' + name + '.md'
+    const card = pages['cards/' + file]
+    assert.ok(pages['cards/index.md'].includes('](' + file + ') | `' + binding + '` | `source.' + name + '` |'), binding)
+    assert.ok(card.includes('| **Source** | `' + binding + '` |'), binding)
+    assert.ok(card.includes('| **Strategy** | SRC.' + strategy + ' |'), binding)
+    assert.ok(card.includes('| **Topology** | 0 → 1 external data-flow ports |'), binding)
+    assert.ok(card.includes('](' + snapshot + '/docs/SRC-06.md)'), binding)
+    assert.ok(card.includes('](' + snapshot + '/test/' + suite + '.test.ts)'), binding)
+    assert.ok(card.includes('](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/observables/' + spec + '-spec.ts)'), binding)
+    assert.doesNotMatch(card, /Exact historical API aliases|\| `(undefined|not-classified)` \|/, binding)
+  }
+})
+
+test('SRC-06 separates the three response policies and reserves live connection sharing for the socket', () => {
+  const { pages } = createSite(input)
+  const policies = new Set()
+  for (const [name, adapter] of [['ajax', 'xhr'], ['fromFetch', 'fetch'], ['webSocket', 'web-socket']]) {
+    const card = pages['cards/source-' + name + '.md']
+    const production = card.split('## Source production')[1].split('## Completion profile')[0]
+    assert.ok(production.includes('| **Adapter kind** | `' + adapter + '` |'), name)
+    const policy = production.match(/\| \*\*Response policy\*\* \| `([^`]+)` \|/)
+    assert.ok(policy, name)
+    policies.add(policy[1])
+    assert.doesNotMatch(production, /\*\*(Callback convention|Zero-argument result)\*\*/, name)
+    assert.equal(card.includes('## Sharing profile'), name === 'webSocket', name)
+  }
+  assert.equal(policies.size, 3)
+  const sharing = pages['cards/source-webSocket.md'].split('## Sharing profile')[1].split('## Domain examples')[0]
+  assert.match(sharing, /WebSocketSubject/)
+  assert.doesNotMatch(sharing, /bound function|replay its successful result|does not abort the underlying work/)
+  for (const label of ['Activation', 'Zero-consumer policy', 'Replay policy']) {
+    assert.ok(sharing.includes('| **' + label + '** | `'), label)
+  }
+})
+
+test('SRC-06 distinguishes deprecated silent factories from their constants and limits upstream NEVER evidence', () => {
+  const { pages } = createSite(input)
+  for (const name of ['empty', 'never']) {
+    const card = pages['cards/source-' + name + '.md']
+    const production = card.split('## Source production')[1].split('## Completion profile')[0]
+    assert.match(production, /deprecated/i)
+    assert.ok(production.includes('`' + name + '()`'))
+    assert.ok(production.includes('`' + name.toUpperCase() + '`'))
+    assert.doesNotMatch(production, /\*\*(Adapter kind|Response policy)\*\*/)
+    assert.equal(production.includes('`scheduled([], scheduler)`'), name === 'empty')
+  }
+  const reference = pages['cards/source-never.md'].split('## Provenance')[1]
+    .split('\n').find(line => line.includes('/observables/never-spec.ts'))
+  assert.ok(reference?.includes('`NEVER`') && reference.includes('`never()`'))
+})

@@ -63,7 +63,7 @@ Here `*` means zero or more values, `?` means zero or one; terminal signals are 
 | **State lifetime** | `per-subscription` |
 | **Cancellation policy** | `cancel-pending-scheduled-actions` |
 
-The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/SRC-03.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/test/time-sources.test.ts).
+The SRC family and strategies belong to the local registry. [Source comparisons and verification](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/SRC-03.md) · [Executable cases](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/test/time-sources.test.ts).
 
 ## Completion profile
 
@@ -76,7 +76,7 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 | **Action** | `notApplicable` |
 | **Knowledge** | `notApplicable` |
 
-[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
+[Reactive Completion Model](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/docs/reactive-completion-model.md) — definitions, scope and examples. Read the qualification above for coupled origins and parameter variants.
 
 ## Domain examples
 
@@ -89,10 +89,11 @@ A producer can reach its own stopping condition or relay the end of an adapted i
 - [rxjs:timer](source-timer.md) — contrast. Both count scheduled ticks. A timer can fire once or use a different first delay.
 - [rxjs:animationFrames](source-animationFrames.md) — contrast. Both can repeat. A display controls its frame cadence.
 - [rxjs:range](source-range.md) — contrast. Both produce increasing integers. A range has a finite count and no required tick period.
+- [rxjs:never](source-never.md) — contrast. Neither completes naturally. Only interval schedules ticks and sends values.
 
 ## Provenance
 
-- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) — record `source.interval`, schema 0.2.0.
+- [Canonical RKU JSON](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) — record `source.interval`, schema 0.2.0.
 - [Semantic template](https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md) — template blob `dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193`.
 - [Pinned implementation](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/interval.ts) — implementation blob `a21809b824f0604e2ec85a95e06f730869f6f7d0`.
 - [src/internal/observable/timer.ts](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/timer.ts) · `dcc2745811321d2fa276fdd2b09340d8814062f8`

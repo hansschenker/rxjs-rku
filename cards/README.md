@@ -1,13 +1,14 @@
 # Reactive Knowledge Unit catalog
 
-**135 canonical RKUs · RxJS 7.8.2 · registry 0.29.0**
+**140 canonical RKUs · RxJS 7.8.2 · registry 0.30.0**
 
 Reviewed behavioral descriptions, not a claim of runtime verification. Each card separates the behavior from the concrete implementation binding.
 
-Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c16dc836a2c3d349c9fad95ce66b8b3c129627e/knowledge/rkus.json) · [source manifest](../data/source.json).
+Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/f1234b425ad63ad1e0b833098c95c63e11f19cda/knowledge/rkus.json) · [source manifest](../data/source.json).
 
 | Behavior | RxJS binding | RKU ID | Status |
 | --- | --- | --- | --- |
+| [Track a request through the final download](source-ajax.md) | `rxjs/ajax:ajax` | `source.ajax` | reviewed |
 | [Measure elapsed time on each animation frame](source-animationFrames.md) | `rxjs:animationFrames` | `source.animationFrames` | reviewed |
 | [Release latest value at the active interval boundary](audit.md) | `audit` | `operator.audit` | reviewed |
 | [Release latest at a data-activated time boundary](auditTime.md) | `auditTime` | `operator.auditTime` | reviewed |
@@ -43,6 +44,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c
 | [Suppress unchanged emitted keys](distinctUntilChanged.md) | `distinctUntilChanged` | `operator.distinctUntilChanged` | reviewed |
 | [Suppress unchanged property values](distinctUntilKeyChanged.md) | `distinctUntilKeyChanged` | `operator.distinctUntilKeyChanged` | reviewed |
 | [Select a positional value](elementAt.md) | `elementAt` | `operator.elementAt` | reviewed |
+| [Finish without sending a value](source-empty.md) | `rxjs:empty` | `source.empty` | reviewed |
 | [Append configured values after normal completion](endWith.md) | `endWith` | `operator.endWith` | reviewed |
 | [Check whether every value satisfies a predicate](every.md) | `every` | `operator.every` | reviewed |
 | [Ignore inner inputs while busy](exhaustAll.md) | `exhaustAll` / `exhaust` (alias) | `operator.exhaustAll` | reviewed |
@@ -57,6 +59,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c
 | [Read an existing input](source-from.md) | `rxjs:from` | `source.from` | reviewed |
 | [Listen for a named event](source-fromEvent.md) | `rxjs:fromEvent` | `source.fromEvent` | reviewed |
 | [Register a handler with a custom API](source-fromEventPattern.md) | `rxjs:fromEventPattern` | `source.fromEventPattern` | reviewed |
+| [Receive a response or follow its selected result](source-fromFetch.md) | `rxjs/fetch:fromFetch` | `source.fromFetch` | reviewed |
 | [Generate values from state](source-generate.md) | `rxjs:generate` | `source.generate` | reviewed |
 | [Distribute values into keyed live groups](groupBy.md) | `groupBy` | `operator.groupBy` | reviewed |
 | [Suppress all values](ignoreElements.md) | `ignoreElements` | `operator.ignoreElements` | reviewed |
@@ -77,6 +80,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c
 | [Forward values from concurrently connected inputs](mergeWith.md) | `mergeWith` | `operator.mergeWith` | reviewed |
 | [Determine the minimum value](min.md) | `min` | `operator.min` | reviewed |
 | [Distribute through a configurable connector](multicast.md) | `multicast` | `operator.multicast` | reviewed |
+| [Stay open without sending a value](source-never.md) | `rxjs:never` | `source.never` | reviewed |
 | [Schedule downstream notification delivery](observeOn.md) | `observeOn` | `operator.observeOn` | reviewed |
 | [Emit the supplied values intact](source-of.md) | `rxjs:of` | `source.of` | reviewed |
 | [Move on after success or failure](source-onErrorResumeNext.md) | `rxjs:onErrorResumeNext` | `source.onErrorResumeNext` | reviewed |
@@ -133,6 +137,7 @@ Canonical snapshot: [rkus.json](https://github.com/hansschenker/rxjs-rag/blob/6c
 | [Annotate data occurrences with observation time](timestamp.md) | `timestamp` | `operator.timestamp` | reviewed |
 | [Collect all values into one array](toArray.md) | `toArray` | `operator.toArray` | reviewed |
 | [Tie a resource to a connection](source-using.md) | `rxjs:using` | `source.using` | reviewed |
+| [Exchange messages over one live connection](source-webSocket.md) | `rxjs/webSocket:webSocket` | `source.webSocket` | reviewed |
 | [Expose live chunks separated by an external signal](window.md) | `window` | `operator.window` | reviewed |
 | [Expose live chunks by count and starting stride](windowCount.md) | `windowCount` | `operator.windowCount` | reviewed |
 | [Expose live chunks over scheduled durations](windowTime.md) | `windowTime` | `operator.windowTime` | reviewed |

@@ -8,10 +8,10 @@ This repository is the human-readable companion to [rxjs-rag/knowledge/rkus.json
 
 ## Browse the behavior cards
 
-[**Reactive Knowledge Unit catalog**](cards/README.md) — **135 canonical cards**.
+[**Reactive Knowledge Unit catalog**](cards/README.md) — **140 canonical cards**.
 
 - **Pipeable operators** — 110 behaviors cover 114 public names including four exact aliases. Of these, 113 passed behavioral verification within the reviewed scope. [sequenceEqual](cards/sequenceEqual.md) retains a known length discrepancy.
-- **Sources and static APIs** — **25 of 33** planned names have cards and passed behavioral verification within their stated scope. These cover 16 creation functions, seven functions that coordinate multiple inputs into one output, one split and one explicitly shared connection.
+- **Sources and static APIs** — **30 of 33** planned names have cards and passed behavioral verification within their stated scope. These cover 21 creation functions, seven functions that coordinate multiple inputs into one output, one split and one explicitly shared connection.
 
 ## Choosing a source
 
@@ -117,6 +117,39 @@ In RxJS 7.8.2, `onErrorResumeNext` advances during teardown. Cancelling stops de
 **Check the import path.** The examples use root exports from `rxjs`. The pipeable [`rxjs/operators:race`](cards/race.md) and [`rxjs/operators:partition`](cards/partition.md) receive the source from a pipeline. [`rxjs/operators:onErrorResumeNext`](cards/onErrorResumeNextWith.md) is an exact alias of `onErrorResumeNextWith`. The static `rxjs:onErrorResumeNext` takes the whole input list.
 
 See [SRC-05](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-05.md), the [single sensor run](https://github.com/hansschenker/rxjs-rag/blob/main/test/connectable.test.ts) and the [timed routing tests](https://github.com/hansschenker/rxjs-rag/blob/main/test/static-routing.test.ts).
+
+## SRC-06 — External Sources and Legacy Empty/Never Functions
+
+Two displays request the latest sensor reading. The server replies **503 Service Unavailable**. Does the workflow receive a value or an error?
+
+| Request | What reaches the display? | What can closing the subscription stop? |
+| --- | --- | --- |
+| [ajax](cards/source-ajax.md) from `rxjs/ajax` | A 503 load signals an `AjaxError`. A successful load sends one `AjaxResponse` and completes. Optional progress reports can arrive first. | An unfinished request. Closing on the first progress report can abort the download. |
+| [fromFetch](cards/source-fromFetch.md) from `rxjs/fetch` | By default a 503 delivers a `Response` with `ok` set to false and then completes. The display can inspect the status before deciding what to do. | A pending request. With `{ selector: response => response.json() }`, cancellation can also abort the body read while it is underway. |
+
+Both descriptions start a fresh request for each subscriber. With the default `fromFetch`, the response can arrive as soon as the headers are available. Reading its body in a later step puts that read outside the original subscription’s control.
+
+**What if both displays need live updates?** Give them the same [webSocket](cards/source-webSocket.md) instance from `rxjs/webSocket`. In the [timed experiment](https://github.com/hansschenker/rxjs-rag/blob/main/test/web-socket.test.ts), display A joins at frame 0 and B at 3. The peer sends `a` at 2, `b` at 4 and `c` at 6. A leaves at 5 and B at 7. A sees `a` and `b`. B sees `b` and `c`. The last departure requests closure of the socket. The application can send commands through the same instance. Commands sent before opening wait in a queue, and only incoming messages reach the displays.
+
+**Can silence change which step runs next?** Suppose a panel reads a saved value, tries an optional step and then should show “ready”. [concat](cards/source-concat.md) starts each step when the previous one completes.
+
+| Optional step from `rxjs` | What happens after the saved value? |
+| --- | --- |
+| [empty()](cards/source-empty.md) | The step completes immediately without a value. “ready” appears in the same synchronous run. A supplied scheduler can defer completion. |
+| [never()](cards/source-never.md) | The step remains open and silent. “ready” never starts. Closing the panel cancels the wait silently. |
+
+```ts
+import { concat, empty, never, of, type Observable } from 'rxjs'
+
+const panel = (step: Observable<never>) => concat(of('saved'), step, of('ready'))
+panel(empty()).subscribe(console.log)
+const waiting = panel(never()).subscribe(console.log)
+waiting.unsubscribe()
+```
+
+Both functions are deprecated in RxJS 7.8.2. Prefer `EMPTY` and `NEVER` for these two cases, or `scheduled([], scheduler)` for scheduled completion. The constants have separate entries planned for SRC-07.
+
+See the [SRC-06 verification report](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-06.md) and the experiments on [download progress](https://github.com/hansschenker/rxjs-rag/blob/main/test/ajax.test.ts), [response lifetime](https://github.com/hansschenker/rxjs-rag/blob/main/test/from-fetch.test.ts) and [silent sources](https://github.com/hansschenker/rxjs-rag/blob/main/test/silent-sources.test.ts).
 
 ## Ownership and synchronous delivery
 
@@ -262,4 +295,4 @@ OP-21 covered five pipeable bindings from `rxjs/operators` — [combineLatest](c
 
 OP-22 added [refCount](cards/refCount.md) and [`rxjs/operators:partition`](cards/partition.md). [`rxjs/operators:onErrorResumeNext`](cards/onErrorResumeNextWith.md) is an exact alias of `onErrorResumeNextWith`. The root functions [`rxjs:partition`](cards/source-partition.md) and [`rxjs:onErrorResumeNext`](cards/source-onErrorResumeNext.md) have their own SRC-05 cards. [scan](cards/scan.md) and [reduce](cards/reduce.md) re-reviewed against their common fold implementation. All 110 cards pin [registry 0.24.0](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/knowledge/rkus.json); [OP-22 report](https://github.com/hansschenker/rxjs-rag/blob/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd/docs/OP-22.md). Canonical source review and native verification complete; site build passed; Pages deployment blocked. The synchronous refCount activation caveat is explicit in its card.
 
-**OP-22 final verification (2026-12-13):** [Initial native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540) exposed the synchronous refCount initial-activation caveat (upstream [1,2,3], downstream [1]); revised characterization preserves it. [Final native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556) passed 25/25 retrieval suites, 272/272 runtime tests (11 new OP-22 cases), and source TypeScript check. [110 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd), JSON blob ebc9fcab05a8363115a23a9aec3dfff51e5e79c8. Exact committed renderer independently regenerated 110 cards and catalog index; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962) passed; Pages Configure Pages failed and deploy skipped. 114/114 reviewed names, 110 canonical RKUs, four aliases, 113 verified names under scoped rule (sequenceEqual characterization excluded), 0 remaining. This completed the pipeable operator track. SRC-01 through SRC-05 now cover the first 25 source and static APIs. Prior timeout diagnostic and qualified implementation limitations retained.
+**OP-22 final verification (2026-12-13):** [Initial native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540) exposed the synchronous refCount initial-activation caveat (upstream [1,2,3], downstream [1]); revised characterization preserves it. [Final native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556) passed 25/25 retrieval suites, 272/272 runtime tests (11 new OP-22 cases), and source TypeScript check. [110 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd), JSON blob ebc9fcab05a8363115a23a9aec3dfff51e5e79c8. Exact committed renderer independently regenerated 110 cards and catalog index; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962) passed; Pages Configure Pages failed and deploy skipped. 114/114 reviewed names, 110 canonical RKUs, four aliases, 113 verified names under scoped rule (sequenceEqual characterization excluded), 0 remaining. This completed the pipeable operator track. SRC-01 through SRC-06 now cover the first 30 source and static APIs. Prior timeout diagnostic and qualified implementation limitations retained.
